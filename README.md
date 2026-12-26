@@ -9,9 +9,12 @@ Guess the word before the balloons pop. A web game for phones, also packaged for
 - **Race friends:** 2 to 4 phones, same word, live. First to 3 rounds wins.
 - **Scores:** Me, This phone, and a World board for races (off until an adult switches it on).
 - **15 characters** take turns on the balloons, and a demo screen plays when nobody's touching the game.
+- **Read aloud:** tap the speaker to hear a clue, or the word once it's over. Uses the device's own voice.
+- **Class games:** teachers pick an age group or their own words, choose when the game ends, and share it with a QR code or link (Settings > Class games). Includes Listen and spell.
+- **Harder levels:** a switch in Settings, solo only.
 - **Look out for:** a seagull on 20% of words, and music that changes as balloons run out.
 - Made for ages 6 to 18.
-- 20 seconds for each guess and 7 balloons. IDs are up to 4 characters in any language, or emoji.
+- 20 seconds for each guess and 7 balloons, unless a class game or Harder levels says otherwise. IDs are up to 4 characters in any language, or emoji.
 - QWERTY keyboard, or ABC with bigger keys (in Settings).
 
 Solo and two-player work offline after the first visit. No ads, purchases or tracking.
@@ -42,6 +45,8 @@ First-time setup, step by step: **[SETUP.md](SETUP.md)**. Change history: `CHANG
 
 - The website shares its address (`zaniestp.github.io`) with SG Bus Map. Everything zanyWord saves starts with `zanyword-`, and it only ever deletes its own files. Keep it that way.
 - The game rules in `docs/core.js` are used by both the game and the server. After changing them or the words, the Worker must be redeployed too. That's automatic if it's connected to this repo.
+
+- Class game links hold the whole game after `#class=`. Browsers never send that part to a server, and `docs/classdata.js` checks everything in it before play.
 
 ## Credits
 

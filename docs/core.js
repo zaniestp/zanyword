@@ -56,12 +56,22 @@ export function poolFor(level) {
   if (level <= 70) return { d: level % 3 === 0 ? 'easy' : 'medium' };
   return { d: level % 3 === 0 ? 'medium' : 'hard' };
 }
+/** The Harder levels switch (solo only): less time, fewer balloons, and shorter words first within each group. */
+export function harderFor(level) {
+  const [ms, lives] = level <= 30 ? [20000, 7] : level <= 70 ? [18000, 6] : [15000, 6];
+  const [from, to] = level <= 12 ? [1, 12] : level <= 30 ? [13, 30] : level <= 70 ? [31, 70] : [71, 120];
+  return { ms, lives, climb: Math.min(1, (level - from) / (to - from)) };
+}
 const HARDER = { easy: 'medium', medium: 'hard', hard: 'hard' };
 
 export function pickWord(words, opts, recent = [], rand = Math.random) {
   const d = opts.boss ? HARDER[opts.d] : opts.d;
   let list = words[d];
   if (opts.starters && !opts.boss) list = list.slice(0, words.starters);
+  if (opts.climb !== undefined) {                      // 0 = the shortest words of the group, 1 = the longest
+    const n = Math.ceil(list.length * .4), i = Math.round((list.length - n) * opts.climb);
+    list = [...list].sort((a, b) => a[0].length - b[0].length).slice(i, i + n);
+  }
   const skip = new Set(recent);
   let fresh = list.filter(w => !skip.has(w[0]));
   if (!fresh.length) fresh = list;

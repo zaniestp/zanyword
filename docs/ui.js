@@ -4,6 +4,7 @@ import { CAST, byId } from './cast.js';
 import { TURN_MS, cleanId, isRude } from './core.js';
 import { getId, setId, settings, load, save } from './store.js';
 import { play, buzz, music, playFall, stopFall } from './sound.js';
+import { canSpeak, speaking, speak, hush, onVoices } from './speak.js';
 
 export const root = document.getElementById('app');
 
@@ -28,7 +29,7 @@ export const btn = (label, onclick, cls = '', props = {}) =>
 /* ---------- screens and the phone's Back button ---------- */
 let backFn = null;
 export function screen(el, onBack = null) {
-  backFn = onBack; stopFall(); idle(0);
+  backFn = onBack; stopFall(); hush(); idle(0);
   if (onBack && !history.state?.zany) history.pushState({ zany: 1 }, '');
   root.replaceChildren(...[el].flat());
 }
@@ -64,6 +65,19 @@ export function nextLook() {
 }
 export const anyLook = () => ({ who: CAST[Math.floor(Math.random() * CAST.length)], flip: Math.random() < .5 });
 
+/** A speaker icon. It reads text() when tapped, again to stop, and hides itself on devices without an English voice. */
+export function sayBtn(text, label = 'Read it aloud', { before = () => {}, after = () => {} } = {}) {
+  const b = h('button.say', { type: 'button', 'aria-label': label, hidden: !canSpeak() }, ic('say'));
+  b.addEventListener('click', () => {
+    if (b.classList.contains('on')) return hush();
+    before(); speak(text(), ok => { b.classList.remove('on'); after(ok); }); b.classList.toggle('on', speaking());
+  });
+  let used = false; onVoices(() => { used ||= root.contains(b); if (used && !root.contains(b)) return false; b.hidden = !canSpeak() || b.dataset.off === '1'; });
+  return b;
+}
+/** The answer on a card, with a speaker to hear how it's said. */
+export const answer = word => h('div.answer', {}, h('div.big', {}, word), sayBtn(() => word.toLowerCase(), 'Hear the word'));
+
 export const topbar = (title, onBack, right = null) => h('header.bar', {},
   h('button.round', { type: 'button', 'aria-label': 'Back', onclick: onBack }, ic('back')), h('h1', {}, title), right);
 
@@ -71,11 +85,12 @@ export const topbar = (title, onBack, right = null) => h('header.bar', {},
 export function sheet(kids, onBack = null) {
   const box = h('div', { role: 'dialog', 'aria-modal': 'true' }, kids);
   const el = h('div.sheet', {}, box);
-  const close = () => el.remove();
+  const close = () => { hush(); el.remove(); };
+  hush();
   el.addEventListener('back', () => { if (onBack && onBack() !== false) close(); });
   if (onBack && !history.state?.zany) history.pushState({ zany: 1 }, '');      // so Back closes the card, not the app
   root.append(el);
-  (box.querySelector('input') || box.querySelector('button'))?.focus({ preventScroll: true });
+  (box.querySelector('input') || box.querySelector('.go') || box.querySelector('button'))?.focus({ preventScroll: true });
   return close;
 }
 export function confirmSheet(title, text, yes, onYes, onNo = () => {}) {
@@ -105,11 +120,14 @@ export function askId(done, { title = 'Pick your ID', value = getId(), keep = tr
 /* ---------- the 20-second fuse ---------- */
 export class Clock {
   constructor(paint, onEnd) { this.paint = paint; this.onEnd = onEnd; this.left = 0; this.running = false; this.total = TURN_MS; }
-  start(ms = TURN_MS) { this.left = ms; this.total = Math.max(ms, TURN_MS); this.resume(); }
+  start(ms = TURN_MS, total = Math.max(ms, TURN_MS)) { this.left = ms; this.total = total; this.resume(); }
+  /** Wait while the clue is read out. Anything else that happens to the clock ends the wait. */
+  hold() { if (!this.running) return false; this.pause(); this.held = true; return true; }
+  letGo() { if (this.held && !root.querySelector('.sheet')) this.resume(); }
   add(ms) { this.left = this.time() + ms; this.total = Math.max(this.total, this.left); if (this.running) this.at = performance.now(); this.draw(); }
   time() { return this.running ? Math.max(0, this.left - (performance.now() - this.at)) : this.left; }
-  pause() { this.left = this.time(); this.running = false; clearInterval(this.id); }
-  resume() { this.at = performance.now(); this.running = true; this.sec = null; clearInterval(this.id); this.id = setInterval(() => this.step(), 100); this.draw(); }
+  pause() { this.held = false; this.left = this.time(); this.running = false; clearInterval(this.id); }
+  resume() { this.held = false; this.at = performance.now(); this.running = true; this.sec = null; clearInterval(this.id); this.id = setInterval(() => this.step(), 100); this.draw(); }
   stop() { this.pause(); }
   draw() { this.paint(this.time(), this.total); }
   step() {
@@ -132,7 +150,9 @@ export class GameView {
     this.sceneEl = h('section.scene');
     this.num = h('b'); this.rope = h('i');
     this.fuseEl = h('div.fuse', { 'aria-hidden': 'true' }, h('div.rope', {}, this.rope), this.num);
-    this.cat = h('em'); this.clue = h('span');
+    this.cat = h('em'); this.clue = h('span'); this.said = '';
+    // the first reading of each clue doesn't use up the fuse (this.clock is only set where that's fair)
+    this.sayEl = sayBtn(() => this.said, 'Read the clue aloud', { before: () => { if (!this.heard && this.clock?.hold()) this.heard = true; }, after: ok => { this.clock?.letGo(); this.onSaid?.(ok); } });
     this.word = h('div.word', { role: 'img', 'aria-live': 'polite' });
     this.keys = {};
     this.strip = players ? h('div.players') : null;
@@ -141,7 +161,7 @@ export class GameView {
       this.keys[l] = h('button.key', { type: 'button', onclick: () => onKey(l) }, l)));
     this.title = h('h1', {}, title);
     this.el = [h('header.bar', {}, h('button.round', { type: 'button', 'aria-label': 'Back', onclick: onBack }, ic('back')), this.title, right),
-      ...(this.strip ? [this.strip] : []), this.sceneEl, this.fuseEl, h('div.clue', {}, this.cat, this.clue), this.word, pad, ...(hints ? [hints] : [])];
+      ...(this.strip ? [this.strip] : []), this.sceneEl, this.fuseEl, h('div.clue', {}, h('div', {}, this.cat, this.clue), this.sayEl), this.word, pad, ...(hints ? [hints] : [])];
     this.look = nextLook();
     this.shown = '';
     this.onKey = onKey;
@@ -160,7 +180,7 @@ export class GameView {
     if (mood !== 'fall' && was === 'fall') stopFall();
     if (mood !== 'play') this.scareGull();
     music(mood !== 'play' ? null : { 3: 'bounce', 2: 'danger1', 1: 'danger2' }[lives] || null,
-      () => !root.contains(this.sceneEl) ? 'stop' : busy() ? 'hold' : 'on');
+      () => !root.contains(this.sceneEl) ? 'stop' : busy() || speaking() ? 'hold' : 'on');
   }
   /** Show the ending, then carry on. A tap skips it. */
   finale(ms, next) {
@@ -209,13 +229,19 @@ export class GameView {
     }, 100);
   }
   scareGull() { this.gull?.leave(); }
-  setClue(cat, clue) { this.cat.textContent = cat || ''; this.clue.textContent = clue || ''; }
+  /** say: what the speaker reads. Never the answer, except in Listen and spell. null hides the speaker. */
+  setClue(cat, clue, say = [cat, clue].filter(Boolean).join('. ')) {
+    this.cat.textContent = cat || ''; this.clue.textContent = clue || '';
+    if (say !== this.said) { this.said = say; this.heard = false; }
+    this.sayEl.dataset.off = say ? '' : '1'; this.sayEl.hidden = !say || !canSpeak();
+  }
   /** mask: letters found so far, null for blanks, ' ' for spaces. full: the answer, shown at the end. */
   setWord(mask, full = null) {
     const key = JSON.stringify([mask, full]);
     if (key === this.shownKey) return;
     this.shownKey = key;
-    const n = mask.length, w = Math.min(34, Math.floor((Math.min(root.clientWidth, 520) - 28) / Math.min(n, 13)) - (n > 9 ? 4 : 7));
+    const n = mask.length, long = Math.max(...mask.map(c => c === ' ' ? ' ' : 'x').join('').split(' ').map(x => x.length));
+    const w = Math.min(34, Math.floor((Math.min(root.clientWidth, 520) - 28) / Math.max(long, Math.min(n, 13))) - (n > 9 ? 4 : 7));
     this.word.style.setProperty('--w', `${w}px`); this.word.style.setProperty('--g', n > 9 ? '4px' : '7px');
     this.word.style.setProperty('--fs', `${Math.min(34, w * 1.12)}px`);
     const old = this.shown;
@@ -249,7 +275,7 @@ export function feedback(n) { if (n > 0) { play('hit'); buzz(15); } else { play(
 
 // real keyboards work too
 window.addEventListener('keydown', e => {
-  if (e.ctrlKey || e.metaKey || e.altKey || e.target.matches?.('input') || root.querySelector('.sheet')) return;
+  if (e.ctrlKey || e.metaKey || e.altKey || e.target.matches?.('input, textarea') || root.querySelector('.sheet')) return;
   const k = [...root.querySelectorAll('.key')].find(b => b.textContent === e.key.toUpperCase());
   if (k && !k.disabled) { e.preventDefault(); k.click(); }
 });
@@ -259,4 +285,5 @@ export function applyTheme() {
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
   document.querySelector('meta[name=theme-color]').content = dark ? '#17233F' : '#D3ECF5';
 }
+document.addEventListener('visibilitychange', () => { if (document.hidden) hush(); });
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);

@@ -24,6 +24,12 @@ MEET THE CAST
 • 15 characters take turns, from a chef to a zookeeper with a wriggling snake
 • Lose, and see what Mossy the crocodile burps back up!
 
+LEARN TOGETHER
+• Tap the speaker to hear any clue read aloud
+• Teachers can set a class game by age group or with their own words
+• Listen and spell: hear the word, then spell it
+• Share a class game with a QR code
+
 RACE FRIENDS
 • 2 to 4 players, each on their own phone
 • Share a room code and race to solve the same word
