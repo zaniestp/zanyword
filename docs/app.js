@@ -1,11 +1,11 @@
 // zanyWord: home, solo, two players on one phone, scores and settings.
 import { LIVES, BOSS_LIVES, Attempt, pickWord, poolFor, isRude } from './core.js';
 import { me, saveMe, settings, saveSettings, getId, addLocal, locals, wipe, load, save } from './store.js';
-import { h, ic, btn, screen, topbar, sheet, confirmSheet, askId, Clock, GameView, feedback, applyTheme, root } from './ui.js';
+import { h, ic, btn, screen, topbar, sheet, confirmSheet, askId, Clock, GameView, feedback, applyTheme, root, gullToday } from './ui.js';
 import { setScene } from './art.js';
 import { play, buzz } from './sound.js';
 import { VERSION, SERVER } from './config.js';
-import { raceMenu, worldTab, deleteOnline } from './race.js';
+import { raceMenu, worldTab, deleteOnline, setPublic } from './race.js';
 
 let words;
 let active = null;                                   // the running local game, so it can pause
@@ -25,6 +25,10 @@ export function home() {
       h('div.two', {}, btn('2 players', twoMenu), btn('Race friends', () => raceMenu())),
       h('div.two', {}, btn('Scores', () => scores()), btn('How to play', howTo)))));
 }
+
+const FALL_MS = 3900;                                // the whole fall, from last pop to burp
+/** The gull got there: pop one balloon, unless it's the last. */
+function peck(a, v, redraw) { if (a.solved || !a.peck()) return; play('pop'); buzz(40); v.toast('Cheeky gull! Pop!'); redraw(); }
 
 /* ================= solo ================= */
 const COST = { show: 30, cut: 20, time: 10 };
@@ -103,20 +107,19 @@ function solo() {
     } else me.streak = 0;
     saveMe(); draw();
     v.scene(a.lives, a.max, won ? 'win' : 'fall');
-    play(won ? 'win' : 'lose'); buzz(won ? [30, 40, 30] : 200);
-    if (won) v.confetti();
-    setTimeout(() => {
-      if (!root.contains(v.sceneEl)) return;
+    if (won) { play('win'); buzz([30, 40, 30]); v.confetti(); }
+    v.finale(won ? 1300 : FALL_MS, () => {
       const close = sheet([
         h('h2', {}, won ? 'You got it!' : 'Splash! In the swamp.'), h('div.big', {}, word), h('p', {}, clue),
         won ? h('p', {}, h('b', {}, `+${earned} coins. `), lines.join(', ')) : h('p', {}, 'You’ll stay on this level and get a new word.'),
         won && me.streak > 1 ? h('p', {}, `${me.streak} wins in a row${me.streak === me.best ? ', your best yet' : ''}.`) : null,
         btn(won ? `Play level ${me.level}` : 'Try a new word', () => { close(); solo(); }, 'go'),
         h('button.plain', { type: 'button', onclick: () => { close(); home(); } }, 'Home')], home);
-    }, won ? 1300 : 1700);
+    });
   }
   v.setClue(cat, clue); draw(); clock.start();
   if (boss) v.toast('Boss word! Only 5 balloons', 2200);
+  if (gullToday()) v.sendGull(3000 + Math.random() * 5000, () => peck(a, v, () => draw()));
 }
 
 /* ================= two players, one phone ================= */
@@ -168,9 +171,10 @@ function duel(names, d) {
     const { word, cat, clue } = pickWord(words, { d }, used); used.push(word.toLowerCase());
     const a = [new Attempt(word), new Attempt(word)];
     a[1].guessed = a[0].guessed;                       // one board, two sets of balloons
+    const gullTurn = gullToday() ? 1 + Math.floor(Math.random() * 2) : 0; let turns = 0;
     let turn = (round + 1) % 2, done = false, waiting = null, paused = false;
     const v = new GameView({ title: `Word ${round} of 5`, onBack: quit, onKey: guess, players: true });
-    const clock = new Clock((t, n) => v.fuse(t, n), () => { a[turn].miss(); feedback(0); v.scene(a[turn].lives, LIVES); after('Time’s up!'); });
+    const clock = new Clock((t, n) => v.fuse(t, n), () => { v.scareGull(); a[turn].miss(); feedback(0); if (!a[turn].out) v.scene(a[turn].lives, LIVES); after('Time’s up!'); });
     active = {
       pause: () => { paused = true; clearTimeout(waiting); clock.pause(); },
       resume: () => { paused = false; if (!done) waiting ? begin() : clock.resume(); }, over: () => done };
@@ -178,26 +182,27 @@ function duel(names, d) {
       v.setWord(a[0].mask(), done ? word : null); v.setKeys(a[0].guessed, a[0].letters, locked);
       strip(v, [0, 1].map(i => ({ name: names[i], score: score[i], on: !done && i === turn, off: a[i].out, note: dots(a[i].lives) })));
     };
-    function begin() { waiting = setTimeout(() => { waiting = null; draw(false); clock.start(); }, 1100); v.scene(a[turn].lives, LIVES); v.fuse(20000); draw(true); v.toast(`${names[turn]}, your turn`, 1300); play('go'); }
+    function begin() { waiting = setTimeout(() => { waiting = null; draw(false); clock.start();
+      if (++turns === gullTurn) { const who = a[turn]; v.sendGull(1500 + Math.random() * 3000, () => peck(who, v, () => { v.scene(who.lives, LIVES); draw(false); })); } }, 1100); v.scene(a[turn].lives, LIVES); v.fuse(20000); draw(true); v.toast(`${names[turn]}, your turn`, 1300); play('go'); }
     function guess(l) {
       if (done || waiting || paused) return;
       const who = a[turn], n = who.guess(l); if (n < 0) return;
-      clock.stop(); feedback(n);
+      clock.stop(); v.scareGull(); feedback(n);
       if (n) score[turn] += n * 10;
-      v.scene(who.lives, LIVES);
+      if (!who.out) v.scene(who.lives, LIVES);
       after(n ? `+${n * 10}` : 'Pop!');
     }
     function after(msg) {
       if (a[turn].solved) { score[turn] += 20; return end(turn); }
       if (a[0].out && a[1].out) return end(-1);
-      draw(true); v.toast(msg, 900);
+      const fell = a[turn].out;                        // one player drops out, the other plays on
+      draw(true); if (fell) v.scene(0, LIVES, 'fall'); else v.toast(msg, 900);
       const other = 1 - turn; if (!a[other].out) turn = other;
-      waiting = setTimeout(begin, 900);
+      waiting = setTimeout(begin, fell ? FALL_MS : 900);
     }
     function end(w) {
-      done = true; draw(true); v.scene(w < 0 ? 0 : a[w].lives, LIVES, w < 0 ? 'fall' : 'win'); play(w < 0 ? 'lose' : 'win'); if (w >= 0) v.confetti();
-      setTimeout(() => {
-        if (!root.contains(v.sceneEl)) return;
+      done = true; draw(true); v.scene(w < 0 ? 0 : a[w].lives, LIVES, w < 0 ? 'fall' : 'win'); if (w >= 0) { play('win'); v.confetti(); }
+      v.finale(w < 0 ? FALL_MS : 1400, () => {
         const last = round === 5;
         if (last) { over = true; active = null; record(names, score); }
         const top = score[0] === score[1] ? 'It’s a draw!' : `${names[score[0] > score[1] ? 0 : 1]} wins the duel!`;
@@ -206,7 +211,7 @@ function duel(names, d) {
           h('p', {}, h('b', {}, `${names[0]} ${score[0]}, ${names[1]} ${score[1]}`)),
           btn(last ? 'Play again' : 'Next word', () => { close(); last ? duel(names, d) : play1(); }, 'go'),
           last ? h('button.plain', { type: 'button', onclick: () => { close(); home(); } }, 'Home') : null], () => { close(); last ? home() : play1(); });
-      }, 1400);
+      });
     }
     v.setClue(cat, clue); begin();
   }
@@ -253,17 +258,18 @@ function stump(names) {
       if (!a.solved && !a.out) { draw(); return clock.start(); }
       done = true; clock.stop(); active = null; turn++;
       const pts = a.solved ? a.lives * 10 : 40, who = a.solved ? g : s; score[who] += pts;
-      draw(); v.scene(a.lives, LIVES, a.solved ? 'win' : 'fall'); play(a.solved ? 'win' : 'lose'); if (a.solved) v.confetti();
-      setTimeout(() => {
+      draw(); v.scene(a.lives, LIVES, a.solved ? 'win' : 'fall'); if (a.solved) { play('win'); v.confetti(); }
+      v.finale(a.solved ? 1400 : FALL_MS, () => {
         const last = turn === 4; if (last) record(names, score);
         const go = () => { close(); last ? stump(names) : write(); };
         const close = sheet([h('h2', {}, last ? (score[0] === score[1] ? 'It’s a draw!' : `${names[score[0] > score[1] ? 0 : 1]} wins!`) : a.solved ? `${names[g]} got it!` : `${names[s]} stumped you!`),
           h('div.big', {}, word), h('p', {}, `${names[who]} gets ${pts} points.`), h('p', {}, h('b', {}, `${names[0]} ${score[0]}, ${names[1]} ${score[1]}`)),
           btn(last ? 'Play again' : `${names[turn % 2]} sets the next word`, go, 'go'),
           last ? h('button.plain', { type: 'button', onclick: () => { close(); home(); } }, 'Home') : null], last ? home : go);
-      }, 1400);
+      });
     }
     v.setClue('', clue || `No clue from ${names[s]}. Good luck!`); draw(); clock.start();
+    if (gullToday()) v.sendGull(3000 + Math.random() * 5000, () => peck(a, v, draw));
   }
   write();
 }
@@ -304,9 +310,10 @@ function settingsPage() {
   };
   const say = h('p.err', { role: 'status' });
   screen([topbar('Settings', home), h('div.page', {},
-    h('div', {}, flip('Sound', 'sound'), flip('Vibration', 'buzz')),
+    h('div', {}, flip('Sound', 'sound'), flip('Music', 'music'), flip('Vibration', 'buzz')),
     h('h2', {}, 'Look'), segment([['auto', 'Auto'], ['light', 'Day'], ['dark', 'Night']], settings.theme, v => { settings.theme = v; saveSettings(); applyTheme(); }),
     h('h2', {}, 'Keyboard'), segment([['qwerty', 'QWERTY'], ['abc', 'ABC, bigger keys']], settings.keys, v => { settings.keys = v; saveSettings(); }),
+    h('h2', {}, 'For adults'), h('p', {}, 'Choose whether this phone can race online or use the World board.'), btn('Online features', adults),
     h('h2', {}, 'Your data'), h('p', {}, 'Solo and two-player scores are saved only on this phone. Races use the internet and save your ID and race wins online.'),
     btn('Delete my online scores', () => sure('Delete online scores?', 'Your ID, tag and race wins will be removed from the World board. This can’t be undone.', 'Delete',
       async () => { say.textContent = await deleteOnline(); }), 'warn', { hidden: !SERVER }),
@@ -315,10 +322,58 @@ function settingsPage() {
     h('p', {}, h('a', { href: 'privacy.html' }, 'Privacy policy')),
     h('p', {}, `zanyWord ${VERSION}. Many clues come from WordNet 3.0, © 2006 Princeton University.`))], home);
 }
+
+/* ================= for adults: online features ================= */
+const sha = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('zanyword' + t)))].map(b => b.toString(16)).join('');
+let unlocked = false, refused = 0;
+export function adults() {
+  if (unlocked) return adultPage();
+  const pin = load('pin', ''), err = h('p.err', { role: 'alert' });
+  const box = n => h('input', { type: 'text', inputMode: 'numeric', maxLength: n, autocomplete: 'off' });
+  if (refused && Date.now() - refused < 10 * 60000) return void sheet([h('h2', {}, 'Please ask an adult'), h('p', {}, 'An adult can open this page later.'), h('button.btn', { type: 'button', onclick: e => e.target.closest('.sheet').remove() }, 'OK')], () => {});
+  if (pin) {
+    const i = box(4); i.style.webkitTextSecurity = 'disc'; let tries = 0;
+    const go = async () => {
+      if (await sha(i.value) === pin) { close(); unlocked = true; return adultPage(); }
+      i.value = ''; err.textContent = 'That PIN isn’t right.'; if (++tries >= 5) { refused = Date.now(); close(); adults(); }
+    };
+    const close = sheet([h('h2', {}, 'For adults'), h('label', {}, 'Enter your 4-digit PIN', i), err, btn('Open', go, 'go'), btn('Cancel', () => close())], () => {});
+    return;
+  }
+  const year = box(4);
+  const next = () => {
+    const y = Number(year.value), now = new Date().getFullYear();
+    if (!/^\d{4}$/.test(year.value) || y < 1900 || y > now) return void (err.textContent = 'Type a year with 4 digits.');
+    close();
+    if (now - y < 19) { refused = Date.now(); return adults(); }              // turning 18 this year isn't enough to be sure
+    const a = box(4), b = box(4), e2 = h('p.err', { role: 'alert' }); a.style.webkitTextSecurity = b.style.webkitTextSecurity = 'disc';
+    const done = async () => {
+      if (!/^\d{4}$/.test(a.value)) return void (e2.textContent = 'Use 4 digits.');
+      if (a.value !== b.value) return void (e2.textContent = 'The two PINs don’t match.');
+      save('pin', await sha(a.value)); unlocked = true; shut(); adultPage();
+    };
+    const shut = sheet([h('h2', {}, 'Make a PIN'), h('p', {}, 'You’ll need it to open this page again. Keep it from young players.'), h('label', {}, '4-digit PIN', a), h('label', {}, 'Same PIN again', b), e2, btn('Save PIN', done, 'go')], () => {});
+  };
+  const close = sheet([h('h2', {}, 'What year were you born?'), h('label', {}, 'Year', year), h('p', {}, 'We don’t save this.'), err, btn('Next', next, 'go'), btn('Cancel', () => close())], () => {});
+}
+function adultPage() {
+  const leave = () => { unlocked = false; home(); }, say = h('p.err', { role: 'status' });
+  const flip = (label, key, after = () => {}) => h('button.toggle', { type: 'button', role: 'switch', 'aria-checked': String(settings[key]), onclick: async e => {
+    const t = e.currentTarget; settings[key] = !settings[key]; saveSettings(); play('tap');
+    t.setAttribute('aria-checked', String(settings[key])); t.lastChild.textContent = settings[key] ? 'On' : 'Off'; say.textContent = '';
+    try { await after(settings[key]); } catch { say.textContent = 'Saved here, but the server couldn’t be reached. It will update at the next race.'; }
+  } }, label, h('span', {}, settings[key] ? 'On' : 'Off'));
+  screen([topbar('For adults', leave), h('div.page', {},
+    h('div', {}, flip('Race friends', 'races')), h('p', {}, 'Live races for 2 to 4 people who share a room code. Players see each other’s IDs. There is no chat.'),
+    h('div', {}, flip('World board', 'world', setPublic)), h('p', {}, 'Shows this player’s ID and race wins to everyone, and lets them see other players’ IDs. While it’s off, race wins aren’t saved online.'), say,
+    h('h2', {}, 'Good to talk about'), h('p', {}, 'Only race people you know. Pick an ID that isn’t your real name. Tell an adult if an ID upsets you.'),
+    btn('Done', leave, 'go'))], leave);
+}
 function howTo() {
   screen([topbar('How to play', home), h('div.page', {},
     h('p', {}, 'Zed is floating over a swamp on a bunch of balloons. Guess the word before Mossy the crocodile gets a visitor.'),
     h('h2', {}, 'The rules'), h('p', {}, 'You get 7 balloons and 20 seconds for each guess. A wrong letter or a burnt-out fuse pops one balloon. Lose them all and it’s splash time.'),
+    h('p', {}, 'Watch the sky! Now and then a seagull goes for a balloon. Tap it to shoo it away. Listen too: the music changes when you’re running low.'),
     h('h2', {}, 'Solo'), h('p', {}, 'Each level is one word. Earn coins for balloons left, quick guesses and perfect words, then spend them on hints. Every 10th level is a boss: a harder word with 5 balloons.'),
     h('h2', {}, '2 players'), h('p', {}, 'Share one phone. Duel over the same word, or type a word yourself in Stump me.'),
     h('h2', {}, 'Race friends'), h('p', {}, '2 to 4 players, each on their own phone. Everyone gets the same word at once and the first to solve it takes the round. First to 3 rounds wins.'),

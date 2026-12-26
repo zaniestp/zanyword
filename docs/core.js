@@ -87,5 +87,7 @@ export class Attempt {
     if (!n) this.miss();
     return n;
   }
+  /** A seagull takes a balloon: not a wrong guess, and never the last one. */
+  peck() { if (this.lives < 2) return false; this.lives--; return true; }
   miss() { this.lives = Math.max(0, this.lives - 1); this.misses++; }
 }

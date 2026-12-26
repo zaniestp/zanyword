@@ -48,6 +48,7 @@ export default {
     if (!SECRET.test(body.secret)) return reply({ error: 'Bad request' }, 400);
     const hash = await sha(body.secret);
     if (url.pathname === '/board') return reply(await board.top(body.range === 'all' ? 'all' : 'week', hash));
+    if (url.pathname === '/public') return reply({ saved: await board.setPublic(hash, body.on === true) });
     if (url.pathname === '/delete') return reply({ deleted: await board.remove(hash) });
     return reply({ error: 'Not found' }, 404);
   }
@@ -97,7 +98,7 @@ export class Room extends DurableObject {
         busy = true;
         const name = cleanId(m.name);
         if (!name || isRude(name)) return refuse('That ID isn’t allowed. Pick another one.');
-        const who = await this.board().enter(await sha(m.secret), name);
+        const who = await this.board().enter(await sha(m.secret), name, m.world === true);
         if (!this.race) return refuse('That room has closed.');
         const old = this.sockets.get(who.pid);
         const why = this.race.active.some(p => p.pid === who.pid) ? null : this.race.active.length >= 4 && !this.race.running ? 'This room is full. It holds 4 players.' : null;
@@ -129,6 +130,8 @@ export class Board extends DurableObject {
       CREATE UNIQUE INDEX IF NOT EXISTS name_tag ON players(name, tag);
       CREATE TABLE IF NOT EXISTS stats(pid TEXT, week TEXT, wins INTEGER DEFAULT 0, rounds INTEGER DEFAULT 0, played INTEGER DEFAULT 0, PRIMARY KEY(pid, week));
       CREATE TABLE IF NOT EXISTS pairs(a TEXT, b TEXT, day TEXT, n INTEGER, PRIMARY KEY(a, b, day));`);
+    // pub: 1 only when an adult has switched on the World board on that phone
+    if (!this.sql.exec('PRAGMA table_info(players)').toArray().some(c => c.name === 'pub')) this.sql.exec('ALTER TABLE players ADD COLUMN pub INTEGER NOT NULL DEFAULT 0');
   }
   one(q, ...a) { return this.sql.exec(q, ...a).toArray()[0]; }
   freeTag(name) {
@@ -139,15 +142,15 @@ export class Board extends DurableObject {
     throw new Error('no free tag');
   }
   /** Find or create the player that owns this phone's key. */
-  enter(hash, name) {
+  enter(hash, name, pub) {
     const now = Date.now(), p = this.one('SELECT pid, name, tag FROM players WHERE hash=?', hash);
     if (!p) {
       const n = { pid: crypto.randomUUID(), name, tag: this.freeTag(name) };
-      this.sql.exec('INSERT INTO players VALUES(?,?,?,?,?)', n.pid, hash, name, n.tag, now);
+      this.sql.exec('INSERT INTO players(pid, hash, name, tag, seen, pub) VALUES(?,?,?,?,?,?)', n.pid, hash, name, n.tag, now, pub ? 1 : 0);
       this.tidy(now); return n;
     }
     if (p.name !== name) { p.name = name; p.tag = this.freeTag(name); }
-    this.sql.exec('UPDATE players SET name=?, tag=?, seen=? WHERE pid=?', p.name, p.tag, now, p.pid);
+    this.sql.exec('UPDATE players SET name=?, tag=?, seen=?, pub=? WHERE pid=?', p.name, p.tag, now, pub ? 1 : 0, p.pid);
     return p;
   }
   /** Forget players who haven't raced for a year. */
@@ -158,6 +161,8 @@ export class Board extends DurableObject {
   }
   /** Save a finished match. Only the first 5 matches a day between the same two players count. */
   record({ winner, players }) {
+    const open = new Set(players.filter(p => this.one('SELECT 1 x FROM players WHERE pid=? AND pub=1', p.pid)).map(p => p.pid));
+    if (!open.size) return;                              // nobody here is on the World board: save nothing
     const day = dayOf(), week = weekOf(), fresh = new Set();
     for (let i = 0; i < players.length; i++) for (let j = i + 1; j < players.length; j++) {
       const [a, b] = [players[i].pid, players[j].pid].sort();
@@ -166,13 +171,13 @@ export class Board extends DurableObject {
       if (n <= 5) { fresh.add(a); fresh.add(b); }
     }
     for (const p of players) {
-      if (!fresh.has(p.pid) || !this.one('SELECT 1 x FROM players WHERE pid=?', p.pid)) continue;
+      if (!fresh.has(p.pid) || !open.has(p.pid)) continue;
       this.sql.exec(`INSERT INTO stats VALUES(?,?,?,?,1) ON CONFLICT(pid,week) DO UPDATE SET wins=wins+excluded.wins, rounds=rounds+excluded.rounds, played=played+1`,
         p.pid, week, p.pid === winner ? 1 : 0, p.rounds);
     }
   }
   top(range, hash) {
-    const where = range === 'week' ? 'WHERE s.week = ?' : 'WHERE ? IS NOT NULL';
+    const where = range === 'week' ? 'WHERE p.pub = 1 AND s.week = ?' : 'WHERE p.pub = 1 AND ? IS NOT NULL';
     const rows = this.sql.exec(`SELECT * FROM (SELECT p.pid, p.hash, p.name, p.tag, SUM(s.wins) wins, SUM(s.rounds) rounds, SUM(s.played) played,
         RANK() OVER (ORDER BY SUM(s.wins) DESC, SUM(s.rounds) DESC) rank FROM stats s JOIN players p USING(pid) ${where} GROUP BY p.pid HAVING SUM(s.rounds) > 0)
       WHERE rank <= 50 OR hash = ? ORDER BY rank, played LIMIT 60`, weekOf(), hash).toArray();
@@ -180,6 +185,7 @@ export class Board extends DurableObject {
     const mine = rows.find(r => r.hash === hash);
     return { rows: rows.filter(r => r.rank <= 50).slice(0, 50).map(line), me: mine ? line(mine) : null };
   }
+  setPublic(hash, on) { this.sql.exec('UPDATE players SET pub=? WHERE hash=?', on ? 1 : 0, hash); return true; }
   remove(hash) {
     const p = this.one('SELECT pid FROM players WHERE hash=?', hash);
     if (!p) return false;

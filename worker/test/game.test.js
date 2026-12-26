@@ -25,6 +25,9 @@ test('word list is sound', () => {
   assert.ok(words.starters > 100 && words.starters < words.easy.length);
   for (const l of [1, 10, 13, 31, 80, 500]) assert.ok(pickWord(words, { ...poolFor(l), boss: l % 10 === 0 }).word);
 });
+test('a gull takes a balloon but never the last, and it is not a mistake', () => {
+  const a = new Attempt('ANT', 2); assert.ok(a.peck()); assert.equal(a.lives, 1); assert.equal(a.misses, 0); assert.ok(!a.peck()); assert.equal(a.lives, 1);
+});
 test('one attempt', () => {
   const a = new Attempt('ICE CREAM', 2);
   assert.equal(a.guess('E'), 2); assert.equal(a.guess('E'), -1); assert.equal(a.guess('Z'), 0); assert.equal(a.lives, 1); assert.equal(a.guess('?'), -1);

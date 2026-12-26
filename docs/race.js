@@ -1,8 +1,8 @@
 // Remote races (2 to 4 phones) and the World board.
 import { SERVER } from './config.js';
-import { me, saveMe, secret, getId, load, save } from './store.js';
-import { h, ic, btn, screen, topbar, sheet, askId, Clock, GameView, feedback, confirmSheet, root } from './ui.js';
-import { home, segment } from './app.js';
+import { me, saveMe, secret, getId, load, save, settings } from './store.js';
+import { h, ic, btn, screen, topbar, sheet, askId, Clock, GameView, feedback, confirmSheet, root, gullToday } from './ui.js';
+import { home, segment, adults } from './app.js';
 import { play, buzz } from './sound.js';
 
 // for testing on your own computer: localStorage 'zanyword-server' = "http://localhost:8787"
@@ -16,6 +16,7 @@ const NO_NET = 'Can’t reach the race server. Check your internet connection an
 /* ---------- menu ---------- */
 export function raceMenu(code = '') {
   if (!server()) return void screen([topbar('Race friends', home), h('div.page', {}, h('p', {}, 'Remote races are coming soon.'))], home);
+  if (!settings.races) return void screen([topbar('Race friends', home), h('div.page', {}, h('h2', {}, 'Races are switched off'), h('p', {}, 'An adult has switched off Race friends on this phone.'), btn('For adults', adults))], home);
   if (!getId()) return void askId(() => raceMenu(code), { title: 'Pick your ID to race' });
   const err = h('p.err', { role: 'alert' });
   const input = h('input.code', { type: 'text', value: code, maxLength: 5, autocomplete: 'off', autocapitalize: 'characters', spellcheck: false, 'aria-label': 'Room code' });
@@ -27,6 +28,7 @@ export function raceMenu(code = '') {
   }, 'go');
   screen([topbar('Race friends', home), h('div.page', {},
     h('p', {}, '2 to 4 players. Same word, same moment. First to solve it takes the round, and first to 3 rounds wins.'),
+    h('p.safe', {}, h('b', {}, 'Stay safe: '), 'only race people you know. Never share your full name, school, address or phone number.'),
     h('button.idchip', { type: 'button', style: 'justify-self:start;align-self:start', onclick: () => askId(() => raceMenu(input.value)) }, getId(), ic('edit')),
     code ? null : make, h('h2', {}, code ? 'You’re invited!' : 'Got a code?'), input, btn('Join room', enter, code ? 'go' : ''), err,
     code ? make : null)], home);
@@ -45,7 +47,7 @@ class Client {
   }
   connect() {
     const ws = this.ws = new WebSocket(server().replace(/^http/, 'ws') + '/room/' + this.code);
-    ws.onopen = () => ws.send(JSON.stringify({ t: 'join', secret: secret(), name: getId() }));
+    ws.onopen = () => ws.send(JSON.stringify({ t: 'join', secret: secret(), name: getId(), world: !!settings.world }));
     ws.onmessage = e => {
       const m = JSON.parse(e.data);
       if (this.done || ws !== this.ws) return;
@@ -97,7 +99,7 @@ class Client {
       v.scene(7, 7); v.fuse(20000); v.toast(`Round ${s.round}`, s.ms); play('go'); return;
     }
     const g = new Set(s.guessed), hits = new Set(s.hits), ended = s.phase !== 'playing';
-    if (was === 'countdown') v.newWord();
+    if (was === 'countdown') { v.newWord(); if (!ended && gullToday()) v.sendGull(2500 + Math.random() * 4000); }
     v.setClue(s.cat, s.clue); v.setWord(s.mask, ended ? [...s.word] : null);
     const count = g.size;
     if (!ended || this.phase !== was) {
@@ -111,7 +113,7 @@ class Client {
     if (!ended) {
       v.setKeys(g, hits, lives === 0); v.scene(lives, 7, lives ? 'play' : 'fall');
       if (lives) { if (this.clock.total && Math.abs(this.clock.time() - s.ms) < 400 && this.clock.running) return; this.clock.start(s.ms); }
-      else { this.clock.stop(); v.fuse(0); v.toast('Splash! Watch the others finish.', 2500); }
+      else { this.clock.stop(); v.fuse(0); if (this.fell !== s.round) { this.fell = s.round; setTimeout(() => { if (this.view === v && this.phase === 'playing') v.toast('Out! Watch the others finish.', 2500); }, 3900); } }
       return;
     }
     this.clock.stop(); v.setKeys(g, hits, true);
@@ -151,6 +153,7 @@ class Client {
 
 /* ---------- World board ---------- */
 export function worldTab(body) {
+  if (!settings.world) return void body.replaceChildren(h('h2', {}, 'The World board is off'), h('p', {}, 'It shows the IDs of players from everywhere. An adult can switch it on.'), btn('For adults', adults));
   const out = h('div', { 'aria-live': 'polite' });
   let want = 0;
   const show = async range => {
@@ -165,6 +168,8 @@ export function worldTab(body) {
     h('p', {}, 'Only live races count here. The first 5 races a day against the same player count. Weeks start on Monday, Singapore time.'));
   show('week');
 }
+/** Tell the server whether this phone's player may appear on the World board. */
+export async function setPublic(on) { if (server()) await api('/public', { secret: secret(), on }); }
 export async function deleteOnline() {
   try { return (await api('/delete', { secret: secret() })).deleted ? 'Your online scores are deleted.' : 'There were no online scores to delete.'; }
   catch { return NO_NET; }

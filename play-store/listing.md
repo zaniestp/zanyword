@@ -23,7 +23,7 @@ SOLO
 RACE FRIENDS
 • 2 to 4 players, each on their own phone
 • Share a room code and race to solve the same word
-• See your race wins on the World board
+• Adults can switch on the World board to show race wins
 
 Pick an ID of up to 4 characters in any language, or use emoji. Solo and two-player games work offline after the first launch. No ads and no purchases.
 
@@ -39,8 +39,12 @@ Check each against the form's own wording. You're responsible for what you submi
 
 - **Ads:** No
 - **App access:** Everything is available without a login
-- **Target audience:** 13 and over. Choosing younger age groups brings in Google's Families rules.
-- **Content rating:** Word game. No violence beyond a cartoon splash, no gambling, no chat. If asked whether players interact or share content, say yes: they see each other's IDs in races.
+- **Target audience:** tick 6-8, 9-12, 13-15 and 16-17. Because this includes children, Google's **Families policy** applies.
+  - No ads, no advertising ID and no location: nothing to add.
+  - Online features: the World board is off until an adult turns it on, adults can switch off races too, and there's a safety reminder before each race. There is no chat.
+  - The app contains WordNet clues for older players at higher levels. They're filtered, but play some Hard words yourself first.
+- **Children's data:** laws such as Singapore's PDPA and the US COPPA may apply to IDs saved online. This isn't legal advice, so check if you're unsure.
+- **Content rating:** Word game. No violence beyond a cartoon fall where a crocodile chomps an explorer (no blood, he loses his hat), no gambling, no chat. If asked whether players interact or share content, say yes: they see each other's IDs in races.
 - **Data safety:**
   - Collects data: Yes. Encrypted in transit: Yes. Users can ask for deletion: Yes (Settings > Delete my online scores)
   - *Personal info > User IDs* (the 4-character ID and its number): collected, optional, for app functionality

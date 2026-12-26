@@ -46,26 +46,69 @@ button{cursor:pointer;background:none;border:0}
 .face{fill:var(--skin)}.shirt{fill:var(--shirt)}.strap{stroke-width:2}.boot{fill:#7A4B2A}.hat path,.hat-float path{fill:var(--hat)}.hat .band{fill:none;stroke:var(--shirt)!important}
 .worry{display:none}
 .scene[data-low=true] .worry{display:block}.scene[data-low=true] .smile{display:none}
-.flyer{transition:transform .7s cubic-bezier(.3,1.500,.5,1);transform:translateY(calc(var(--sink,0)*20px))}
+.flyer{--y:calc(var(--top,3px) + (var(--low,70px) - var(--top,3px))*var(--sink,0));transition:transform .9s cubic-bezier(.3,1.400,.5,1);transform:translate(var(--x,50px),var(--y)) scale(var(--k,.6))}
 .bob{animation:bob 4s ease-in-out infinite;transform-origin:124px 60px}
-@keyframes bob{0%,100%{transform:translateY(0) rotate(-1.200deg)}50%{transform:translateY(-4px) rotate(1.200deg)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1.600deg)}50%{transform:translateY(-6px) rotate(1.600deg)}}
+.cloud{animation:drift-by 70s linear infinite}.c1{animation-delay:-31s}.c2{animation-duration:95s;animation-delay:-42s}.c3{animation-duration:120s;animation-delay:-58s}
+@keyframes drift-by{from{transform:translateX(-620px)}to{transform:translateX(640px)}}
 .hide{fill:var(--croc)}.tooth{fill:#fff;stroke-width:1.600}.eye{fill:#FFF3B0}.brow{stroke-width:3.400}.scales{stroke-width:2}
 .croc{transition:transform .8s cubic-bezier(.3,1.200,.5,1);transform:translateY(calc(26px - var(--sink,0)*26px))}
 .croc-body{animation:drift 6s ease-in-out infinite}@keyframes drift{50%{transform:translate(4px,2px)}}
 .jaw{transition:transform .8s;transform-origin:246px 208px;transform:rotate(calc(var(--sink,0)*13deg - 1deg))}
 .water{stroke:none}.water .w1{fill:var(--swamp)}.water .w2{fill:var(--swamp2)}.water .reeds{stroke:#2b5d41}.water .tail{stroke:#8A5A33}
-.splash{opacity:0;stroke:var(--swamp);stroke-width:5}.hat-float{stroke-width:2.400}
-.scene[data-mood=fall] .flyer{transition:transform .65s cubic-bezier(.6,0,.9,.5);transform:translateY(150px)}
-.scene[data-mood=fall] .splash{animation:show .1s .55s forwards}@keyframes show{to{opacity:1}}
-.scene[data-mood=fall] .splash>path{animation:splash .9s .55s forwards}@keyframes splash{0%{transform:translateY(30px)}35%{transform:none}100%{transform:translateY(60px);opacity:0}}
-.scene[data-mood=fall] .croc{transform:translateY(10px)}
-.scene[data-mood=win] .flyer{transition:transform 1.200s;transform:translateY(-6px)}
-.scene[data-mood=win] .arm{display:none}.scene[data-mood=win] .arm.wave{display:block;animation:wave .5s ease-in-out infinite alternate;transform-origin:125px 146px}
-@keyframes wave{to{transform:rotate(7deg)}}
+.splash{opacity:0;stroke:var(--swamp);stroke-width:5}
+.hat-float,.shout,.under{opacity:0}.aah{display:none;fill:#8E2F2A;stroke:#1C2C4C;stroke-width:1.600}
+.shout{font:900 30px Grandstander,sans-serif;fill:#fff;stroke:#1C2C4C;stroke-width:6;paint-order:stroke;text-anchor:middle}
+.burp{font-size:19px}.hat-float{transform-origin:125px 222px}
+.sinker .arm:not(.wave),.sinker .smile,.sinker .worry{display:none}.sinker .aah,.sinker .wave{display:block}
+.swimmer .leg{stroke:#1C2C4C;stroke-width:9}.swimmer .bite{transform-origin:64px 6px}
+.bubbles circle{fill:#ffffff66;stroke:#fff;stroke-width:1.500;opacity:0}
+
+/* the fall, about 3.7 seconds: pop, scream, splash, chomp, burp (sounds are timed to match in sound.js) */
+.scene[data-mood=fall] .flyer{animation:plunge 1.500s linear forwards}
+@keyframes plunge{0%{transform:translate(var(--x),var(--y)) scale(var(--k));animation-timing-function:cubic-bezier(.2,.7,.4,1)}
+ 32%{transform:translate(var(--x),calc(var(--y) - 62px)) scale(var(--k));animation-timing-function:cubic-bezier(.5,0,.9,.6)}
+ 99%{opacity:1}100%{transform:translate(var(--x),200px) scale(var(--k));opacity:0}}
+.scene[data-mood=fall] .bob{animation:wobble .26s ease-in-out infinite alternate;transform-origin:125px 165px}
+@keyframes wobble{from{transform:rotate(-11deg)}to{transform:rotate(11deg)}}
+.scene[data-mood=fall] .flyer .arm{display:none}.scene[data-mood=fall] .flyer .arm.wave{display:block}
+.scene[data-mood=fall] .flyer :is(.smile,.worry){display:none}.scene[data-mood=fall] .aah{display:block}
+.wl{transform-origin:120px 147px}.wr{transform-origin:130px 147px}
+.scene[data-mood=fall] .wl{animation:flapl .11s linear infinite alternate}.scene[data-mood=fall] .wr{animation:flapr .13s linear infinite alternate}
+@keyframes flapl{from{transform:rotate(-62deg)}to{transform:rotate(48deg)}}@keyframes flapr{from{transform:rotate(62deg)}to{transform:rotate(-48deg)}}
+.scene[data-mood=fall] .legs{animation:wobble .15s linear infinite alternate;transform-origin:125px 170px}
+.scene[data-mood=fall] .splash{animation:show .01s 1.450s forwards}@keyframes show{to{opacity:1}}
+.scene[data-mood=fall] .splash>path{animation:splash .8s 1.450s both}@keyframes splash{0%{transform:translateY(40px)}35%{transform:none}100%{transform:translateY(60px);opacity:0}}
+.scene[data-mood=fall] .croc{animation:dive .6s 1.150s ease-in forwards}@keyframes dive{to{transform:translate(30px,90px) rotate(14deg)}}
+.scene[data-mood=fall] .world{animation:camera 1.750s 1.500s ease-in-out both}
+@keyframes camera{0%{transform:none}20%,78%{transform:translateY(-104px)}100%{transform:none}}
+.scene[data-mood=fall] .under{animation:show .01s 1.500s forwards,hide .01s 3.150s forwards}@keyframes hide{to{opacity:0}}
+.scene[data-mood=fall] .sinker{animation:sink .85s 1.500s ease-out both,hide .01s 2.360s forwards}
+@keyframes sink{from{transform:translate(50px,160px) scale(.6)}to{transform:translate(50px,196px) scale(.6) rotate(-6deg)}}
+.scene[data-mood=fall] .swimmer{animation:swim 1.500s 1.550s both}
+@keyframes swim{0%{transform:translate(430px,300px)}52%{transform:translate(104px,296px)}58%{transform:translate(88px,296px)}100%{transform:translate(84px,300px)}}
+.scene[data-mood=fall] .up{animation:up-jaw 1.500s 1.550s both}.scene[data-mood=fall] .low{animation:low-jaw 1.500s 1.550s both}
+@keyframes up-jaw{0%{transform:rotate(4deg)}35%,51%{transform:rotate(34deg)}56%{transform:none}66%{transform:rotate(13deg)}73%{transform:none}83%{transform:rotate(9deg)}90%,100%{transform:none}}
+@keyframes low-jaw{0%{transform:none}35%,51%{transform:rotate(-22deg)}56%{transform:none}66%{transform:rotate(-8deg)}73%,100%{transform:none}}
+.scene[data-mood=fall] .bubbles circle{animation-name:bubble;animation-duration:.9s;animation-fill-mode:both}
+@keyframes bubble{0%{opacity:0;transform:none}15%{opacity:1}100%{opacity:0;transform:translateY(-66px)}}
+.scene[data-mood=fall] .chomp{animation:shout .65s 2.360s both;transform-origin:126px 254px}
+.scene[data-mood=fall] .burp{animation:shout .8s 3.250s both;transform-origin:178px 190px}
+@keyframes shout{0%{opacity:0;transform:scale(.3) rotate(-8deg)}25%{opacity:1;transform:scale(1.150) rotate(-5deg)}80%{opacity:1;transform:rotate(-5deg)}100%{opacity:0;transform:rotate(-5deg)}}
+.scene[data-mood=fall] .hat-float{animation:hat 1s 3.200s cubic-bezier(.3,1.500,.5,1) forwards}
+@keyframes hat{0%{opacity:1;transform:translateY(40px)}35%{opacity:1;transform:translateY(-34px) rotate(16deg)}100%{opacity:1;transform:translateY(2px) rotate(-5deg)}}
+.scene[data-mood=win] .flyer{transition:transform 1.200s;transform:translate(var(--x),calc(var(--y) - 8px)) scale(var(--k))}
+.scene[data-mood=win] .arm{display:none}.scene[data-mood=win] .arm.wave{display:block;animation:wave .4s ease-in-out infinite alternate}
+@keyframes wave{to{transform:rotate(16deg)}}
 .scene[data-mood=win] .croc{transform:translateY(34px)}
+
+.gull{position:absolute;left:-38px;top:-30px;width:76px;height:64px;padding:2px;z-index:2;touch-action:manipulation}
+.scene .gull svg{position:static;width:72px;height:56px;overflow:visible;stroke:none}.gull.flip svg{transform:scaleX(-1)}
+.gull.calm{pointer-events:none}.wing{animation:flap .22s ease-in-out infinite alternate;transform-origin:44px 34px}
+@keyframes flap{from{transform:scaleY(1)}to{transform:scaleY(-.35)}}
 .confetti{position:absolute;top:-14px;width:9px;height:14px;border-radius:2px;animation:fall 1.900s linear forwards}
 @keyframes fall{to{transform:translate(var(--dx),420px) rotate(var(--r))}}
-.toast{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:var(--ink);color:var(--paper);font-weight:700;padding:7px 16px 5px;border-radius:12px 16px 11px 18px;animation:pop .25s;z-index:3;max-width:92%;text-align:center}
+.toast{position:absolute;left:50%;bottom:7px;transform:translateX(-50%);background:var(--ink);color:var(--paper);font-weight:700;padding:7px 16px 5px;border-radius:12px 16px 11px 18px;animation:pop .25s;z-index:3;max-width:92%;text-align:center}
 @keyframes pop{from{transform:translateX(-50%) scale(.7);opacity:0}}
 
 /* fuse */
@@ -118,7 +161,7 @@ button{cursor:pointer;background:none;border:0}
 .logo{position:absolute;left:0;right:0;top:72px;text-align:center;font-weight:900;font-size:clamp(44px,14vw,66px);line-height:1;letter-spacing:-.02em;z-index:2;pointer-events:none}
 .logo span{color:var(--red)}
 .homescene{display:flex;flex:1;position:relative;min-height:240px}.homescene .scene{flex:1}
-.homescene .scene svg{top:22%;height:78%}
+.homescene .scene svg{top:max(26%,150px);height:calc(100% - max(26%,150px))}
 .home .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .idchip{display:inline-flex;align-items:center;gap:7px;font-weight:700;min-height:46px;padding:4px 14px;border:2px solid var(--line);border-radius:12px 17px 11px 18px;background:var(--paper)}
 .homebar{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:6px 10px}
@@ -152,3 +195,4 @@ input.code{text-transform:uppercase;letter-spacing:.25em;text-align:center}
 .mini{display:flex;justify-content:space-between}
 @media (max-width:380px){.home .two .btn{font-size:18px;padding:8px 6px;white-space:nowrap}.hints{padding-inline:8px;gap:5px}.hint{font-size:14px;column-gap:5px;letter-spacing:-.01em}.hint span{white-space:nowrap}.hint .ic{width:19px;height:19px}}
 .page>*{flex:none}
+.safe{border:2px solid var(--gold);border-radius:12px 17px 11px 18px;padding:9px 13px 7px;color:var(--ink)!important}
