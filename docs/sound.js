@@ -27,6 +27,11 @@ const S = {
   lose: () => [392, 330, 262].forEach((f, i) => tone(f, i * .14, .22)),
   go: () => tone(784, 0, .25),
   gull: () => [0, .22, .44].forEach(t => { tone(1500, t, .16, 'sawtooth', .035, 820); tone(1540, t, .16, 'triangle', .06, 860); }),
+  plip: () => { noise(0, .22, .1, 2600, 500); tone(300, .02, .1, 'sine', .05, 620); },
+  leap: () => tone(160, 0, .4, 'sawtooth', .04, 420),
+  bigsplash: () => { noise(0, .7, .22, 4200, 260); tone(140, 0, .25, 'sine', .16, 45); },
+  snap: () => { noise(0, .07, .28, 3400, 800, null, 'bandpass'); tone(220, 0, .09, 'square', .09, 70); },
+  laugh: () => [0, .15, .3, .45].forEach((t, i) => tone(1350 - i * 90, t, .1, 'sawtooth', .035, 950 - i * 60)),
   shoo: () => { tone(900, 0, .1, 'sawtooth', .05, 1500); tone(700, .1, .12, 'sawtooth', .05, 1300); }
 };
 export const play = n => { if (settings.sound) S[n]?.(); };
@@ -35,17 +40,18 @@ export const buzz = p => { if (settings.buzz) try { navigator.vibrate?.(p); } ca
 /* ---------- the fall: "Aaahhh!", splash, chomp, burp. Times match the animation in style.css ---------- */
 let fall = null;
 export function stopFall() { if (fall) { try { fall.gain.setValueAtTime(0, ctx.currentTime); } catch { /* already gone */ } fall = null; } }
-export function playFall() {
+/** pitch: 1 is Zed's voice, higher is squeakier */
+export function playFall(pitch = 1) {
   stopFall(); if (!settings.sound) return;
   const c = ac(); if (!c) return;
   const out = fall = c.createGain(); out.connect(c.destination);
   // the scream: a buzzy voice through the three resonances of an "aah" vowel
   const now = c.currentTime, v = c.createOscillator(), wob = c.createOscillator(), depth = c.createGain(), g = c.createGain();
-  v.type = 'sawtooth'; v.frequency.setValueAtTime(380, now); v.frequency.exponentialRampToValueAtTime(620, now + .35); v.frequency.exponentialRampToValueAtTime(230, now + 1.45);
+  v.type = 'sawtooth'; v.frequency.setValueAtTime(380 * pitch, now); v.frequency.exponentialRampToValueAtTime(620 * pitch, now + .35); v.frequency.exponentialRampToValueAtTime(230 * pitch, now + 1.45);
   wob.frequency.value = 9; depth.gain.value = 22; wob.connect(depth).connect(v.frequency);
   g.gain.setValueAtTime(.001, now); g.gain.exponentialRampToValueAtTime(.95, now + .12); g.gain.setValueAtTime(.95, now + 1.2); g.gain.exponentialRampToValueAtTime(.001, now + 1.48);
   for (const [f, q, a] of [[850, 7, 1], [1250, 8, .7], [2800, 9, .3]]) {
-    const b = c.createBiquadFilter(), m = c.createGain(); b.type = 'bandpass'; b.frequency.value = f; b.Q.value = q; m.gain.value = a; v.connect(b).connect(m).connect(g);
+    const b = c.createBiquadFilter(), m = c.createGain(); b.type = 'bandpass'; b.frequency.value = f * (1 + (pitch - 1) * .35); b.Q.value = q; m.gain.value = a; v.connect(b).connect(m).connect(g);
   }
   g.connect(out); v.start(now); wob.start(now); v.stop(now + 1.5); wob.stop(now + 1.5);
   // splash

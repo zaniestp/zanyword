@@ -1,7 +1,8 @@
 // Small building blocks: elements, sheets, the 20-second fuse and the game screen.
 import { setScene, icon, GULL } from './art.js';
+import { CAST, byId } from './cast.js';
 import { TURN_MS, cleanId, isRude } from './core.js';
-import { getId, setId, settings } from './store.js';
+import { getId, setId, settings, load, save } from './store.js';
 import { play, buzz, music, playFall, stopFall } from './sound.js';
 
 export const root = document.getElementById('app');
@@ -27,7 +28,7 @@ export const btn = (label, onclick, cls = '', props = {}) =>
 /* ---------- screens and the phone's Back button ---------- */
 let backFn = null;
 export function screen(el, onBack = null) {
-  backFn = onBack; stopFall();
+  backFn = onBack; stopFall(); idle(0);
   if (onBack && !history.state?.zany) history.pushState({ zany: 1 }, '');
   root.replaceChildren(...[el].flat());
 }
@@ -37,6 +38,32 @@ window.addEventListener('popstate', () => {
   history.pushState({ zany: 1 }, '');
   if (open) open.dispatchEvent(new CustomEvent('back')); else backFn?.();
 });
+/* ---------- nobody there? ---------- */
+let idleId = 0, idleAgain = null;
+/** Run fn after ms without a touch or key press. A new screen cancels it. 0 cancels. */
+export function idle(ms, fn) {
+  clearTimeout(idleId); idleAgain = null;
+  if (!ms || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  idleAgain = () => { clearTimeout(idleId); idleId = setTimeout(() => { if (document.hidden) return idleAgain?.(); fn(); }, ms); };
+  idleAgain();
+}
+for (const e of ['pointerdown', 'keydown']) window.addEventListener(e, () => idleAgain?.(), true);
+
+/* ---------- who's hanging from the balloons ---------- */
+/** A random character on a random side. Nobody comes back until all 15 have had a turn. */
+export function nextLook() {
+  let deck = load('deck', []); if (!Array.isArray(deck)) deck = [];
+  const last = load('lastSeen', '');
+  if (!deck.length) {
+    deck = CAST.map(c => c.id);
+    for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+    if (deck.at(-1) === last) deck.unshift(deck.pop());
+  }
+  const id = deck.pop(); save('deck', deck); save('lastSeen', id);
+  return { who: byId(id), flip: Math.random() < .5 };
+}
+export const anyLook = () => ({ who: CAST[Math.floor(Math.random() * CAST.length)], flip: Math.random() < .5 });
+
 export const topbar = (title, onBack, right = null) => h('header.bar', {},
   h('button.round', { type: 'button', 'aria-label': 'Back', onclick: onBack }, ic('back')), h('h1', {}, title), right);
 
@@ -113,6 +140,7 @@ export class GameView {
     this.title = h('h1', {}, title);
     this.el = [h('header.bar', {}, h('button.round', { type: 'button', 'aria-label': 'Back', onclick: onBack }, ic('back')), this.title, right),
       ...(this.strip ? [this.strip] : []), this.sceneEl, this.fuseEl, h('div.clue', {}, this.cat, this.clue), this.word, pad, ...(hints ? [hints] : [])];
+    this.look = nextLook();
     this.shown = '';
     this.onKey = onKey;
     screen(this.el, onBack);
@@ -125,8 +153,8 @@ export class GameView {
   }
   scene(lives, max, mood = 'play') {
     const was = this.mood; this.mood = mood;
-    setScene(this.sceneEl, lives, max, mood); this.sceneEl.setAttribute('aria-label', `${lives} balloons left`);
-    if (mood === 'fall' && was !== 'fall') { playFall(); buzz([60, 1400, 180, 700, 70, 200, 60]); }
+    setScene(this.sceneEl, lives, max, mood, this.look); this.sceneEl.setAttribute('aria-label', `${this.look.who.name}, ${lives} balloons left`);
+    if (mood === 'fall' && was !== 'fall') { playFall(this.look.who.pitch); buzz([60, 1400, 180, 700, 70, 200, 60]); }
     if (mood !== 'fall' && was === 'fall') stopFall();
     if (mood !== 'play') this.scareGull();
     music(mood !== 'play' ? null : { 3: 'bounce', 2: 'danger1', 1: 'danger2' }[lives] || null,
