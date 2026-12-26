@@ -4,6 +4,7 @@ import { me, saveMe, settings, saveSettings, getId, addLocal, locals, wipe, load
 import { h, ic, btn, screen, topbar, sheet, confirmSheet, askId, Clock, GameView, feedback, applyTheme, root, gullToday, idle, nextLook, anyLook, answer } from './ui.js';
 import { setScene } from './art.js';
 import { play, buzz } from './sound.js';
+import { knowWords } from './speak.js';
 import { VERSION, SERVER } from './config.js';
 import { demo } from './demo.js';
 import { raceMenu, worldTab, deleteOnline, setPublic } from './race.js';
@@ -389,6 +390,7 @@ function adultPage() {
     btn('Done', leave, 'go'))], leave);
 }
 const NEWS = [
+  ['1.4.0', '27 December 2026', ['Meet Emma! She reads every clue and word in the game, in one clear voice on every device.', 'Clips you’ve heard also work offline.']],
   ['1.3.0', '27 December 2026', ['Tap the speaker to hear a clue read aloud. When a word is over, tap it to hear how the word is said.', 'Class games: teachers can pick an age group or use their own words, choose when the game ends, and share it with a QR code or a link.', 'Listen and spell: hear a word, then spell it.', 'Want more of a challenge? Switch on Harder levels in Settings.']],
   ['1.2.1', '26 December 2026', ['Changed your mind? Every card now has a way out: Cancel, or Leave game while you’re playing.']],
   ['1.2.0', '26 December 2026', ['15 characters take turns on the balloons, from a chef to a cat lady. See what Mossy burps back up!', 'They can hang on the left or the right, with Mossy waiting on the other side.', 'Leave the game alone for a bit and watch Mossy chase the seagull. Tap to start.', 'This page!']],
@@ -424,6 +426,7 @@ document.addEventListener('visibilitychange', () => {
 applyTheme();
 try {
   words = await (await fetch('words.json')).json();
+  knowWords(words);
   const link = location.hash;
   const room = (new URLSearchParams(location.search).get('room') || '').toUpperCase();
   home();

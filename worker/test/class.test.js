@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { harderFor, pickWord, poolFor } from '../../docs/core.js';
 import { parseWords, cleanGame, packGame, unpackGame, goal, checkWord, MAX_WORDS } from '../../docs/classdata.js';
-import { pickVoice } from '../../docs/speak.js';
+import { pickVoice, clipName, knowWords, hasClip } from '../../docs/speak.js';
 import { qr } from '../../docs/qr.js';
 const words = JSON.parse(readFileSync(new URL('../../docs/words.json', import.meta.url)));
 
@@ -46,4 +46,11 @@ test('the voice is English and lives on the device', () => {
 });
 test('QR codes grow with the text and say no when it is too long', () => {
   assert.equal(qr('HELLO').length, 21); assert.ok(qr('x'.repeat(1200), 25)); assert.equal(qr('x'.repeat(1300), 25), null);
+});
+test('every word and clue has a recording, and nothing is left over', () => {
+  knowWords(words); const dir = new URL('../../docs/voice/', import.meta.url), files = new Set(readdirSync(dir)), need = new Set();
+  for (const d of ['easy', 'medium', 'hard']) for (const [w, c, clue] of words[d]) for (const t of [w, `${words.cats[c]}. ${clue}`]) {
+    const f = clipName(t) + '.mp3'; assert.ok(hasClip(t)); assert.ok(files.has(f), `no recording of "${t}": run tools/build_voice.py`); assert.ok(statSync(new URL(f, dir)).size > 1500, t); need.add(f);
+  }
+  assert.equal(need.size, files.size); assert.ok(!hasClip('zorble'));
 });
