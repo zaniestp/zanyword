@@ -18,7 +18,7 @@ export function wipe() {
 const FRESH = { level: 1, coins: 100, streak: 0, best: 0, played: 0, won: 0, perfect: 0, fastest: null, races: 0, raceWins: 0, recent: [] };
 export const me = Object.assign({}, FRESH, load('me', {}));
 export const saveMe = () => save('me', me);
-export const settings = Object.assign({ sound: true, buzz: true, theme: 'auto', keys: 'qwerty' }, load('settings', {}));
+export const settings = Object.assign({ sound: true, buzz: true, music: true, theme: 'auto', keys: 'qwerty', races: true, world: false }, load('settings', {}));
 export const saveSettings = () => save('settings', settings);
 
 export const getId = () => load('id', '');

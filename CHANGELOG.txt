@@ -1,5 +1,13 @@
 zanyWord change history
 
+v1.1.0 (26 Dec 2026)
+- Zed and his balloons are smaller, start near the top and sink with every balloon lost; clouds drift
+- Seagull: on 20% of words it goes for a balloon. Tap to shoo it. It only flies past in races
+- New fall: scream, flapping arms, splash, underwater chomp and a burp. Tap to skip
+- Music: a bouncy tune at 3 balloons, a creeping one at 2 and 1. Switch in Settings
+- For ages 6 to 18: World board is off until an adult switches it on (year of birth, then a PIN)
+- Race wins are saved online only while the World board is on; safety reminder before races
+
 v1.0.1 (26 Dec 2026)
 - QWERTY keyboard, with ABC (bigger keys) as a choice in Settings
 - Fixed: Settings buttons were squashed on short phones

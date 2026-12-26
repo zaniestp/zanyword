@@ -7,7 +7,9 @@ Guess the word before the balloons pop. A web game for phones, also packaged for
 - **Solo:** levels, streaks, coins and hints. Every 10th level is a boss word.
 - **2 players, one phone:** Duel over the same word, or type your own in Stump me.
 - **Race friends:** 2 to 4 phones, same word, live. First to 3 rounds wins.
-- **Scores:** Me, This phone, and a World board for races.
+- **Scores:** Me, This phone, and a World board for races (off until an adult switches it on).
+- **Look out for:** a seagull on 20% of words, and music that changes as balloons run out.
+- Made for ages 6 to 18.
 - 20 seconds for each guess and 7 balloons. IDs are up to 4 characters in any language, or emoji.
 - QWERTY keyboard, or ABC with bigger keys (in Settings).
 

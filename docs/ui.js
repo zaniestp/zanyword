@@ -1,8 +1,8 @@
 // Small building blocks: elements, sheets, the 20-second fuse and the game screen.
-import { setScene, icon } from './art.js';
+import { setScene, icon, GULL } from './art.js';
 import { TURN_MS, cleanId, isRude } from './core.js';
 import { getId, setId, settings } from './store.js';
-import { play, buzz } from './sound.js';
+import { play, buzz, music, playFall, stopFall } from './sound.js';
 
 export const root = document.getElementById('app');
 
@@ -27,7 +27,7 @@ export const btn = (label, onclick, cls = '', props = {}) =>
 /* ---------- screens and the phone's Back button ---------- */
 let backFn = null;
 export function screen(el, onBack = null) {
-  backFn = onBack;
+  backFn = onBack; stopFall();
   if (onBack && !history.state?.zany) history.pushState({ zany: 1 }, '');
   root.replaceChildren(...[el].flat());
 }
@@ -92,6 +92,11 @@ export class Clock {
   }
 }
 
+/** True while a message is open or the app is in the background. */
+const busy = () => document.hidden || !!root.querySelector('.sheet');
+/** A gull visits on 20% of words. */
+export const gullToday = () => Math.random() < .2;
+
 /* ---------- the game screen used by every mode ---------- */
 export class GameView {
   constructor({ title, onBack, onKey, right = null, hints = null, players = false }) {
@@ -118,7 +123,62 @@ export class GameView {
     this.num.textContent = Math.ceil(ms / 1000);
     this.fuseEl.classList.toggle('hot', ms <= 5000);
   }
-  scene(lives, max, mood) { setScene(this.sceneEl, lives, max, mood); this.sceneEl.setAttribute('aria-label', `${lives} balloons left`); }
+  scene(lives, max, mood = 'play') {
+    const was = this.mood; this.mood = mood;
+    setScene(this.sceneEl, lives, max, mood); this.sceneEl.setAttribute('aria-label', `${lives} balloons left`);
+    if (mood === 'fall' && was !== 'fall') { playFall(); buzz([60, 1400, 180, 700, 70, 200, 60]); }
+    if (mood !== 'fall' && was === 'fall') stopFall();
+    if (mood !== 'play') this.scareGull();
+    music(mood !== 'play' ? null : { 3: 'bounce', 2: 'danger1', 1: 'danger2' }[lives] || null,
+      () => !root.contains(this.sceneEl) ? 'stop' : busy() ? 'hold' : 'on');
+  }
+  /** Show the ending, then carry on. A tap skips it. */
+  finale(ms, next) {
+    const start = performance.now();
+    const go = () => {
+      clearTimeout(id); root.removeEventListener('pointerdown', skip, true); root.removeEventListener('click', eat, true);
+      stopFall(); if (root.contains(this.sceneEl) && !root.querySelector('.sheet')) next();
+    };
+    let eating = false;
+    const skip = e => { if (!root.contains(this.sceneEl)) return go(); if (performance.now() - start < 500 || e.target.closest('.bar')) return; eating = true; clearTimeout(id); setTimeout(go, 60); };
+    const eat = e => { if (eating) { e.stopPropagation(); e.preventDefault(); } };     // the skipping tap must not press anything else
+    const id = setTimeout(go, ms);
+    root.addEventListener('pointerdown', skip, true); root.addEventListener('click', eat, true);
+  }
+  /** Send a seagull after a delay. With hit(), it goes for a balloon unless it's tapped. Without, it only flies past. */
+  sendGull(delay, hit = null) {
+    this.scareGull();
+    let wait = delay, bird = null, fly = null, gone = false;
+    const box = this.sceneEl, right = Math.random() < .5;
+    const done = () => { clearInterval(id); bird?.remove(); if (this.gull === ctl) this.gull = null; };
+    const leave = () => {
+      if (gone) return; gone = true; bird.classList.add('calm');
+      const m = new DOMMatrix(getComputedStyle(bird).transform);
+      fly?.cancel();
+      fly = bird.animate([{ transform: `translate(${m.e}px,${m.f}px)` }, { transform: `translate(${right ? -90 : box.clientWidth + 90}px,${-70}px)` }], { duration: 1100, easing: 'ease-in', fill: 'forwards' });
+      fly.onfinish = done;
+    };
+    const launch = () => {
+      const w = box.clientWidth, a = box.getBoundingClientRect(), b = box.querySelector('.bunch').getBoundingClientRect();
+      const x = hit ? b.left - a.left + b.width / 2 + (right ? 26 : -26) : (right ? -90 : w + 90), y = hit ? Math.max(26, b.top - a.top + b.height * .4) : box.clientHeight * .3;
+      bird = h('button.gull' + (right ? '' : '.flip') + (hit ? '' : '.calm'), { type: 'button', 'aria-label': 'Shoo the seagull away', html: GULL, tabIndex: hit ? 0 : -1, onclick: () => {
+        if (gone) return; play('shoo'); this.toast('Shoo! Balloon saved!'); leave(); } });
+      box.append(bird); play('gull');
+      if (hit) this.toast('Seagull! Tap it to shoo it away!', 2200);
+      fly = bird.animate([{ transform: `translate(${right ? w + 45 : -45}px,${hit ? box.clientHeight * .55 : y}px)` }, { transform: `translate(${w / 2 + (right ? 60 : -60)}px,${y + 14}px)`, offset: hit ? .55 : .5 }, { transform: `translate(${x}px,${y}px)` }],
+        { duration: hit ? 3400 : 4600, fill: 'forwards' });
+      fly.onfinish = () => { if (!hit) return done(); if (!gone) { hit(); leave(); } };
+    };
+    const ctl = { leave: () => bird ? leave() : done() };
+    this.gull = ctl;
+    const id = setInterval(() => {
+      if (!root.contains(box)) return done();
+      const stop = busy();
+      if (!bird) { if (!stop && (wait -= 100) <= 0) launch(); return; }
+      if (stop && fly.playState === 'running') fly.pause(); else if (!stop && fly.playState === 'paused') fly.play();
+    }, 100);
+  }
+  scareGull() { this.gull?.leave(); }
   setClue(cat, clue) { this.cat.textContent = cat || ''; this.clue.textContent = clue || ''; }
   /** mask: letters found so far, null for blanks, ' ' for spaces. full: the answer, shown at the end. */
   setWord(mask, full = null) {
