@@ -170,6 +170,7 @@ button{cursor:pointer;background:none;border:0}
 @keyframes fade{from{opacity:0}}
 .sheet>div{width:100%;max-height:92%;overflow:auto;background:var(--paper);border-radius:26px 34px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom));display:grid;gap:12px;animation:up .25s}
 @keyframes up{from{transform:translateY(60px)}}
+.sheet .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:sticky;bottom:calc(-20px - env(safe-area-inset-bottom));margin:0 -20px calc(-20px - env(safe-area-inset-bottom));padding:8px 20px calc(16px + env(safe-area-inset-bottom));background:var(--paper)}  /* stays in view above the keyboard */
 .sheet h2{font-size:28px;line-height:1.150;font-weight:800}
 .sheet .big{font-size:30px;font-weight:800;letter-spacing:.06em;overflow-wrap:anywhere;line-height:1.200}
 label{display:grid;gap:4px;font-weight:700}

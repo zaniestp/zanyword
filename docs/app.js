@@ -63,17 +63,18 @@ function solo() {
   const bTime = hint('time', 'clock', '+10 sec', () => clock.add(10000));
 
   const v = new GameView({ title: boss ? `Boss level ${level}` : `Level ${level}`, right, hints: h('div.hints', {}, bShow, bCut, bTime), onKey: guess,
-    onBack: () => {
-      if (over) return home();
-      pause();
-      confirmSheet('Leave this word?', me.streak ? `Your streak of ${me.streak} will end.` : 'You’ll get a new word next time.', 'Leave',
-        () => { over = true; clock.stop(); me.streak = 0; saveMe(); home(); }, resume);
-    } });
+    onBack: () => quit() });
   const clock = new Clock((t, n) => v.fuse(t, n), () => { a.miss(); feedback(0); v.toast('Time’s up! Pop!'); next(); });
   let pausedAt = 0;
   const pause = () => { if (!pausedAt) { pausedAt = performance.now(); clock.pause(); } };
   const resume = () => { if (pausedAt) { away += performance.now() - pausedAt; pausedAt = 0; } if (!over) clock.resume(); };
-  active = { pause, resume, over: () => over };
+  const quit = () => {
+    if (over) return home();
+    pause();
+    confirmSheet('Leave this word?', me.streak ? `Your streak of ${me.streak} will end.` : 'You’ll get a new word next time.', 'Leave',
+      () => { over = true; clock.stop(); me.streak = 0; saveMe(); home(); }, resume);
+  };
+  active = { pause, resume, quit, over: () => over };
 
   function draw() {
     coins.textContent = me.coins;
@@ -171,6 +172,7 @@ function duel(names, d) {
     if (over) return home();
     active?.pause(); confirmSheet('End this duel?', 'The scores so far won’t be saved.', 'End duel', () => { over = true; active = null; home(); }, () => active?.resume());
   };
+  const leave = () => { quit(); return false; };          // from the card between words, which stays open underneath
   function play1() {
     round++;
     const { word, cat, clue } = pickWord(words, { d }, used); used.push(word.toLowerCase());
@@ -183,7 +185,7 @@ function duel(names, d) {
     const clock = new Clock((t, n) => v.fuse(t, n), () => { v.scareGull(); a[turn].miss(); feedback(0); if (!a[turn].out) v.scene(a[turn].lives, LIVES); after('Time’s up!'); });
     active = {
       pause: () => { paused = true; clearTimeout(waiting); clock.pause(); },
-      resume: () => { paused = false; if (!done) waiting ? begin() : clock.resume(); }, over: () => done };
+      resume: () => { paused = false; if (!done) waiting ? begin() : clock.resume(); }, quit, over: () => done };
     const draw = locked => {
       v.setWord(a[0].mask(), done ? word : null); v.setKeys(a[0].guessed, a[0].letters, locked);
       strip(v, [0, 1].map(i => ({ name: names[i], score: score[i], on: !done && i === turn, off: a[i].out, note: dots(a[i].lives) })));
@@ -216,7 +218,7 @@ function duel(names, d) {
           h('div.big', {}, word), h('p', {}, clue),
           h('p', {}, h('b', {}, `${names[0]} ${score[0]}, ${names[1]} ${score[1]}`)),
           btn(last ? 'Play again' : 'Next word', () => { close(); last ? duel(names, d) : play1(); }, 'go'),
-          last ? h('button.plain', { type: 'button', onclick: () => { close(); home(); } }, 'Home') : null], () => { close(); last ? home() : play1(); });
+          last ? h('button.plain', { type: 'button', onclick: () => { close(); home(); } }, 'Home') : btn('Leave game', leave)], last ? home : leave);
         if (last) idle(END_IDLE, () => demo(home));
       });
     }
@@ -244,8 +246,9 @@ function stump(names) {
       if (isRude(word) || isRude(c.value)) return void (err.textContent = 'That one isn’t allowed. Try another.');
       const clue = c.value.trim();
       const close = sheet([h('h2', {}, `Pass the phone to ${names[guesser]}`), h('p', {}, 'The 20-second timer starts when you tap Ready.'),
-        btn(`${names[guesser]} is ready`, () => { close(); guessIt(word, clue, guesser, setter); }, 'go')], () => {});
-      w.blur(); c.blur(); w.value = ''; c.value = '';
+        btn(`${names[guesser]} is ready`, () => { close(); guessIt(word, clue, guesser, setter); }, 'go'), btn('Cancel', () => { close(); undo(); })], () => undo());
+      const typed = [w.value, c.value], undo = () => { [w.value, c.value] = typed; w.focus(); };
+      w.blur(); c.blur(); w.value = ''; c.value = '';      // the word would show behind the card
     };
     const box = h('div.page', {}, h('h2', {}, `${names[setter]}, stump ${names[guesser]}!`), h('p', {}, `Don’t let ${names[guesser]} see the screen.`),
       h('label', {}, 'Your word (up to 16 letters and spaces)', w), h('label', {}, 'A clue, if you’re feeling kind', c), err, btn('Done', go, 'go'));
@@ -256,7 +259,7 @@ function stump(names) {
     const a = new Attempt(word); let done = false;
     const v = new GameView({ title: `${names[g]} is guessing`, onKey: guess, players: true, onBack: () => { if (done) return; clock.pause(); quit(() => clock.resume()); } });
     const clock = new Clock((t, n) => v.fuse(t, n), () => { a.miss(); feedback(0); v.toast('Time’s up! Pop!'); next(); });
-    active = { pause: () => clock.pause(), resume: () => { if (!done) clock.resume(); }, over: () => done };
+    active = { pause: () => clock.pause(), resume: () => { if (!done) clock.resume(); }, quit: () => quit(() => clock.resume()), over: () => done };
     const draw = () => { v.setWord(a.mask(), done ? word : null); v.setKeys(a.guessed, a.letters, done);
       strip(v, [0, 1].map(i => ({ name: names[i], score: score[i], on: i === g, note: i === g ? dots(a.lives) : 'Set the word' })));
       if (!done) v.scene(a.lives, LIVES); };
@@ -268,11 +271,11 @@ function stump(names) {
       draw(); v.scene(a.lives, LIVES, a.solved ? 'win' : 'fall'); if (a.solved) { play('win'); v.confetti(); }
       v.finale(a.solved ? 1400 : FALL_MS, () => {
         const last = turn === 4; if (last) record(names, score);
-        const go = () => { close(); last ? stump(names) : write(); };
+        const go = () => { close(); last ? stump(names) : write(); }, leave = () => { quit(() => {}); return false; };
         const close = sheet([h('h2', {}, last ? (score[0] === score[1] ? 'It’s a draw!' : `${names[score[0] > score[1] ? 0 : 1]} wins!`) : a.solved ? `${names[g]} got it!` : `${names[s]} stumped you!`),
           h('div.big', {}, word), h('p', {}, `${names[who]} gets ${pts} points.`), h('p', {}, h('b', {}, `${names[0]} ${score[0]}, ${names[1]} ${score[1]}`)),
           btn(last ? 'Play again' : `${names[turn % 2]} sets the next word`, go, 'go'),
-          last ? h('button.plain', { type: 'button', onclick: () => { close(); home(); } }, 'Home') : null], last ? home : go);
+          last ? h('button.plain', { type: 'button', onclick: () => { close(); home(); } }, 'Home') : btn('Leave game', leave)], last ? home : leave);
         if (last) idle(END_IDLE, () => demo(home));
       });
     }
@@ -346,7 +349,7 @@ export function adults() {
       if (await sha(i.value) === pin) { close(); unlocked = true; return adultPage(); }
       i.value = ''; err.textContent = 'That PIN isn’t right.'; if (++tries >= 5) { refused = Date.now(); close(); adults(); }
     };
-    const close = sheet([h('h2', {}, 'For adults'), h('label', {}, 'Enter your 4-digit PIN', i), err, btn('Open', go, 'go'), btn('Cancel', () => close())], () => {});
+    const close = sheet([h('h2', {}, 'For adults'), h('label', {}, 'Enter your 4-digit PIN', i), err, h('div.acts', {}, btn('Cancel', () => close()), btn('Open', go, 'go'))], () => {});
     return;
   }
   const year = box(4);
@@ -361,9 +364,9 @@ export function adults() {
       if (a.value !== b.value) return void (e2.textContent = 'The two PINs don’t match.');
       save('pin', await sha(a.value)); unlocked = true; shut(); adultPage();
     };
-    const shut = sheet([h('h2', {}, 'Make a PIN'), h('p', {}, 'You’ll need it to open this page again. Keep it from young players.'), h('label', {}, '4-digit PIN', a), h('label', {}, 'Same PIN again', b), e2, btn('Save PIN', done, 'go')], () => {});
+    const shut = sheet([h('h2', {}, 'Make a PIN'), h('p', {}, 'You’ll need it to open this page again. Keep it from young players.'), h('label', {}, '4-digit PIN', a), h('label', {}, 'Same PIN again', b), e2, h('div.acts', {}, btn('Cancel', () => shut()), btn('Save PIN', done, 'go'))], () => {});
   };
-  const close = sheet([h('h2', {}, 'What year were you born?'), h('label', {}, 'Year', year), h('p', {}, 'We don’t save this.'), err, btn('Next', next, 'go'), btn('Cancel', () => close())], () => {});
+  const close = sheet([h('h2', {}, 'What year were you born?'), h('label', {}, 'Year', year), h('p', {}, 'We don’t save this.'), err, h('div.acts', {}, btn('Cancel', () => close()), btn('Next', next, 'go'))], () => {});
 }
 function adultPage() {
   const leave = () => { unlocked = false; home(); }, say = h('p.err', { role: 'status' });
@@ -379,6 +382,7 @@ function adultPage() {
     btn('Done', leave, 'go'))], leave);
 }
 const NEWS = [
+  ['1.2.1', '26 December 2026', ['Changed your mind? Every card now has a way out: Cancel, or Leave game while you’re playing.']],
   ['1.2.0', '26 December 2026', ['15 characters take turns on the balloons, from a chef to a cat lady. See what Mossy burps back up!', 'They can hang on the left or the right, with Mossy waiting on the other side.', 'Leave the game alone for a bit and watch Mossy chase the seagull. Tap to start.', 'This page!']],
   ['1.1.0', '26 December 2026', ['A cheeky seagull goes for your balloons. Tap it to shoo it away.', 'A brand new fall, with a scream, a splash and a chomp.', 'Music when you’re running low on balloons.', 'Adults can switch online features on or off.']],
   ['1.0.1', '26 December 2026', ['QWERTY keyboard, or ABC with bigger keys.']],
@@ -404,7 +408,7 @@ document.addEventListener('visibilitychange', () => {
   if (!document.hidden || !active || active.over() || root.querySelector('.sheet')) return;
   const game = active; game.pause();
   const go = () => { close(); game.resume(); };
-  const close = sheet([h('h2', {}, 'Paused'), h('p', {}, 'The fuse is waiting for you.'), btn('Keep playing', go, 'go')], () => game.resume());
+  const close = sheet([h('h2', {}, 'Paused'), h('p', {}, 'The fuse is waiting for you.'), btn('Keep playing', go, 'go'), btn('Leave game', () => { close(); game.quit(); })], () => game.resume());
 });
 
 applyTheme();

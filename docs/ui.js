@@ -33,9 +33,9 @@ export function screen(el, onBack = null) {
   root.replaceChildren(...[el].flat());
 }
 window.addEventListener('popstate', () => {
-  const open = root.querySelector('.sheet');
+  const open = [...root.querySelectorAll('.sheet')].at(-1);           // the top card
   if (!backFn && !open) return;
-  history.pushState({ zany: 1 }, '');
+  if (backFn) history.pushState({ zany: 1 }, '');
   if (open) open.dispatchEvent(new CustomEvent('back')); else backFn?.();
 });
 /* ---------- nobody there? ---------- */
@@ -67,11 +67,13 @@ export const anyLook = () => ({ who: CAST[Math.floor(Math.random() * CAST.length
 export const topbar = (title, onBack, right = null) => h('header.bar', {},
   h('button.round', { type: 'button', 'aria-label': 'Back', onclick: onBack }, ic('back')), h('h1', {}, title), right);
 
+/** A card. onBack is what the phone's Back button does; if it returns false the card stays open. */
 export function sheet(kids, onBack = null) {
   const box = h('div', { role: 'dialog', 'aria-modal': 'true' }, kids);
   const el = h('div.sheet', {}, box);
   const close = () => el.remove();
-  el.addEventListener('back', () => { if (onBack) { close(); onBack(); } });
+  el.addEventListener('back', () => { if (onBack && onBack() !== false) close(); });
+  if (onBack && !history.state?.zany) history.pushState({ zany: 1 }, '');      // so Back closes the card, not the app
   root.append(el);
   (box.querySelector('input') || box.querySelector('button'))?.focus({ preventScroll: true });
   return close;
@@ -97,7 +99,7 @@ export function askId(done, { title = 'Pick your ID', value = getId(), keep = tr
   const show = h('p.big', {}, cleanId(value) || ' ');
   input.addEventListener('input', () => { err.textContent = ''; show.textContent = cleanId(input.value) || ' '; });
   const close = sheet([h('h2', {}, title), h('label', {}, 'Up to 4 letters, in any language, or emoji', input), show,
-    h('p', {}, 'Others can see it, so don’t use your full name.'), err, btn('Save', ok, 'go')], () => {});
+    h('p', {}, 'Others can see it, so don’t use your full name.'), err, h('div.acts', {}, btn('Cancel', () => close()), btn('Save', ok, 'go'))], () => {});
 }
 
 /* ---------- the 20-second fuse ---------- */

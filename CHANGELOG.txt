@@ -1,5 +1,11 @@
 zanyWord change history
 
+v1.2.1 (26 Dec 2026)
+- Cancel button on the Pick your ID, Make a PIN and Pass the phone cards
+- Leave game button on the Paused card and on the cards between words in Duel and Stump me
+- The phone's Back button closes the top card (it could close the app from the home screen), and asks
+  before leaving a game between words
+
 v1.2.0 (26 Dec 2026)
 - 15 characters take turns on the balloons: Zed, policeman, teacher, lady in a flower hat, burglar,
   postman, fireman, two tourists, delivery man, delivery woman, chef, cat lady, doctor and zookeeper
