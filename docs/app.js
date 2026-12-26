@@ -1,15 +1,17 @@
 // zanyWord: home, solo, two players on one phone, scores and settings.
-import { LIVES, BOSS_LIVES, Attempt, pickWord, poolFor, isRude } from './core.js';
+import { LIVES, BOSS_LIVES, Attempt, pickWord, poolFor, harderFor, isRude } from './core.js';
 import { me, saveMe, settings, saveSettings, getId, addLocal, locals, wipe, load, save } from './store.js';
-import { h, ic, btn, screen, topbar, sheet, confirmSheet, askId, Clock, GameView, feedback, applyTheme, root, gullToday, idle, nextLook, anyLook } from './ui.js';
+import { h, ic, btn, screen, topbar, sheet, confirmSheet, askId, Clock, GameView, feedback, applyTheme, root, gullToday, idle, nextLook, anyLook, answer } from './ui.js';
 import { setScene } from './art.js';
 import { play, buzz } from './sound.js';
 import { VERSION, SERVER } from './config.js';
 import { demo } from './demo.js';
 import { raceMenu, worldTab, deleteOnline, setPublic } from './race.js';
+import { classGame, classIntro, teachers, openLink } from './class.js';
 
-let words;
+export let words;
 let active = null;                                   // the running local game, so it can pause
+export const setActive = a => { active = a; };
 
 /* ================= home ================= */
 export function home() {
@@ -22,7 +24,7 @@ export function home() {
       h('div.homebar', {}, chip, h('button.round', { type: 'button', 'aria-label': 'Settings', onclick: settingsPage }, ic('gear'))),
       h('h1.logo', {}, 'zany', h('span', {}, 'Word')), scene),
     h('nav.home', {},
-      btn(`Play level ${me.level}`, solo, 'go'),
+      classGame() ? h('div.two', {}, btn('Class game', () => classIntro(classGame()), 'go'), btn(`Level ${me.level}`, solo)) : btn(`Play level ${me.level}`, solo, 'go'),
       h('div.two', {}, btn('2 players', twoMenu), btn('Race friends', () => raceMenu())),
       h('div.two', {}, btn('Scores', () => scores()), btn('How to play', howTo)))));
   const rest = () => idle(HOME_IDLE, () => root.querySelector('.sheet') ? rest() : demo(home));
@@ -39,9 +41,10 @@ const COST = { show: 30, cut: 20, time: 10 };
 
 function solo() {
   const level = me.level, boss = level % 10 === 0;
-  const { word, cat, clue } = pickWord(words, { ...poolFor(level), boss }, me.recent);
+  const hard = settings.harder ? harderFor(level) : null, ms = hard?.ms;
+  const { word, cat, clue } = pickWord(words, { ...poolFor(level), boss, climb: hard?.climb }, me.recent);
   me.recent = [word.toLowerCase(), ...me.recent].slice(0, 100); saveMe();
-  const a = new Attempt(word, boss ? BOSS_LIVES : LIVES);
+  const a = new Attempt(word, boss ? BOSS_LIVES : hard ? hard.lives : LIVES);
   const cut = new Set(); let quick = 0, hinted = false, over = false, began = performance.now(), away = 0;
 
   const coins = h('span'); const right = h('div.coins', { 'aria-label': 'Coins' }, ic('coin'), coins);
@@ -53,7 +56,7 @@ function solo() {
   const bShow = hint('show', 'eye', 'Show one', () => {
     const left = [...a.letters].filter(l => !a.guessed.has(l));
     a.guess(left[Math.floor(Math.random() * left.length)]);
-    play('hit'); if (a.solved) finish(true); else clock.start();
+    play('hit'); if (a.solved) finish(true); else clock.start(ms, ms);
   });
   const bCut = hint('cut', 'cut', 'Remove 3', () => {
     const wrong = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].filter(l => !a.letters.has(l) && !a.guessed.has(l) && !cut.has(l));
@@ -93,7 +96,7 @@ function solo() {
   function next() {
     if (a.solved) return finish(true);
     if (a.out) return finish(false);
-    draw(); clock.start();
+    draw(); clock.start(ms, ms);
   }
   function finish(won) {
     over = true; clock.stop(); active = null;
@@ -115,7 +118,7 @@ function solo() {
     if (won) { play('win'); buzz([30, 40, 30]); v.confetti(); }
     v.finale(won ? 1300 : FALL_MS, () => {
       const close = sheet([
-        h('h2', {}, won ? 'You got it!' : `${v.look.who.name} took a dip!`), h('div.big', {}, word), h('p', {}, clue),
+        h('h2', {}, won ? 'You got it!' : `${v.look.who.name} took a dip!`), answer(word), h('p', {}, clue),
         won ? h('p', {}, h('b', {}, `+${earned} coins. `), lines.join(', ')) : h('p', {}, 'You’ll stay on this level and get a new word.'),
         won && me.streak > 1 ? h('p', {}, `${me.streak} wins in a row${me.streak === me.best ? ', your best yet' : ''}.`) : null,
         btn(won ? `Play level ${me.level}` : 'Try a new word', () => { close(); solo(); }, 'go'),
@@ -123,7 +126,7 @@ function solo() {
       idle(END_IDLE, () => demo(solo, home));
     });
   }
-  v.setClue(cat, clue); draw(); clock.start();
+  v.clock = clock; v.setClue(cat, clue); draw(); clock.start(ms, ms);
   if (boss) v.toast('Boss word! Only 5 balloons', 2200);
   if (gullToday()) v.sendGull(3000 + Math.random() * 5000, () => peck(a, v, () => draw()));
 }
@@ -215,14 +218,14 @@ function duel(names, d) {
         if (last) { over = true; active = null; record(names, score); }
         const top = score[0] === score[1] ? 'It’s a draw!' : `${names[score[0] > score[1] ? 0 : 1]} wins the duel!`;
         const close = sheet([h('h2', {}, last ? top : w < 0 ? 'Both in the swamp!' : `${names[w]} finished it! +20`),
-          h('div.big', {}, word), h('p', {}, clue),
+          answer(word), h('p', {}, clue),
           h('p', {}, h('b', {}, `${names[0]} ${score[0]}, ${names[1]} ${score[1]}`)),
           btn(last ? 'Play again' : 'Next word', () => { close(); last ? duel(names, d) : play1(); }, 'go'),
           last ? h('button.plain', { type: 'button', onclick: () => { close(); home(); } }, 'Home') : btn('Leave game', leave)], last ? home : leave);
         if (last) idle(END_IDLE, () => demo(home));
       });
     }
-    v.setClue(cat, clue); begin();
+    v.clock = clock; v.setClue(cat, clue); begin();
   }
   play1();
 }
@@ -273,13 +276,13 @@ function stump(names) {
         const last = turn === 4; if (last) record(names, score);
         const go = () => { close(); last ? stump(names) : write(); }, leave = () => { quit(() => {}); return false; };
         const close = sheet([h('h2', {}, last ? (score[0] === score[1] ? 'It’s a draw!' : `${names[score[0] > score[1] ? 0 : 1]} wins!`) : a.solved ? `${names[g]} got it!` : `${names[s]} stumped you!`),
-          h('div.big', {}, word), h('p', {}, `${names[who]} gets ${pts} points.`), h('p', {}, h('b', {}, `${names[0]} ${score[0]}, ${names[1]} ${score[1]}`)),
+          answer(word), h('p', {}, `${names[who]} gets ${pts} points.`), h('p', {}, h('b', {}, `${names[0]} ${score[0]}, ${names[1]} ${score[1]}`)),
           btn(last ? 'Play again' : `${names[turn % 2]} sets the next word`, go, 'go'),
           last ? h('button.plain', { type: 'button', onclick: () => { close(); home(); } }, 'Home') : btn('Leave game', leave)], last ? home : leave);
         if (last) idle(END_IDLE, () => demo(home));
       });
     }
-    v.setClue('', clue || `No clue from ${names[s]}. Good luck!`); draw(); clock.start();
+    v.clock = clock; v.setClue('', clue || `No clue from ${names[s]}. Good luck!`); draw(); clock.start();
     if (gullToday()) v.sendGull(3000 + Math.random() * 5000, () => peck(a, v, draw));
   }
   write();
@@ -324,7 +327,9 @@ function settingsPage() {
     h('div', {}, flip('Sound', 'sound'), flip('Music', 'music'), flip('Vibration', 'buzz')),
     h('h2', {}, 'Look'), segment([['auto', 'Auto'], ['light', 'Day'], ['dark', 'Night']], settings.theme, v => { settings.theme = v; saveSettings(); applyTheme(); }),
     h('h2', {}, 'Keyboard'), segment([['qwerty', 'QWERTY'], ['abc', 'ABC, bigger keys']], settings.keys, v => { settings.keys = v; saveSettings(); }),
-    h('h2', {}, 'For adults'), h('p', {}, 'Choose whether this phone can race online or use the World board.'), btn('Online features', adults),
+    h('h2', {}, 'Solo'), h('div', {}, flip('Harder levels', 'harder')), h('p', {}, 'Less time and fewer balloons as you climb, and longer words at the end of each stage. It starts with your next word.'),
+    h('h2', {}, 'For teachers'), h('p', {}, 'Set up a class game with an age group or your own words.'), btn('Class games', () => adults(teachers)),
+    h('h2', {}, 'For adults'), h('p', {}, 'Choose whether this phone can race online or use the World board.'), btn('Online features', () => adults()),
     h('h2', {}, 'Your data'), h('p', {}, 'Solo and two-player scores are saved only on this phone. Races use the internet and save your ID and race wins online.'),
     btn('Delete my online scores', () => sure('Delete online scores?', 'Your ID, tag and race wins will be removed from the World board. This can’t be undone.', 'Delete',
       async () => { say.textContent = await deleteOnline(); }), 'warn', { hidden: !SERVER }),
@@ -338,16 +343,18 @@ function settingsPage() {
 /* ================= for adults: online features ================= */
 const sha = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('zanyword' + t)))].map(b => b.toString(16)).join('');
 let unlocked = false, refused = 0;
-export function adults() {
-  if (unlocked) return adultPage();
+export const lock = () => { unlocked = false; };
+/** Ask for the adult PIN (or make one), then open page. */
+export function adults(page = adultPage) {
+  if (unlocked) return page();
   const pin = load('pin', ''), err = h('p.err', { role: 'alert' });
   const box = n => h('input', { type: 'text', inputMode: 'numeric', maxLength: n, autocomplete: 'off' });
   if (refused && Date.now() - refused < 10 * 60000) return void sheet([h('h2', {}, 'Please ask an adult'), h('p', {}, 'An adult can open this page later.'), h('button.btn', { type: 'button', onclick: e => e.target.closest('.sheet').remove() }, 'OK')], () => {});
   if (pin) {
     const i = box(4); i.style.webkitTextSecurity = 'disc'; let tries = 0;
     const go = async () => {
-      if (await sha(i.value) === pin) { close(); unlocked = true; return adultPage(); }
-      i.value = ''; err.textContent = 'That PIN isn’t right.'; if (++tries >= 5) { refused = Date.now(); close(); adults(); }
+      if (await sha(i.value) === pin) { close(); unlocked = true; return page(); }
+      i.value = ''; err.textContent = 'That PIN isn’t right.'; if (++tries >= 5) { refused = Date.now(); close(); adults(page); }
     };
     const close = sheet([h('h2', {}, 'For adults'), h('label', {}, 'Enter your 4-digit PIN', i), err, h('div.acts', {}, btn('Cancel', () => close()), btn('Open', go, 'go'))], () => {});
     return;
@@ -357,19 +364,19 @@ export function adults() {
     const y = Number(year.value), now = new Date().getFullYear();
     if (!/^\d{4}$/.test(year.value) || y < 1900 || y > now) return void (err.textContent = 'Type a year with 4 digits.');
     close();
-    if (now - y < 19) { refused = Date.now(); return adults(); }              // turning 18 this year isn't enough to be sure
+    if (now - y < 19) { refused = Date.now(); return adults(page); }              // turning 18 this year isn't enough to be sure
     const a = box(4), b = box(4), e2 = h('p.err', { role: 'alert' }); a.style.webkitTextSecurity = b.style.webkitTextSecurity = 'disc';
     const done = async () => {
       if (!/^\d{4}$/.test(a.value)) return void (e2.textContent = 'Use 4 digits.');
       if (a.value !== b.value) return void (e2.textContent = 'The two PINs don’t match.');
-      save('pin', await sha(a.value)); unlocked = true; shut(); adultPage();
+      save('pin', await sha(a.value)); unlocked = true; shut(); page();
     };
-    const shut = sheet([h('h2', {}, 'Make a PIN'), h('p', {}, 'You’ll need it to open this page again. Keep it from young players.'), h('label', {}, '4-digit PIN', a), h('label', {}, 'Same PIN again', b), e2, h('div.acts', {}, btn('Cancel', () => shut()), btn('Save PIN', done, 'go'))], () => {});
+    const shut = sheet([h('h2', {}, 'Make a PIN'), h('p', {}, 'You’ll need it to open the adult and teacher pages. Keep it from young players.'), h('label', {}, '4-digit PIN', a), h('label', {}, 'Same PIN again', b), e2, h('div.acts', {}, btn('Cancel', () => shut()), btn('Save PIN', done, 'go'))], () => {});
   };
   const close = sheet([h('h2', {}, 'What year were you born?'), h('label', {}, 'Year', year), h('p', {}, 'We don’t save this.'), err, h('div.acts', {}, btn('Cancel', () => close()), btn('Next', next, 'go'))], () => {});
 }
 function adultPage() {
-  const leave = () => { unlocked = false; home(); }, say = h('p.err', { role: 'status' });
+  const leave = () => { lock(); home(); }, say = h('p.err', { role: 'status' });
   const flip = (label, key, after = () => {}) => h('button.toggle', { type: 'button', role: 'switch', 'aria-checked': String(settings[key]), onclick: async e => {
     const t = e.currentTarget; settings[key] = !settings[key]; saveSettings(); play('tap');
     t.setAttribute('aria-checked', String(settings[key])); t.lastChild.textContent = settings[key] ? 'On' : 'Off'; say.textContent = '';
@@ -382,6 +389,7 @@ function adultPage() {
     btn('Done', leave, 'go'))], leave);
 }
 const NEWS = [
+  ['1.3.0', '27 December 2026', ['Tap the speaker to hear a clue read aloud. When a word is over, tap it to hear how the word is said.', 'Class games: teachers can pick an age group or use their own words, choose when the game ends, and share it with a QR code or a link.', 'Listen and spell: hear a word, then spell it.', 'Want more of a challenge? Switch on Harder levels in Settings.']],
   ['1.2.1', '26 December 2026', ['Changed your mind? Every card now has a way out: Cancel, or Leave game while you’re playing.']],
   ['1.2.0', '26 December 2026', ['15 characters take turns on the balloons, from a chef to a cat lady. See what Mossy burps back up!', 'They can hang on the left or the right, with Mossy waiting on the other side.', 'Leave the game alone for a bit and watch Mossy chase the seagull. Tap to start.', 'This page!']],
   ['1.1.0', '26 December 2026', ['A cheeky seagull goes for your balloons. Tap it to shoo it away.', 'A brand new fall, with a scream, a splash and a chomp.', 'Music when you’re running low on balloons.', 'Adults can switch online features on or off.']],
@@ -398,6 +406,8 @@ function howTo() {
     h('h2', {}, 'The rules'), h('p', {}, 'You get 7 balloons and 20 seconds for each guess. A wrong letter or a burnt-out fuse pops one balloon. Lose them all and it’s splash time.'),
     h('p', {}, 'Watch the sky! Now and then a seagull goes for a balloon. Tap it to shoo it away. Listen too: the music changes when you’re running low.'),
     h('h2', {}, 'Solo'), h('p', {}, 'Each level is one word. Earn coins for balloons left, quick guesses and perfect words, then spend them on hints. Every 10th level is a boss: a harder word with 5 balloons.'),
+    h('p', {}, 'Too easy? Switch on Harder levels in Settings.'),
+    h('h2', {}, 'Read aloud'), h('p', {}, 'Tap the speaker next to a clue to hear it. The fuse waits for the first reading, except in races.'),
     h('h2', {}, '2 players'), h('p', {}, 'Share one phone. Duel over the same word, or type a word yourself in Stump me.'),
     h('h2', {}, 'Race friends'), h('p', {}, '2 to 4 players, each on their own phone. Everyone gets the same word at once and the first to solve it takes the round. First to 3 rounds wins.'),
     btn('Got it', home, 'go'))], home);
@@ -414,11 +424,14 @@ document.addEventListener('visibilitychange', () => {
 applyTheme();
 try {
   words = await (await fetch('words.json')).json();
+  const link = location.hash;
   const room = (new URLSearchParams(location.search).get('room') || '').toUpperCase();
   home();
-  if (/^[A-Z]{5}$/.test(room)) { history.replaceState(null, '', location.pathname); raceMenu(room); }
+  if (link.startsWith('#class=')) { history.replaceState(null, '', location.pathname); openLink(link.slice(7)); }
+  else if (/^[A-Z]{5}$/.test(room)) { history.replaceState(null, '', location.pathname); raceMenu(room); }
 } catch (e) {
   console.error(e);
   screen(h('div.page', {}, h('h2', {}, 'The words didn’t load'), h('p', {}, 'Check your internet connection. After the first visit, zanyWord works offline.'), btn('Try again', () => location.reload(), 'go')));
 }
+window.addEventListener('hashchange', () => { if (location.hash.startsWith('#class=')) location.reload(); });   // a class link opened while the game is running
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});

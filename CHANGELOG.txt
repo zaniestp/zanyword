@@ -1,5 +1,16 @@
 zanyWord change history
 
+v1.3.0 (27 Dec 2026)
+- Read aloud: tap the speaker beside a clue, or beside the word on the card afterwards. It never speaks by itself.
+  It uses an English voice stored on the device, and hides when there isn't one. The fuse waits for the first
+  reading of a clue, except in races
+- Class games (Settings > Class games, behind the adult PIN): an age group or the teacher's own words, ending after
+  a number of solved words, a total time, or whichever comes first. Missed words come back for another try
+- Listen and spell: tap to hear a word, then spell it
+- Share a class game with a QR code or link. The words travel inside the link, not through a server
+- Harder levels switch for solo (off to start with): less time, fewer balloons, and longer words later in each stage
+- Words of up to 16 letters stay on one line
+
 v1.2.1 (26 Dec 2026)
 - Cancel button on the Pick your ID, Make a PIN and Pass the phone cards
 - Leave game button on the Paused card and on the cards between words in Duel and Stump me

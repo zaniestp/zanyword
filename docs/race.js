@@ -1,7 +1,7 @@
 // Remote races (2 to 4 phones) and the World board.
 import { SERVER } from './config.js';
 import { me, saveMe, secret, getId, load, save, settings } from './store.js';
-import { h, ic, btn, screen, topbar, sheet, askId, Clock, GameView, feedback, confirmSheet, root, gullToday } from './ui.js';
+import { h, ic, btn, screen, topbar, sheet, askId, Clock, GameView, feedback, confirmSheet, root, gullToday, sayBtn } from './ui.js';
 import { home, segment, adults } from './app.js';
 import { play, buzz } from './sound.js';
 
@@ -16,7 +16,7 @@ const NO_NET = 'Can’t reach the race server. Check your internet connection an
 /* ---------- menu ---------- */
 export function raceMenu(code = '') {
   if (!server()) return void screen([topbar('Race friends', home), h('div.page', {}, h('p', {}, 'Remote races are coming soon.'))], home);
-  if (!settings.races) return void screen([topbar('Race friends', home), h('div.page', {}, h('h2', {}, 'Races are switched off'), h('p', {}, 'An adult has switched off Race friends on this phone.'), btn('For adults', adults))], home);
+  if (!settings.races) return void screen([topbar('Race friends', home), h('div.page', {}, h('h2', {}, 'Races are switched off'), h('p', {}, 'An adult has switched off Race friends on this phone.'), btn('For adults', () => adults()))], home);
   if (!getId()) return void askId(() => raceMenu(code), { title: 'Pick your ID to race' });
   const err = h('p.err', { role: 'alert' });
   const input = h('input.code', { type: 'text', value: code, maxLength: 5, autocomplete: 'off', autocapitalize: 'characters', spellcheck: false, 'aria-label': 'Room code' });
@@ -95,7 +95,7 @@ class Client {
       h('small', {}, !p.on ? 'Offline' : !p.lives ? 'Splash!' : h('span.mini', {}, h('span', {}, h('span.dots', {}, '●'), ` ${p.lives}`), h('span', {}, total ? `${p.found}/${total}` : ''))))));
     if (s.phase === 'countdown') {
       if (was === 'countdown') return;
-      v.setClue('Get ready', 'Same word for everyone. Be quick!'); v.setWord([null, null, null, null, null]); v.setKeys(new Set(), new Set(), true);
+      v.setClue('Get ready', 'Same word for everyone. Be quick!', null); v.setWord([null, null, null, null, null]); v.setKeys(new Set(), new Set(), true);
       v.scene(7, 7); v.fuse(20000); v.toast(`Round ${s.round}`, s.ms); play('go'); return;
     }
     const g = new Set(s.guessed), hits = new Set(s.hits), ended = s.phase !== 'playing';
@@ -129,7 +129,7 @@ class Client {
     if (!this.closeEnd) { play(won ? 'win' : 'lose'); if (won) { this.view.confetti(); buzz([30, 40, 30]); } }
     const host = s.host === s.you, enough = s.players.filter(p => p.on).length > 1;
     this.closeEnd = sheet([h('h2', {}, won ? 'You win the race!' : champ ? `${champ.name} wins the race!` : 'It’s a draw!'),
-      s.result.why === 'left' ? h('p', {}, 'Everyone else left.') : h('p', {}, 'The last word was ', h('b', {}, s.word || ''), '.'),
+      s.result.why === 'left' ? h('p', {}, 'Everyone else left.') : h('div.answer', {}, h('p', {}, 'The last word was ', h('b', {}, s.word || ''), '.'), s.word ? sayBtn(() => s.word.toLowerCase(), 'Hear the word') : null),
       h('ul.lobby', {}, [...s.players].sort((a, b) => b.rounds - a.rounds).map(p => h('li', {}, h('span', {}, p.name, ' ', h('small', {}, `#${p.tag}`)), h('span', {}, `${p.rounds} ${p.rounds === 1 ? 'round' : 'rounds'}`)))),
       host && enough ? btn('Race again', () => this.tell({ t: 'start', level: this.level }), 'go')
         : h('p', {}, enough ? 'Waiting for the host to start another race.' : 'You need at least 2 players to race again.'),
@@ -153,7 +153,7 @@ class Client {
 
 /* ---------- World board ---------- */
 export function worldTab(body) {
-  if (!settings.world) return void body.replaceChildren(h('h2', {}, 'The World board is off'), h('p', {}, 'It shows the IDs of players from everywhere. An adult can switch it on.'), btn('For adults', adults));
+  if (!settings.world) return void body.replaceChildren(h('h2', {}, 'The World board is off'), h('p', {}, 'It shows the IDs of players from everywhere. An adult can switch it on.'), btn('For adults', () => adults()));
   const out = h('div', { 'aria-live': 'polite' });
   let want = 0;
   const show = async range => {

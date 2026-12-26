@@ -104,6 +104,7 @@ export const ICON = {
   coin: '<circle cx="12" cy="12" r="9"/><path d="M9 8.500h6l-6 7h6"/>',
   eye: '<path d="M2.500 12c4-7 15-7 19 0-4 7-15 7-19 0z"/><circle cx="12" cy="12" r="2.800"/>',
   cut: '<path d="M5 5l14 14M19 5L5 19"/>', clock: '<circle cx="12" cy="13" r="7.500"/><path d="M12 9v4l3 2M9.500 2.500h5"/>',
+  say: '<path d="M4 9.500v5h3.500l5 4.500V5L7.500 9.500z"/><path d="M16 9.200q2 2.800 0 5.600M18.700 6.500q4 5.500 0 11"/>',
   share: '<path d="M12 15V3M8 7l4-4 4 4M5 12v8h14v-8"/>', edit: '<path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/>'
 };
 export const icon = n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`;
