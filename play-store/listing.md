@@ -20,6 +20,10 @@ SOLO
 • Duel: take turns on the same word
 • Stump me: type your own word and pass the phone
 
+MEET THE CAST
+• 15 characters take turns, from a chef to a zookeeper with a wriggling snake
+• Lose, and see what Mossy the crocodile burps back up!
+
 RACE FRIENDS
 • 2 to 4 players, each on their own phone
 • Share a room code and race to solve the same word

@@ -41,9 +41,9 @@ button{cursor:pointer;background:none;border:0}
 .balloon.gone .skin{transform:scale(1.350);opacity:0}.balloon.gone .string{opacity:0}
 .balloon.gone .burst{animation:burst .5s}
 @keyframes burst{0%,60%{opacity:1}100%{opacity:0}}
-.ink{fill:#1C2C4C;stroke:none}.zed path,.zed circle,.croc path,.croc circle,.hat-float path{stroke:#1C2C4C}
+.ink{fill:#1C2C4C;stroke:none}.zed path,.zed circle,.croc path,.croc circle,.hat-float path,.hat-float circle,.item path,.item circle{stroke:#1C2C4C}
 .limb{stroke:var(--line)!important;stroke-width:3.400}.arm.wave{display:none}
-.face{fill:var(--skin)}.shirt{fill:var(--shirt)}.strap{stroke-width:2}.boot{fill:#7A4B2A}.hat path,.hat-float path{fill:var(--hat)}.hat .band{fill:none;stroke:var(--shirt)!important}
+.face{fill:var(--skin)}.shirt{fill:var(--shirt)}.strap{stroke-width:2}.boot{fill:#7A4B2A}
 .worry{display:none}
 .scene[data-low=true] .worry{display:block}.scene[data-low=true] .smile{display:none}
 .flyer{--y:calc(var(--top,3px) + (var(--low,70px) - var(--top,3px))*var(--sink,0));transition:transform .9s cubic-bezier(.3,1.400,.5,1);transform:translate(var(--x,50px),var(--y)) scale(var(--k,.6))}
@@ -59,7 +59,7 @@ button{cursor:pointer;background:none;border:0}
 .splash{opacity:0;stroke:var(--swamp);stroke-width:5}
 .hat-float,.shout,.under{opacity:0}.aah{display:none;fill:#8E2F2A;stroke:#1C2C4C;stroke-width:1.600}
 .shout{font:900 30px Grandstander,sans-serif;fill:#fff;stroke:#1C2C4C;stroke-width:6;paint-order:stroke;text-anchor:middle}
-.burp{font-size:19px}.hat-float{transform-origin:125px 222px}
+.burp{font-size:19px}.hat-float{transform-origin:125px 222px}.shout{transform-box:fill-box}
 .sinker .arm:not(.wave),.sinker .smile,.sinker .worry{display:none}.sinker .aah,.sinker .wave{display:block}
 .swimmer .leg{stroke:#1C2C4C;stroke-width:9}.swimmer .bite{transform-origin:64px 6px}
 .bubbles circle{fill:#ffffff66;stroke:#fff;stroke-width:1.500;opacity:0}
@@ -92,8 +92,8 @@ button{cursor:pointer;background:none;border:0}
 @keyframes low-jaw{0%{transform:none}35%,51%{transform:rotate(-22deg)}56%{transform:none}66%{transform:rotate(-8deg)}73%,100%{transform:none}}
 .scene[data-mood=fall] .bubbles circle{animation-name:bubble;animation-duration:.9s;animation-fill-mode:both}
 @keyframes bubble{0%{opacity:0;transform:none}15%{opacity:1}100%{opacity:0;transform:translateY(-66px)}}
-.scene[data-mood=fall] .chomp{animation:shout .65s 2.360s both;transform-origin:126px 254px}
-.scene[data-mood=fall] .burp{animation:shout .8s 3.250s both;transform-origin:178px 190px}
+.scene[data-mood=fall] .chomp{animation:shout .65s 2.360s both;transform-origin:center}
+.scene[data-mood=fall] .burp{animation:shout .8s 3.250s both;transform-origin:center}
 @keyframes shout{0%{opacity:0;transform:scale(.3) rotate(-8deg)}25%{opacity:1;transform:scale(1.150) rotate(-5deg)}80%{opacity:1;transform:rotate(-5deg)}100%{opacity:0;transform:rotate(-5deg)}}
 .scene[data-mood=fall] .hat-float{animation:hat 1s 3.200s cubic-bezier(.3,1.500,.5,1) forwards}
 @keyframes hat{0%{opacity:1;transform:translateY(40px)}35%{opacity:1;transform:translateY(-34px) rotate(16deg)}100%{opacity:1;transform:translateY(2px) rotate(-5deg)}}
@@ -196,3 +196,18 @@ input.code{text-transform:uppercase;letter-spacing:.25em;text-align:center}
 @media (max-width:380px){.home .two .btn{font-size:18px;padding:8px 6px;white-space:nowrap}.hints{padding-inline:8px;gap:5px}.hint{font-size:14px;column-gap:5px;letter-spacing:-.01em}.hint span{white-space:nowrap}.hint .ic{width:19px;height:19px}}
 .page>*{flex:none}
 .safe{border:2px solid var(--gold);border-radius:12px 17px 11px 18px;padding:9px 13px 7px;color:var(--ink)!important}
+.snake .s-out,.snake .s-in,.snake .s-dot{fill:none;stroke-linecap:round}.snake .s-out{stroke:#1C2C4C;stroke-width:13}.snake .s-in{stroke:#6CBF3F;stroke-width:8.500}.snake .s-dot{stroke:#F2C230;stroke-width:3.500;stroke-dasharray:1 9}
+.snake{animation:wriggle .5s ease-in-out infinite alternate;transform-origin:125px 222px}@keyframes wriggle{from{transform:rotate(-7deg) scaleX(1.050)}to{transform:rotate(7deg) scaleX(.9)}}
+.scene[data-mood=fall] .hat-float .snake{animation:wriggle .3s ease-in-out infinite alternate}
+.scene[data-mood=fall] .hat-float.zookeeper{animation:hat .8s 3.200s cubic-bezier(.3,1.500,.5,1) forwards,slither 5s 4.100s ease-in forwards}
+@keyframes slither{from{opacity:1;transform:translate(0,2px)}to{opacity:1;transform:translate(330px,4px)}}
+.scene[data-mood=fall] .letters{animation:letters 3s 3.400s ease-out both}@keyframes letters{from{transform:scale(.7)}to{transform:scale(1.350)}}
+.letters,.puss{transform-origin:125px 215px}.scene[data-mood=fall] .hat-float .puss{animation:shiver .09s 3.500s linear infinite alternate}@keyframes shiver{from{transform:translateX(-.8px)}to{transform:translateX(.8px)}}
+/* demo screen */
+.demo{flex:1;width:100%;display:block;text-align:center;color:inherit;padding:0}.demo:focus-visible{outline:none}.demo .logo{top:max(40px,8%)}
+.demo svg{cursor:pointer}.croc-swim path,.croc-swim circle{stroke:#1C2C4C}.croc-swim .leg{stroke-width:9}
+.demo .drop{fill:#fff;stroke:#5E9E72;stroke-width:1.200}.feather{fill:#fff;stroke:#1C2C4C;stroke-width:1.400}
+.demo .shout{transform-origin:center;animation:shout .9s both}.demo .shout.small{font-size:17px;stroke-width:5}
+.tapstart{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);z-index:2;background:var(--gold);color:#1C2C4C;font-weight:800;font-size:24px;line-height:1;padding:17px 28px 13px;border:2.500px solid #1C2C4C;border-radius:16px 24px 15px 26px;white-space:nowrap;animation:beat 1.300s ease-in-out infinite}
+@keyframes beat{50%{transform:translateX(-50%) scale(1.070)}}
+.news{padding-left:22px;display:grid;gap:5px}.page small{font-size:15px}

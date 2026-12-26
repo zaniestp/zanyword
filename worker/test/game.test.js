@@ -28,6 +28,11 @@ test('word list is sound', () => {
 test('a gull takes a balloon but never the last, and it is not a mistake', () => {
   const a = new Attempt('ANT', 2); assert.ok(a.peck()); assert.equal(a.lives, 1); assert.equal(a.misses, 0); assert.ok(!a.peck()); assert.equal(a.lives, 1);
 });
+test('the cast: 15 people, each with a drawing, an item and a voice', async () => {
+  const { CAST } = await import('../../docs/cast.js');
+  assert.equal(CAST.length, 15); assert.equal(new Set(CAST.map(c => c.id)).size, 15); assert.equal(new Set(CAST.map(c => c.item)).size, 15);
+  for (const c of CAST) { assert.ok(c.draw.includes('wave') && c.item.length > 50 && c.pitch > .6 && c.pitch < 1.7, c.id); assert.ok(!(c.draw + c.item).includes('undefined'), c.id); }
+});
 test('one attempt', () => {
   const a = new Attempt('ICE CREAM', 2);
   assert.equal(a.guess('E'), 2); assert.equal(a.guess('E'), -1); assert.equal(a.guess('Z'), 0); assert.equal(a.lives, 1); assert.equal(a.guess('?'), -1);

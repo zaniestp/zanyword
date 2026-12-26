@@ -1,5 +1,15 @@
 zanyWord change history
 
+v1.2.0 (26 Dec 2026)
+- 15 characters take turns on the balloons: Zed, policeman, teacher, lady in a flower hat, burglar,
+  postman, fireman, two tourists, delivery man, delivery woman, chef, cat lady, doctor and zookeeper
+- Each one's item floats up after the chomp, and each has their own scream
+- Characters hang on the left or right at random, with Mossy on the opposite side
+- In a duel, each player gets their own character
+- Demo screen: Mossy chases the seagull and never catches it. Starts 20 seconds after a solo or
+  two-player game ends, or after 60 seconds on the home screen. Tap to start
+- What's new page in Settings
+
 v1.1.0 (26 Dec 2026)
 - Zed and his balloons are smaller, start near the top and sink with every balloon lost; clouds drift
 - Seagull: on 20% of words it goes for a balloon. Tap to shoo it. It only flies past in races

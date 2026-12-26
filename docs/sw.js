@@ -2,7 +2,7 @@
 // Internet first, saved copy second, so pushing to GitHub updates everyone. No version number to change.
 // Cache names start with "zanyword-" and only those are ever deleted: the bus map shares this web address.
 const CACHE = 'zanyword-files-1';
-const FILES = ['./', 'index.html', 'style.css', 'app.js', 'core.js', 'filter.js', 'config.js', 'store.js', 'sound.js', 'art.js', 'ui.js', 'race.js',
+const FILES = ['./', 'index.html', 'style.css', 'app.js', 'core.js', 'filter.js', 'config.js', 'store.js', 'sound.js', 'art.js', 'cast.js', 'demo.js', 'ui.js', 'race.js',
   'words.json', 'privacy.html', 'manifest.webmanifest', 'fonts/grandstander.woff2', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {
