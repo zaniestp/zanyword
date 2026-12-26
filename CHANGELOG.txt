@@ -1,0 +1,11 @@
+zanyWord change history
+
+v1.0.1 (26 Dec 2026)
+- QWERTY keyboard, with ABC (bigger keys) as a choice in Settings
+- Fixed: Settings buttons were squashed on short phones
+
+v1.0.0 (26 Dec 2026)
+- First version: solo levels, 2 players on one phone (Duel, Stump me), live races for 2 to 4 phones
+- Scores: Me, This phone, World
+- Works offline for solo and two-player
+- Android wrapper and Play Store material

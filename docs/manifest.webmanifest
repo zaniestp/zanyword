@@ -1,0 +1,19 @@
+{
+  "name": "zanyWord",
+  "short_name": "zanyWord",
+  "description": "Guess the word before the balloons pop! Play solo, pass the phone, or race 2 to 4 friends live.",
+  "id": "/zanyword/",
+  "start_url": "./?source=app",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#D3ECF5",
+  "theme_color": "#D3ECF5",
+  "lang": "en",
+  "categories": ["games", "word"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  // Settings for the zanyWord server. Deploying: see SETUP.md
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "zanyword-server",
+  "main": "src/index.js",
+  "compatibility_date": "2026-09-01",
+  "vars": {
+    // Web addresses allowed to use this server, separated by commas
+    "ALLOWED_ORIGINS": "https://zaniestp.github.io"
+  },
+  "durable_objects": {
+    "bindings": [
+      { "name": "ROOM", "class_name": "Room" },
+      { "name": "BOARD", "class_name": "Board" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["Room", "Board"] }
+  ],
+  "observability": { "enabled": true }
+}

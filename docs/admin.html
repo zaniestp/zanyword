@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>zanyWord: remove an ID</title><link rel="stylesheet" href="style.css">
+<style>form{max-width:440px;margin:auto;padding:24px 20px;display:grid;gap:14px}input{min-height:54px;width:100%;padding:6px 14px;font-size:20px;border:2.500px solid;border-radius:12px;background:var(--paper)}</style></head>
+<body><form id="f"><h1>Remove an ID</h1><p>Replaces a bad ID on the World board with “ZED”. The player’s race wins stay.</p>
+<label>Admin key<input name="key" type="password" required autocomplete="off"></label>
+<label>ID, exactly as shown<input name="name" required autocomplete="off"></label>
+<label>Number after the #<input name="tag" type="number" required></label>
+<button class="btn go">Remove ID</button><p id="o" role="status"></p></form>
+<script type="module">
+import { SERVER } from './config.js';
+f.onsubmit = async e => { e.preventDefault(); o.textContent = 'Working…';
+  try { const r = await fetch(SERVER + '/admin/remove', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(f))) }); const j = await r.json();
+    o.textContent = j.error || (j.removed ? 'Removed.' : 'No player has that ID and number.'); } catch { o.textContent = 'Can’t reach the server.'; } };
+</script></body></html>

@@ -1,0 +1,21 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.zaniestp.sgbus3d",
+      "sha256_cert_fingerprints": ["53:AE:EE:94:B7:58:90:43:6C:75:87:C7:4E:20:90:C9:F6:D0:8B:95:E4:A4:7D:FA:75:7A:D2:50:6B:DD:E5:E8"]
+    }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.zaniestp.zanyword",
+      "sha256_cert_fingerprints": [
+        "PASTE-PLAY-APP-SIGNING-SHA256-HERE",
+        "PASTE-UPLOAD-KEY-SHA256-HERE"
+      ]
+    }
+  }
+]

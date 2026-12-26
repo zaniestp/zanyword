@@ -1,0 +1,49 @@
+# Play Store listing
+
+**App name (30 max):** zanyWord: Guess the Word
+
+**Short description (80 max):** Guess the word before the balloons pop! Solo, 2 players or live races.
+
+**Full description:**
+
+Zed is floating over a swamp on seven balloons. Mossy the crocodile is waiting. Guess the word, one letter at a time, before the last balloon pops!
+
+You get 20 seconds for each guess. A wrong letter or a burnt-out fuse pops a balloon.
+
+SOLO
+• Climb the levels, from easy words to real head-scratchers
+• Earn coins for quick guesses and perfect words
+• Stuck? Show a letter, remove three wrong ones, or buy more time
+• Face a boss word every 10th level
+
+2 PLAYERS, ONE PHONE
+• Duel: take turns on the same word
+• Stump me: type your own word and pass the phone
+
+RACE FRIENDS
+• 2 to 4 players, each on their own phone
+• Share a room code and race to solve the same word
+• See your race wins on the World board
+
+Pick an ID of up to 4 characters in any language, or use emoji. Solo and two-player games work offline after the first launch. No ads and no purchases.
+
+**Category:** Games > Word. **Contact email:** yours (Google requires one and shows it publicly).
+
+**Privacy policy:** https://zaniestp.github.io/zanyword/privacy.html
+
+**Pictures:** `icon-512.png`, `feature-1024x500.png`, `screenshot-1.png` to `screenshot-6.png`
+
+## Forms: suggested answers
+
+Check each against the form's own wording. You're responsible for what you submit.
+
+- **Ads:** No
+- **App access:** Everything is available without a login
+- **Target audience:** 13 and over. Choosing younger age groups brings in Google's Families rules.
+- **Content rating:** Word game. No violence beyond a cartoon splash, no gambling, no chat. If asked whether players interact or share content, say yes: they see each other's IDs in races.
+- **Data safety:**
+  - Collects data: Yes. Encrypted in transit: Yes. Users can ask for deletion: Yes (Settings > Delete my online scores)
+  - *Personal info > User IDs* (the 4-character ID and its number): collected, optional, for app functionality
+  - *App activity > Other actions* (races and rounds won): collected, optional, for app functionality
+  - Shared with other companies: No. Cloudflare and GitHub act as service providers.
+  - Data deletion link: https://zaniestp.github.io/zanyword/privacy.html#delete

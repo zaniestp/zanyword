@@ -1,0 +1,165 @@
+# difficulty|word|Category|clue   -  the easy ones here are used first, for the early levels
+easy|apple|Fruit|Crunchy fruit said to keep the doctor away
+easy|banana|Fruit|Long yellow fruit that monkeys love
+easy|orange|Fruit|A fruit and a colour with the same name
+easy|mango|Fruit|Sweet, juicy fruit with one big flat seed
+easy|grape|Fruit|Small round fruit that grows in bunches
+easy|lemon|Fruit|Yellow fruit that makes you pucker
+easy|cherry|Fruit|Small red fruit, often on top of a sundae
+easy|peach|Fruit|Fuzzy fruit with a stone inside
+easy|papaya|Fruit|Tropical fruit, orange inside with black seeds
+easy|durian|Fruit|Spiky fruit famous for its strong smell
+easy|coconut|Fruit|Hard, hairy shell with water inside
+easy|lion|Animal|Big cat with a mane, called king of the jungle
+easy|tiger|Animal|Big cat with orange and black stripes
+easy|rabbit|Animal|Long ears, fluffy tail, loves carrots
+easy|panda|Animal|Black and white bear that munches bamboo
+easy|koala|Animal|Sleepy Australian animal that eats eucalyptus
+easy|zebra|Animal|Looks like a horse in striped pyjamas
+easy|giraffe|Animal|The tallest animal on land
+easy|camel|Animal|Desert animal with a hump or two
+easy|otter|Animal|Playful swimmer often seen in Singapore's rivers
+easy|frog|Animal|Starts life as a tadpole
+easy|turtle|Animal|Carries its home on its back
+easy|kitten|Animal|A baby cat
+easy|puppy|Animal|A baby dog
+easy|wolf|Animal|It howls at the moon
+easy|fox|Animal|Clever animal with a bushy orange tail
+easy|bear|Animal|Big furry animal that sleeps through winter
+easy|mouse|Animal|Small animal with a tail, or part of a computer
+easy|spider|Insect or bug|Eight legs and a sticky web
+easy|butterfly|Insect or bug|It was once a caterpillar
+easy|ant|Insect or bug|Tiny worker that marches in a line
+easy|beetle|Insect or bug|A ladybird is one of these
+easy|mosquito|Insect or bug|Buzzing biter that breeds in still water
+easy|whale|Fish or sea life|The largest animal in the ocean
+easy|shark|Fish or sea life|Its fin above the water is a scary sight
+easy|octopus|Fish or sea life|Sea creature with eight arms
+easy|crab|Fish or sea life|It walks sideways and has claws
+easy|lobster|Fish or sea life|Big sea creature with two large claws
+easy|eagle|Bird|Large bird with very sharp eyesight
+easy|owl|Bird|Night bird that says hoot
+easy|parrot|Bird|Colourful bird that can copy what you say
+easy|penguin|Bird|Bird that swims but cannot fly
+easy|duck|Bird|It quacks and loves ponds
+easy|peacock|Bird|Its fan of tail feathers is full of eyes
+easy|flamingo|Bird|Pink bird that stands on one leg
+easy|pizza|Food or drink|Round, cheesy and cut into slices
+easy|bread|Food or drink|Baked in a loaf and good for toast
+easy|noodles|Food or drink|Long strands you slurp from a bowl
+easy|burger|Food or drink|A patty between two buns
+easy|pancake|Food or drink|Flat, round breakfast flipped in a pan
+easy|cookie|Food or drink|Sweet round snack, often with chocolate chips
+easy|popcorn|Food or drink|Cinema snack that jumps in the pan
+easy|satay|Food or drink|Grilled meat on sticks with peanut sauce
+easy|laksa|Food or drink|Spicy coconut noodle soup
+easy|kaya|Food or drink|Coconut jam spread on toast
+easy|juice|Food or drink|What you get when you squeeze fruit
+easy|water|Food or drink|You drink it, swim in it and wash with it
+easy|chocolate|Food or drink|Sweet treat made from cocoa beans
+easy|sandwich|Food or drink|Filling between two slices of bread
+easy|carrot|Vegetable|Orange vegetable that grows underground
+easy|onion|Vegetable|Chopping this can make you cry
+easy|corn|Vegetable|Yellow kernels on a cob
+easy|pumpkin|Vegetable|Big orange vegetable carved for Halloween
+easy|cucumber|Vegetable|Cool, green and full of water
+easy|snow|Weather|White flakes that fall in winter
+easy|cloud|Weather|White and fluffy, floating in the sky
+easy|storm|Weather|Thunder, lightning and heavy rain
+easy|rainbow|Weather|Seven colours after the rain
+easy|thunder|Weather|The loud rumble after lightning
+easy|sun|In nature|The star that lights up our day
+easy|star|In nature|It twinkles in the night sky
+easy|forest|In nature|A large area full of trees
+easy|desert|In nature|Hot, dry and sandy place
+easy|planet|In nature|Earth is one, and so is Mars
+easy|jungle|In nature|Thick tropical forest full of wildlife
+easy|beach|In nature|Where the sand meets the sea
+easy|tree|Plant|It has a trunk, branches and leaves
+easy|rose|Plant|Flower with thorns, given on Valentine's Day
+easy|orchid|Plant|Singapore's national flower is one of these
+easy|bamboo|Plant|Tall, fast-growing grass with hollow stems
+easy|cactus|Plant|Prickly desert plant
+easy|teacher|Job|Someone who helps you learn in class
+easy|nurse|Job|Someone who cares for patients in hospital
+easy|farmer|Job|Someone who grows crops or raises animals
+easy|baker|Job|Someone who makes bread and cakes
+easy|dentist|Job|Someone who looks after your teeth
+easy|singer|Job|Someone who performs songs
+easy|painter|Job|Someone who works with a brush and colours
+easy|magician|Job|Someone who pulls rabbits out of hats
+easy|astronaut|Job|Someone who travels into space
+easy|train|Vehicle|It runs on tracks and stops at stations
+easy|bus|Vehicle|Tap your card and take a seat with many others
+easy|taxi|Vehicle|Car you pay to take you somewhere
+easy|rocket|Vehicle|It blasts off into space
+easy|bicycle|Vehicle|Two wheels, two pedals
+easy|plane|Vehicle|It has wings and takes off from a runway
+easy|tractor|Vehicle|Farm vehicle with huge back wheels
+easy|submarine|Vehicle|Ship that travels underwater
+easy|piano|Musical instrument|Black and white keys, 88 of them
+easy|violin|Musical instrument|Four strings played with a bow under your chin
+easy|trumpet|Musical instrument|Brass instrument with three valves
+easy|shoes|Clothing|You wear a pair of these on your feet
+easy|hat|Clothing|You wear it on your head
+easy|gloves|Clothing|They keep your hands warm
+easy|dress|Clothing|One-piece outfit with a skirt
+easy|pyjamas|Clothing|What you wear to bed
+easy|table|Furniture|You eat your dinner on it
+easy|bed|Furniture|Where you sleep
+easy|spoon|Kitchen item|You use it to eat soup
+easy|plate|Kitchen item|Flat dish for your food
+easy|kettle|Kitchen item|It boils water for tea
+easy|hammer|Tool or machine|It hits nails on the head
+easy|ladder|Tool or machine|Climb its rungs to reach high places
+easy|scissors|Tool or machine|Two blades for cutting paper
+easy|pencil|School|You write with it and sharpen it
+easy|eraser|School|It rubs out mistakes
+easy|ruler|School|Straight edge marked in centimetres
+easy|homework|School|Schoolwork you do after class
+easy|library|School|Quiet place full of books
+easy|recess|School|Break time between lessons
+easy|football|Toy or game|Eleven players a side, one round ball
+easy|tennis|Toy or game|Hit a ball over a net with a racket
+easy|puzzle|Toy or game|Fit the pieces together to solve it
+easy|kite|Toy or game|It flies in the wind on a string
+easy|robot|Toy or game|Machine that can move and follow orders
+easy|chess|Toy or game|Board game with kings, queens and knights
+easy|badminton|Toy or game|Racket sport played with a shuttlecock
+easy|circle|Shape|Perfectly round shape
+easy|triangle|Shape|Three sides and three corners
+easy|heart|Shape|Shape that stands for love
+easy|purple|Colour|Mix red and blue to get this
+easy|yellow|Colour|The colour of sunflowers
+easy|green|Colour|The colour of grass
+easy|elbow|Body part|Where your arm bends
+easy|knee|Body part|Where your leg bends
+easy|castle|Building|Stone home for kings and queens
+easy|museum|Building|Place to see old and interesting things
+easy|balloon|Thing|Fill it with air and tie a knot
+easy|umbrella|Thing|It keeps you dry in the rain
+easy|candle|Thing|Wax with a wick, found on birthday cakes
+easy|pillow|Thing|Soft thing under your head at night
+easy|mirror|Thing|Look into it and see yourself
+easy|key|Thing|It opens a lock
+easy|bridge|Thing|It lets you cross over a river
+medium|merlion|Animal|Singapore icon that is half lion, half fish
+medium|crocodile|Animal|Snappy reptile waiting in the swamp
+medium|kangaroo|Animal|It hops and carries its baby in a pouch
+medium|strawberry|Fruit|Red fruit with its seeds on the outside
+medium|pineapple|Fruit|Spiky crown outside, sweet and yellow inside
+medium|rambutan|Fruit|Red, hairy tropical fruit
+medium|dictionary|School|Book that tells you what words mean
+medium|calculator|School|It does your sums for you
+medium|scientist|Job|Someone who does experiments
+medium|firefighter|Job|Someone who rides a red engine and puts out flames
+medium|telescope|Tool or machine|It makes faraway stars look closer
+medium|skateboard|Toy or game|Board with four small wheels
+medium|earthquake|In nature|When the ground shakes
+medium|lightning|Weather|Bright flash in a stormy sky
+hard|quicksand|In nature|Wet ground that swallows things that step on it
+hard|xylophone|Musical instrument|Wooden bars you strike with mallets
+hard|chameleon|Animal|Lizard that changes colour
+hard|rendezvous|Thing|A planned meeting at a set place and time
+hard|hibiscus|Plant|Malaysia's national flower
+hard|kaleidoscope|Toy or game|Twist the tube to see changing patterns
