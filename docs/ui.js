@@ -4,7 +4,7 @@ import { CAST, byId } from './cast.js';
 import { TURN_MS, cleanId, isRude } from './core.js';
 import { getId, setId, settings, load, save } from './store.js';
 import { play, buzz, music, playFall, stopFall } from './sound.js';
-import { canSpeak, speaking, speak, hush, onVoices } from './speak.js';
+import { speaking, speak, hush } from './speak.js';
 
 export const root = document.getElementById('app');
 
@@ -65,15 +65,21 @@ export function nextLook() {
 }
 export const anyLook = () => ({ who: CAST[Math.floor(Math.random() * CAST.length)], flip: Math.random() < .5 });
 
-/** A speaker icon. It reads text() when tapped, again to stop, and hides itself on devices without an English voice. */
-export function sayBtn(text, label = 'Read it aloud', { before = () => {}, after = () => {} } = {}) {
-  const b = h('button.say', { type: 'button', 'aria-label': label, hidden: !canSpeak() }, ic('say'));
+/** A speaker icon. It reads text() when tapped, and stops when tapped again. If this browser can't read it, a card says why. */
+export function sayBtn(text, label = 'Read it aloud', { before = () => {}, after = () => {}, wait = () => {} } = {}) {
+  const b = h('button.say', { type: 'button', 'aria-label': label }, ic('say'));
   b.addEventListener('click', () => {
     if (b.classList.contains('on')) return hush();
-    before(); speak(text(), ok => { b.classList.remove('on'); after(ok); }); b.classList.toggle('on', speaking());
+    before(); b.classList.add('on');
+    speak(text(), (ok, why) => { b.classList.remove('on'); if (!why || !root.contains(b)) return after(ok); wait(); cantRead(why, () => after(false)); });
   });
-  let used = false; onVoices(() => { used ||= root.contains(b); if (used && !root.contains(b)) return false; b.hidden = !canSpeak() || b.dataset.off === '1'; });
   return b;
+}
+function cantRead(why, then) {
+  const ok = () => { close(); then(); };
+  const close = sheet(why === 'offline' ? [h('h2', {}, 'No internet'), h('p', {}, 'This one hasn’t been downloaded yet. Connect to the internet and tap the speaker again.'), btn('OK', ok, 'go')]
+    : [h('h2', {}, 'This browser can’t read that'), h('p', {}, 'These words were typed by someone, so they need the device’s own voice. Try opening zanyWord in Chrome, or in Safari on an iPhone or iPad.'), btn('OK', ok, 'go')],
+    () => { setTimeout(then); });
 }
 /** The answer on a card, with a speaker to hear how it's said. */
 export const answer = word => h('div.answer', {}, h('div.big', {}, word), sayBtn(() => word.toLowerCase(), 'Hear the word'));
@@ -152,7 +158,7 @@ export class GameView {
     this.fuseEl = h('div.fuse', { 'aria-hidden': 'true' }, h('div.rope', {}, this.rope), this.num);
     this.cat = h('em'); this.clue = h('span'); this.said = '';
     // the first reading of each clue doesn't use up the fuse (this.clock is only set where that's fair)
-    this.sayEl = sayBtn(() => this.said, 'Read the clue aloud', { before: () => { if (!this.heard && this.clock?.hold()) this.heard = true; }, after: ok => { this.clock?.letGo(); this.onSaid?.(ok); } });
+    this.sayEl = sayBtn(() => this.said, 'Read the clue aloud', { before: () => { if (!this.heard && this.clock?.hold()) this.heard = true; }, after: ok => { this.clock?.letGo(); this.onSaid?.(ok); }, wait: () => this.clock?.hold() });
     this.word = h('div.word', { role: 'img', 'aria-live': 'polite' });
     this.keys = {};
     this.strip = players ? h('div.players') : null;
@@ -233,7 +239,7 @@ export class GameView {
   setClue(cat, clue, say = [cat, clue].filter(Boolean).join('. ')) {
     this.cat.textContent = cat || ''; this.clue.textContent = clue || '';
     if (say !== this.said) { this.said = say; this.heard = false; }
-    this.sayEl.dataset.off = say ? '' : '1'; this.sayEl.hidden = !say || !canSpeak();
+    this.sayEl.hidden = !say;
   }
   /** mask: letters found so far, null for blanks, ' ' for spaces. full: the answer, shown at the end. */
   setWord(mask, full = null) {

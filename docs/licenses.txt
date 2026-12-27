@@ -35,3 +35,10 @@ any associated documentation shall at all times remain with
 Princeton University and LICENSEE agrees to preserve same.  
 
 2) Grandstander font. Licence: fonts/OFL.txt
+
+
+------------------------------------------------------------
+Voice recordings (docs/voice)
+Made with the Kokoro-82M text-to-speech model and its "bf_emma" voice, by hexgrad and contributors.
+Model licensed under the Apache License 2.0: https://www.apache.org/licenses/LICENSE-2.0
+Pronunciations were checked with Britfone (MIT, Jose Llarena), ipa-dict (MIT, dohliam) and the CMU Pronouncing Dictionary.

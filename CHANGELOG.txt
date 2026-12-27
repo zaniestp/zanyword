@@ -1,5 +1,13 @@
 zanyWord change history
 
+v1.4.0 (27 Dec 2026)
+- Emma reads every word and clue in the game from recordings, so it sounds the same on every device and works
+  in browsers that can't speak, such as DuckDuckGo. A clip downloads when it's tapped, then also works offline
+- Words and clues typed by teachers or friends still use the device's own voice. If the browser has none, a card
+  explains it
+- The speaker icon always shows
+- tools/pronounce.txt lists the words the voice tool got wrong, such as merlion, with their phonetics
+
 v1.3.0 (27 Dec 2026)
 - Read aloud: tap the speaker beside a clue, or beside the word on the card afterwards. It never speaks by itself.
   It uses an English voice stored on the device, and hides when there isn't one. The fuse waits for the first
