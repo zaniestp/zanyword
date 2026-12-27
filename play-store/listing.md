@@ -52,7 +52,7 @@ Check each against the form's own wording. You're responsible for what you submi
 - **Target audience:** tick 6-8, 9-12, 13-15 and 16-17. Because this includes children, Google's **Families policy** applies.
   - No ads, no advertising ID and no location: nothing to add.
   - Online features: the World board is off until an adult turns it on, adults can switch off races too, and there's a safety reminder before each race. There is no chat.
-  - The app contains WordNet clues for older players at higher levels. They're filtered, but play some Hard words yourself first.
+  - All meanings were rewritten in simple words, without film, game or brand names. Read through some Hard words yourself first.
 - **Children's data:** laws such as Singapore's PDPA and the US COPPA may apply to IDs saved online. This isn't legal advice, so check if you're unsure.
 - **Content rating:** Word game. No violence beyond a cartoon fall where a crocodile chomps an explorer (no blood, he loses his hat), no gambling, no chat. If asked whether players interact or share content, say yes: they see each other's IDs in races.
 - **Data safety:**

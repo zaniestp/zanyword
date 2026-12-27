@@ -1,4 +1,4 @@
 // The address of your Cloudflare Worker (remote races and the World board).
 // Leave it as '' to switch remote play off.
 export const SERVER = 'https://zanyword-server.zanyzanzen.workers.dev';
-export const VERSION = '1.5.0';
+export const VERSION = '1.6.0';
