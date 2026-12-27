@@ -65,13 +65,13 @@ export function nextLook() {
 }
 export const anyLook = () => ({ who: CAST[Math.floor(Math.random() * CAST.length)], flip: Math.random() < .5 });
 
-/** A speaker icon. It reads text() when tapped, and stops when tapped again. If this browser can't read it, a card says why. */
-export function sayBtn(text, label = 'Read it aloud', { before = () => {}, after = () => {}, wait = () => {} } = {}) {
-  const b = h('button.say', { type: 'button', 'aria-label': label }, ic('say'));
+/** A speaker icon (or another one). quiet: no card when it can't be read, for text that's on screen anyway. It reads text() when tapped, and stops when tapped again. If this browser can't read it, a card says why. */
+export function sayBtn(text, label = 'Read it aloud', { before = () => {}, after = () => {}, wait = () => {}, icon = 'say', quiet = false } = {}) {
+  const b = h('button.say', { type: 'button', 'aria-label': label }, ic(icon));
   b.addEventListener('click', () => {
     if (b.classList.contains('on')) return hush();
     before(); b.classList.add('on');
-    speak(text(), (ok, why) => { b.classList.remove('on'); if (!why || !root.contains(b)) return after(ok); wait(); cantRead(why, () => after(false)); });
+    speak(text(), (ok, why) => { b.classList.remove('on'); if (!why || quiet || !root.contains(b)) return after(ok); wait(); cantRead(why, () => after(false)); });
   });
   return b;
 }

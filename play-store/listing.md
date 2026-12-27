@@ -27,7 +27,7 @@ MEET THE CAST
 LEARN TOGETHER
 • Tap the speaker to hear any clue read aloud
 • Teachers can set a class game by age group or with their own words
-• Listen and spell: hear the word, then spell it
+• Listen and spell: hear the word and its meaning, then spell it
 • Share a class game with a QR code
 
 RACE FRIENDS
