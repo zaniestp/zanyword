@@ -25,13 +25,13 @@ Solo and two-player work offline after the first visit. No ads, purchases or tra
 | Folder or file | What it is |
 | --- | --- |
 | `docs/` | The game itself. GitHub Pages publishes this folder. No build step. |
-| `docs/words.json` | The word list, made by `tools/build_words.py` |
+| `docs/words.json` | The word list, made from `tools/words.txt` |
 | `docs/voice/` | Recordings of every word and clue, made by `tools/build_voice.py` |
 | `docs/config.js` | The address of the race server |
 | `worker/` | The race server and World board (Cloudflare Worker) |
 | `android/` | The Android app: a thin wrapper (Trusted Web Activity) around the website |
 | `play-store/` | Icon, pictures and text for the store listing |
-| `tools/` | Word list builder, with `add.txt` and `remove.txt` |
+| `tools/` | Word list (`words.txt`), its builder, and Emma's recordings builder |
 | `.github/workflows/` | Automatic tests, and the Android build |
 
 First-time setup, step by step: **[SETUP.md](SETUP.md)**. Change history: `CHANGELOG.txt`.
@@ -39,7 +39,7 @@ First-time setup, step by step: **[SETUP.md](SETUP.md)**. Change history: `CHANG
 ## Everyday changes
 
 - **Change the game:** edit files in `docs/` and push. The website and the Android app both update. No Play Store upload needed.
-- **Add or remove words:** edit `tools/add.txt` or `tools/remove.txt`, run `tools/build_words.py` (instructions are at the top of the file), then push.
+- **Add, remove or reword:** edit `tools/words.txt`, run `tools/build_words.py` then `tools/build_voice.py`, and push.
 - **Fix how a word is said:** add it to `tools/pronounce.txt` with its phonetics and run `tools/build_voice.py`. Run it after changing the words too, or new ones will have no recording.
 - **Remove a rude ID from the World board:** open `/zanyword/admin.html` and enter your admin key.
 - **Test on a computer:** `cd docs && python3 -m http.server 8080`, then open http://localhost:8080. Run `node --test worker/test/*.test.js` for the automatic tests.

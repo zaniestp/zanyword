@@ -1,0 +1,1540 @@
+# Every word in zanyWord:  level|word|Category|meaning
+# Levels: start (used first, for solo levels 1 to 12, in this order), easy, medium, hard.
+# To add a word, add a line. To remove one, delete its line. Then run tools/build_words.py and tools/build_voice.py.
+# Categories: Fruit, Animal, Insect or bug, Fish or sea life, Bird, Food or drink, Vegetable, Weather, In nature, Plant, Job, Vehicle, Musical instrument, Clothing, Furniture, Kitchen item, Tool or machine, School, Toy or game, Shape, Colour, Body part, Building, Thing, Science, Material
+
+start|apple|Fruit|Crunchy fruit said to keep the doctor away
+start|banana|Fruit|Long yellow fruit that monkeys love
+start|orange|Fruit|A fruit and a colour with the same name
+start|mango|Fruit|Sweet, juicy fruit with one big flat seed
+start|grape|Fruit|Small round fruit that grows in bunches
+start|lemon|Fruit|Yellow fruit that makes you pucker
+start|cherry|Fruit|Small red fruit, often on top of a sundae
+start|peach|Fruit|Fuzzy fruit with a stone inside
+start|papaya|Fruit|Tropical fruit, orange inside with black seeds
+start|durian|Fruit|Spiky fruit famous for its strong smell
+start|coconut|Fruit|Hard, hairy shell with water inside
+start|lion|Animal|Big cat with a mane, called king of the jungle
+start|tiger|Animal|Big cat with orange and black stripes
+start|rabbit|Animal|Long ears, fluffy tail, loves carrots
+start|panda|Animal|Black and white bear that munches bamboo
+start|koala|Animal|Sleepy Australian animal that eats eucalyptus
+start|zebra|Animal|Looks like a horse in striped pyjamas
+start|giraffe|Animal|The tallest animal on land
+start|camel|Animal|Desert animal with a hump or two
+start|otter|Animal|Playful swimmer often seen in Singapore's rivers
+start|frog|Animal|Starts life as a tadpole
+start|turtle|Animal|Carries its home on its back
+start|kitten|Animal|A baby cat
+start|puppy|Animal|A baby dog
+start|wolf|Animal|It howls at the moon
+start|fox|Animal|Clever animal with a bushy orange tail
+start|bear|Animal|Big furry animal that sleeps through winter
+start|mouse|Animal|Small animal with a tail, or part of a computer
+start|spider|Insect or bug|Eight legs and a sticky web
+start|butterfly|Insect or bug|It was once a caterpillar
+start|ant|Insect or bug|Tiny worker that marches in a line
+start|beetle|Insect or bug|A ladybird is one of these
+start|mosquito|Insect or bug|Buzzing biter that breeds in still water
+start|whale|Fish or sea life|The largest animal in the ocean
+start|shark|Fish or sea life|Its fin above the water is a scary sight
+start|octopus|Fish or sea life|Sea creature with eight arms
+start|crab|Fish or sea life|It walks sideways and has claws
+start|lobster|Fish or sea life|Big sea creature with two large claws
+start|eagle|Bird|Large bird with very sharp eyesight
+start|owl|Bird|Night bird that says hoot
+start|parrot|Bird|Colourful bird that can copy what you say
+start|penguin|Bird|Bird that swims but cannot fly
+start|duck|Bird|It quacks and loves ponds
+start|peacock|Bird|Its fan of tail feathers is full of eyes
+start|flamingo|Bird|Pink bird that stands on one leg
+start|pizza|Food or drink|Round, cheesy and cut into slices
+start|bread|Food or drink|Baked in a loaf and good for toast
+start|noodles|Food or drink|Long strands you slurp from a bowl
+start|burger|Food or drink|A patty between two buns
+start|pancake|Food or drink|Flat, round breakfast flipped in a pan
+start|cookie|Food or drink|Sweet round snack, often with chocolate chips
+start|popcorn|Food or drink|Cinema snack that jumps in the pan
+start|satay|Food or drink|Grilled meat on sticks with peanut sauce
+start|laksa|Food or drink|Spicy coconut noodle soup
+start|kaya|Food or drink|Coconut jam spread on toast
+start|juice|Food or drink|What you get when you squeeze fruit
+start|water|Food or drink|You drink it, swim in it and wash with it
+start|chocolate|Food or drink|Sweet treat made from cocoa beans
+start|sandwich|Food or drink|Filling between two slices of bread
+start|carrot|Vegetable|Orange vegetable that grows underground
+start|onion|Vegetable|Chopping this can make you cry
+start|corn|Vegetable|Yellow kernels on a cob
+start|pumpkin|Vegetable|Big orange vegetable carved for Halloween
+start|cucumber|Vegetable|Cool, green and full of water
+start|snow|Weather|White flakes that fall in winter
+start|cloud|Weather|White and fluffy, floating in the sky
+start|storm|Weather|Thunder, lightning and heavy rain
+start|rainbow|Weather|Seven colours in a curve across the sky
+start|thunder|Weather|The loud rumble after lightning
+start|sun|In nature|The star that lights up our day
+start|star|In nature|It twinkles in the night sky
+start|forest|In nature|A large area full of trees
+start|desert|In nature|Hot, dry and sandy place
+start|planet|In nature|Earth is one, and so is Mars
+start|jungle|In nature|Thick tropical forest full of wildlife
+start|beach|In nature|Where the sand meets the sea
+start|tree|Plant|It has a trunk, branches and leaves
+start|rose|Plant|Flower with thorns, given on Valentine's Day
+start|orchid|Plant|Singapore's national flower is one of these
+start|bamboo|Plant|Tall, fast-growing grass with hollow stems
+start|cactus|Plant|Prickly desert plant
+start|teacher|Job|Someone who helps you learn in class
+start|nurse|Job|Someone who cares for patients in hospital
+start|farmer|Job|Someone who grows crops or raises animals
+start|baker|Job|Someone who makes bread and cakes
+start|dentist|Job|Someone who looks after your teeth
+start|singer|Job|Someone who performs songs
+start|painter|Job|Someone who works with a brush and colours
+start|magician|Job|Someone who pulls rabbits out of hats
+start|astronaut|Job|Someone who travels into space
+start|train|Vehicle|It runs on tracks and stops at stations
+start|bus|Vehicle|Tap your card and take a seat with many others
+start|taxi|Vehicle|Car you pay to take you somewhere
+start|rocket|Vehicle|It blasts off into space
+start|bicycle|Vehicle|Two wheels, two pedals
+start|plane|Vehicle|It has wings and takes off from a runway
+start|tractor|Vehicle|Farm vehicle with huge back wheels
+start|submarine|Vehicle|Ship that travels underwater
+start|piano|Musical instrument|Black and white keys, 88 of them
+start|violin|Musical instrument|Four strings played with a bow under your chin
+start|trumpet|Musical instrument|Brass instrument with three valves
+start|shoes|Clothing|You wear a pair of these on your feet
+start|hat|Clothing|You wear it on your head
+start|gloves|Clothing|They keep your hands warm
+start|dress|Clothing|One-piece outfit with a skirt
+start|pyjamas|Clothing|What you wear to bed
+start|table|Furniture|You eat your dinner on it
+start|bed|Furniture|Where you sleep
+start|spoon|Kitchen item|You use it to eat soup
+start|plate|Kitchen item|Flat dish for your food
+start|kettle|Kitchen item|It boils water for tea
+start|hammer|Tool or machine|It hits nails on the head
+start|ladder|Tool or machine|Climb its rungs to reach high places
+start|scissors|Tool or machine|Two blades for cutting paper
+start|pencil|School|You write with it and sharpen it
+start|eraser|School|It rubs out mistakes
+start|ruler|School|Straight edge marked in centimetres
+start|homework|School|Tasks your teacher gives you to finish after class
+start|library|School|Quiet place full of books
+start|recess|School|Break time between lessons
+start|football|Toy or game|Eleven players a side, and only the goalkeeper may use hands
+start|tennis|Toy or game|Hit a ball over a net with a racket
+start|puzzle|Toy or game|Fit the pieces together to solve it
+start|kite|Toy or game|It flies in the wind on a string
+start|robot|Toy or game|Machine that can move and follow orders
+start|chess|Toy or game|Board game with kings, queens and knights
+start|badminton|Toy or game|Racket sport played with a shuttlecock
+start|circle|Shape|Perfectly round shape
+start|triangle|Shape|Three sides and three corners
+start|heart|Shape|Shape that stands for love
+start|purple|Colour|Mix red and blue to get this
+start|yellow|Colour|The colour of sunflowers
+start|green|Colour|The colour of grass
+start|elbow|Body part|Where your arm bends
+start|knee|Body part|Where your leg bends
+start|castle|Building|Strong stone home with towers, where knights lived long ago
+start|museum|Building|Place to see old and interesting things
+start|balloon|Thing|Fill it with air and tie a knot
+start|umbrella|Thing|It keeps you dry in the rain
+start|candle|Thing|Wax with a wick, found on birthday cakes
+start|pillow|Thing|Soft thing under your head at night
+start|mirror|Thing|Look into it and see yourself
+start|key|Thing|It opens a lock
+start|bridge|Thing|It lets you cross over a river
+
+easy|academy|School|A place that trains people in one skill, like dance or sport, at a higher level
+easy|actor|Job|Someone who pretends to be other people in films or plays
+easy|actress|Job|A woman who plays parts in films or shows
+easy|airline|Thing|A company that flies people to other countries
+easy|android|Tool or machine|A robot made to look like a person
+easy|angle|Shape|The corner made where two lines meet
+easy|artist|Job|Someone who draws, paints or makes sculptures
+easy|athlete|Job|Someone who trains hard to run, jump or swim in races
+easy|ball|Toy or game|Round toy you throw, kick or bounce
+easy|banner|Thing|Long cloth with big words on it, hung up at events
+easy|basin|Thing|You wash your hands in it, under the tap
+easy|basket|Thing|Woven container with a handle, good for a picnic
+easy|bath|Thing|You sit in it, full of warm water, to get clean
+easy|bench|Furniture|Long seat in the park for a few people
+easy|biology|School|Lessons about living things, like plants and animals
+easy|blade|Tool or machine|The sharp, flat part of a knife or sword
+easy|blanket|Thing|Soft, warm cover you pull over yourself in bed
+easy|block|Building|A tall building of flats, each with its own number
+easy|boat|Vehicle|Small thing you row or sail across the water
+easy|bone|Body part|Hard white part inside you, and dogs love to chew one
+easy|boot|Clothing|Tall shoe that covers your ankle, good for mud
+easy|booth|Thing|Small space with a curtain, for taking quick photos
+easy|bottle|Thing|It holds your drink and has a cap on top
+easy|bowl|Kitchen item|Deep round dish for soup or cereal
+easy|boxing|Toy or game|Sport where two people fight wearing padded gloves
+easy|brain|Body part|The part inside your head that does the thinking
+easy|brass|Material|Shiny yellow metal used to make trumpets
+easy|brick|Material|Hard red block used to build walls
+easy|bronze|Material|Brown metal used for third place medals
+easy|bubble|Thing|Round and floaty, blown from soapy water, until it pops
+easy|bucket|Thing|You carry water in it, or fill it with sand at the beach
+easy|buffalo|Animal|Big animal with curved horns that pulls ploughs in rice fields
+easy|bush|Plant|Shorter than a tree, with lots of leafy branches near the ground
+easy|butler|Job|Man in a smart suit who serves a rich family at home
+easy|butter|Food or drink|Yellow and creamy, you spread it on toast
+easy|cabinet|Furniture|Cupboard with doors and shelves for keeping things in
+easy|cafe|Building|Place to sit and have coffee and a slice of cake
+easy|cage|Thing|A pet bird or hamster lives inside its bars
+easy|cake|Food or drink|Sweet, soft treat with candles on your birthday
+easy|camera|Tool or machine|You take photos with it
+easy|candy|Food or drink|Sugary treat, like a lollipop
+easy|cargo|Thing|Goods carried by a ship, plane or lorry
+easy|carpet|Thing|Thick, soft covering for the floor
+easy|ceiling|Thing|Look up indoors and you see it above you
+easy|chair|Furniture|Seat with a back and four legs, for one person
+easy|chamber|Thing|Old word for a big room, often with treasure or a secret inside
+easy|cheese|Food or drink|Made from milk, and mice in cartoons love it
+easy|chef|Job|Someone in a tall white hat who cooks in a restaurant
+easy|chick|Bird|Fluffy yellow baby that hatches from an egg
+easy|chin|Body part|It is under your mouth, where a beard grows
+easy|circuit|Science|A loop of wires that electricity flows around
+easy|clay|Material|Soft, sticky earth you shape into pots
+easy|cliff|In nature|High, steep wall of rock, often beside the sea
+easy|clock|Tool or machine|It hangs on the wall, goes tick tock and tells the time
+easy|closet|Furniture|American word for the cupboard where you hang clothes
+easy|coast|In nature|Where a country meets the sea
+easy|coat|Clothing|Long, thick clothing you put on top in cold weather
+easy|collar|Clothing|The folded part of a shirt around your neck
+easy|copper|Material|Orange-brown metal used in wires and old coins
+easy|costume|Clothing|What you put on to dress up as a pirate or a superhero
+easy|couch|Furniture|Long, soft seat for watching television
+easy|cricket|Insect or bug|Jumping insect that chirps at night
+easy|crop|Plant|Food plants, like rice or corn, that a farmer grows in a field
+easy|curve|Shape|A line that bends smoothly, like a smile
+easy|deer|Animal|Shy forest animal that runs fast, and the males have antlers
+easy|desk|Furniture|You sit at it to write and study
+easy|device|Tool or machine|A phone or a tablet is one of these gadgets
+easy|diet|Food or drink|All the things a person or animal usually eats
+easy|doctor|Job|You see this person when you are sick
+easy|doll|Toy or game|Toy that looks like a baby or a little person
+easy|drum|Musical instrument|You hit it with sticks to make a beat
+easy|dust|Thing|Tiny grey bits on old shelves that make you sneeze
+easy|embassy|Building|Office of one country inside another country
+easy|energy|Science|Food gives you this so you can run and play
+easy|engine|Tool or machine|The part under a car's bonnet that makes it go
+easy|face|Body part|Your eyes, nose and mouth are on it
+easy|fence|Thing|Wooden or wire wall around a garden
+easy|finger|Body part|You point with one, and you wear a ring on one
+easy|flag|Thing|Singapore's is red and white with a moon and five stars
+easy|floor|Thing|You stand on it when you are indoors
+easy|flour|Food or drink|White powder for baking bread and cakes
+easy|flower|Plant|Pretty, colourful part of a plant that bees visit
+easy|fork|Kitchen item|You use it with a spoon, and it has sharp points
+easy|fridge|Kitchen item|It keeps your food and drinks cold
+easy|fruit|Food or drink|Apples, bananas and mangoes are all this
+easy|fuel|Material|Cars need this to go, and petrol is one kind
+easy|garage|Building|A place to park a car under a roof at home
+easy|gate|Thing|It opens and closes to let you through a fence
+easy|glass|Material|See-through and easy to break, used in windows
+easy|globe|School|A round map of the whole world that spins
+easy|goat|Animal|Farm animal with horns and a little beard
+easy|golf|Toy or game|Hit a tiny white ball into a hole with a long club
+easy|grain|Plant|One tiny piece of rice or wheat
+easy|grammar|School|Rules for putting words together in a sentence
+easy|grass|Plant|Green and soft, it covers a field and cows eat it
+easy|guitar|Musical instrument|It has six strings, and you strum it
+easy|gulf|In nature|Big part of the sea with land almost all around it
+easy|hall|Building|Big room where the whole school meets for assembly
+easy|hand|Body part|You wave with it, and it has five fingers
+easy|head|Body part|The top part of you, where hair grows
+easy|helmet|Clothing|Hard hat that keeps you safe on a bicycle
+easy|highway|Thing|Wide, fast road between cities
+easy|hill|In nature|High ground you can climb, smaller than a mountain
+easy|honey|Food or drink|Sweet, sticky and golden, made by bees
+easy|horn|Animal|A rhino has one on its nose
+easy|horse|Animal|You ride it with a saddle, and it says neigh
+easy|hotel|Building|You sleep here and pay for a room on holiday
+easy|house|Building|A home with a roof, a door and often a garden
+easy|jacket|Clothing|Short coat with a zip or buttons at the front
+easy|kitchen|Building|The room where you cook
+easy|knife|Kitchen item|Sharp tool for cutting food
+easy|lake|In nature|Lots of still water with land all around it
+easy|lamp|Thing|Small light that stands on a table
+easy|lane|Thing|Narrow road, or one swimmer's part of a pool
+easy|laptop|Tool or machine|Computer that folds shut so you can carry it
+easy|laser|Tool or machine|Very thin, strong beam of light, never point it at eyes
+easy|leather|Material|Cow skin made into bags, belts and shoes
+easy|lunch|Food or drink|The food you eat in the middle of the day
+easy|makeup|Thing|Lipstick and face powder are this
+easy|math|School|Lessons about numbers, shapes and sums
+easy|meal|Food or drink|Breakfast is one, and so is dinner
+easy|meat|Food or drink|Chicken, beef and mutton are all this
+easy|milk|Food or drink|White drink that comes from cows
+easy|mill|Building|Place where wheat is crushed into flour
+easy|monkey|Animal|Cheeky animal with a long tail that swings in trees
+easy|moon|In nature|It shines at night and changes shape through the month
+easy|motor|Tool or machine|The small machine that spins a fan or a toy car's wheels
+easy|mouth|Body part|You open it to eat and to talk
+easy|muscle|Body part|It makes your arm bulge when you lift something heavy
+easy|neck|Body part|It joins your head to your body, and a giraffe's is very long
+easy|nest|In nature|A bird builds this home from twigs for its eggs
+easy|nose|Body part|You smell with it
+easy|ocean|In nature|The biggest kind of sea, like the Pacific
+easy|office|Building|Place where people work at desks and computers
+easy|oven|Kitchen item|Hot box where you bake cakes and roast chicken
+easy|palace|Building|The big, grand home of a king, queen, prince or princess
+easy|palm|Body part|The flat inside of your hand
+easy|physics|School|Science lessons about forces, light and electricity
+easy|pilot|Job|The person who flies a plane
+easy|pine|Plant|Tree with needles and cones, often used at Christmas
+easy|plant|In nature|Living thing with roots and leaves that needs sun and water
+easy|plug|Thing|You push it into a socket to get electricity
+easy|pocket|Clothing|Small pouch sewn in your shorts to keep coins in
+easy|pool|Thing|You go there to swim in clear blue water
+easy|pork|Food or drink|Meat that comes from a pig
+easy|potato|Vegetable|Brown vegetable that is made into chips and fries
+easy|powder|Material|Very fine, dry bits, like the kind put on a baby
+easy|queen|Job|A woman who rules a country and wears a crown
+easy|racing|Toy or game|Sport where the fastest car, horse or runner wins
+easy|rail|Thing|Metal bar beside the stairs that you hold on to
+easy|rain|Weather|Drops of water that fall from the clouds
+easy|ranch|Building|Big farm where cowboys look after cattle
+easy|rice|Food or drink|Small white grains, eaten with chicken in a famous local dish
+easy|ridge|In nature|The long, narrow top of a row of mountains
+easy|riding|Toy or game|Going along on a horse or a bicycle
+easy|river|In nature|It flows a long way to the sea, and boats sail on it
+easy|road|Thing|Cars and buses drive on it
+easy|rock|In nature|Hard, heavy lump that is bigger than a pebble
+easy|roof|Thing|The top of a building that keeps the rain out
+easy|room|Building|Part of a home with four walls, like where you sleep
+easy|root|Plant|The part of a plant that drinks water under the ground
+easy|rope|Thing|Thick, strong string for climbing or tug of war
+easy|rugby|Toy or game|Carry an oval ball and run past the other team
+easy|salad|Food or drink|Cold mix of raw vegetables like lettuce and tomato
+easy|salmon|Fish or sea life|Pink fish often eaten as sushi
+easy|salt|Food or drink|White grains from the sea that you sprinkle on fries
+easy|sand|In nature|Tiny yellow grains on the beach
+easy|sauce|Food or drink|Thick liquid you pour on food, like ketchup
+easy|school|Building|Children go there every weekday to learn
+easy|seed|Plant|Put this tiny thing in soil and it will grow
+easy|shape|Thing|A circle, a square and a star are each one of these
+easy|sheep|Animal|Woolly farm animal that says baa
+easy|shelf|Furniture|Flat board on the wall for books or toys
+easy|shelter|Building|A place to stay dry while you wait for the bus
+easy|ship|Vehicle|Very big boat that crosses the sea
+easy|shirt|Clothing|You wear it on top, with sleeves and buttons down the front
+easy|shop|Building|You go there to buy things
+easy|shore|In nature|The edge of the sea, where waves roll in
+easy|silicon|Material|Computer chips are made from this
+easy|sketch|Thing|A quick, simple drawing done in pencil
+easy|skin|Body part|It covers your whole body and can get sunburnt
+easy|skull|Body part|The bone inside your head, seen on pirate flags
+easy|smoke|In nature|Grey cloud that rises from a fire
+easy|snake|Animal|Long animal with no legs that hisses
+easy|soap|Thing|You rub it with water to wash off germs
+easy|sport|Toy or game|Swimming, running and basketball are each one of these
+easy|square|Shape|It has four sides, all the same length
+easy|stadium|Building|Huge place with thousands of seats for watching matches
+easy|station|Building|The place where you wait for a train
+easy|statue|Thing|A person or animal made of stone that never moves
+easy|steel|Material|Strong, shiny metal used for bridges and tall buildings
+easy|stomach|Body part|Your food goes here, and it growls when you are hungry
+easy|stream|In nature|Little river that you could almost jump across
+easy|street|Thing|Road in a town with shops and houses along it
+easy|studio|Building|A room where songs are recorded or art is made
+easy|subway|Vehicle|Train that runs under the city, like our MRT
+easy|sugar|Food or drink|Sweet white grains you stir into tea
+easy|suit|Clothing|Matching jacket and trousers for a wedding or work
+easy|tape|Thing|Sticky strip for wrapping presents
+easy|tent|Thing|You sleep in it when you go camping
+easy|throat|Body part|It feels sore inside your neck when you have a cold
+easy|throne|Furniture|Special grand chair for a king or queen
+easy|thumb|Body part|Short, thick finger you put up to say well done
+easy|tool|Thing|A hammer, a saw and a screwdriver are each one of these
+easy|tooth|Body part|It is white, and it falls out so a new one can grow
+easy|tower|Building|Very tall, thin building, like the Eiffel one in Paris
+easy|truck|Vehicle|Big, strong vehicle that carries heavy loads
+easy|trunk|Animal|An elephant's long nose
+easy|turkey|Bird|Big bird that goes gobble gobble
+easy|vinyl|Material|Plastic used to make old music records
+easy|vitamin|Food or drink|Fruit and vegetables give you this, like A or C, to keep you healthy
+easy|wall|Thing|One side of a room, where you hang pictures
+easy|wallet|Thing|Small folding case for money and cards
+easy|wheat|Plant|Golden plant whose grains are made into bread
+easy|wind|Weather|Moving air that blows leaves and kites about
+easy|wire|Thing|Long, thin metal thread that electricity runs through
+easy|wood|Material|It comes from trees and is made into tables and pencils
+easy|wrist|Body part|You wear a watch here
+
+medium|merlion|Animal|Singapore icon that is half lion, half fish
+medium|crocodile|Animal|Snappy reptile waiting in the swamp
+medium|kangaroo|Animal|It hops and carries its baby in a pouch
+medium|strawberry|Fruit|Red fruit with its seeds on the outside
+medium|pineapple|Fruit|Spiky crown outside, sweet and yellow inside
+medium|rambutan|Fruit|Red, hairy tropical fruit
+medium|dictionary|School|Book that tells you what words mean
+medium|calculator|School|It does your sums for you
+medium|scientist|Job|Someone who does experiments
+medium|firefighter|Job|Someone who rides a red engine and puts out flames
+medium|telescope|Tool or machine|It makes faraway stars look closer
+medium|skateboard|Toy or game|Board with four small wheels
+medium|earthquake|In nature|When the ground shakes
+medium|lightning|Weather|Bright flash in a stormy sky
+medium|abdomen|Body part|The part of your body with your stomach in it
+medium|aisle|Thing|You walk down it between rows of seats or supermarket shelves
+medium|algebra|Science|Maths that uses letters like x to stand for numbers
+medium|alley|Thing|Narrow lane between or behind buildings
+medium|aluminium|Material|Light, silvery metal used for drink cans and foil
+medium|ambassador|Job|Person who speaks for their country in another country
+medium|ambulance|Vehicle|It rushes sick people to hospital with its siren on
+medium|amplifier|Tool or machine|It makes an electric guitar sound louder
+medium|anatomy|Science|The study of how the body is put together
+medium|antenna|Tool or machine|Metal rod that picks up radio or TV signals
+medium|apparatus|Science|Test tubes, beakers and burners used in an experiment
+medium|apparel|Clothing|Formal word for the clothes a shop sells
+medium|aqua|Colour|Greenish blue, named after the Latin word for water
+medium|aquarium|Thing|Glass tank where pet fish live
+medium|arcade|Thing|Place full of coin games and claw machines
+medium|archaeology|Science|Digging up old things to learn how people lived long ago
+medium|archipelago|In nature|A group of many islands, like Indonesia
+medium|architect|Job|Someone who designs buildings
+medium|archive|Thing|Place where old papers and records are kept safely
+medium|astronomy|Science|The study of stars, planets and space
+medium|atom|Material|Everything is made of these tiny bits, too small to see
+medium|attic|Thing|Room just under the roof, often full of old boxes
+medium|attire|Clothing|Formal word for the clothes worn to an event
+medium|attorney|Job|American word for a lawyer
+medium|auditorium|Building|Big hall with rows of seats facing a stage
+medium|automobile|Vehicle|A longer, old-fashioned word for a car
+medium|axle|Tool or machine|The rod that joins two wheels so they can spin
+medium|baggage|Thing|All the cases you check in at the airport
+medium|balcony|Thing|Small platform outside a flat, with a railing, high above the ground
+medium|bale|Thing|Big bundle of hay tied up tightly
+medium|barge|Vehicle|Long, flat boat that carries sand or coal along rivers
+medium|bark|Plant|The rough outer skin of a tree
+medium|barn|Building|Farm building for hay and animals
+medium|basement|Thing|The floor of a building that is under the ground
+medium|basketball|Toy or game|Bounce it down the court and shoot it through a hoop
+medium|bathtub|Thing|You fill it with warm water and bubbles, then sit in it
+medium|bazaar|Thing|Busy market with many stalls selling all kinds of things
+medium|bead|Thing|Small ball with a hole, threaded to make a necklace
+medium|bean|Vegetable|A seed you can eat, and red ones go into ice kachang
+medium|bedding|Thing|Sheets, blankets and pillowcases together
+medium|berry|Fruit|Any small, juicy fruit, like the blue or black ones
+medium|billboard|Thing|Huge advertisement beside a road
+medium|biologist|Science|Scientist who studies living things
+medium|biscuit|Food or drink|Crisp, sweet snack to dunk in tea or hot chocolate
+medium|blender|Kitchen item|Machine that turns fruit and ice into smoothies
+medium|blizzard|Weather|Snowstorm with very strong wind
+medium|blossom|Plant|The flowers on a fruit tree in spring, like Japan's famous cherry ones
+medium|bluff|Toy or game|Pretend to have good cards when you really don't
+medium|boiler|Thing|Tank that heats water for a whole building
+medium|bonnet|Clothing|The metal cover over a car's engine
+medium|boulder|In nature|A rock so big that you can't lift it
+medium|boulevard|Thing|Wide street lined with trees
+medium|bouquet|Thing|Bunch of flowers a bride carries
+medium|brake|Tool or machine|Squeeze it to stop your bicycle
+medium|breakfast|Food or drink|The meal that starts your day
+medium|breeze|Weather|Light, gentle wind
+medium|broccoli|Vegetable|Green vegetable that looks like a tiny tree
+medium|brook|In nature|Small stream, a word often used in stories
+medium|broom|Tool or machine|You sweep the floor with it, or a witch flies on it
+medium|broth|Food or drink|Thin, clear soup made by boiling meat or bones
+medium|brow|Body part|Your forehead, which you wipe when you sweat
+medium|brunch|Food or drink|A late morning meal that joins two others together
+medium|buggy|Vehicle|Small, light vehicle, like the one golfers ride in
+medium|bumper|Thing|The bar on the front of a car that takes a knock
+medium|bungalow|Building|House that stands alone, often with only one floor
+medium|bunk|Furniture|One of two beds, one on top of the other
+medium|cafeteria|Building|Place to eat where you carry your own tray
+medium|calf|Animal|A baby cow
+medium|cane|Tool or machine|A walking stick, or the tall plant that sugar comes from
+medium|canoe|Vehicle|Narrow boat moved with a paddle
+medium|canvas|Thing|Strong cloth that artists paint on
+medium|canyon|In nature|Deep valley with steep rock walls, and a Grand one is in America
+medium|cardboard|Material|Stiff, thick paper that boxes are made of
+medium|carpenter|Job|Someone who makes things from wood
+medium|carriage|Vehicle|Part of a train where passengers sit, or what took Cinderella to the ball
+medium|cart|Vehicle|It has wheels, and a horse or an ox pulls it
+medium|cassette|Thing|Old plastic case of tape that played music before CDs
+medium|caterpillar|Insect or bug|It eats leaves, then turns into a butterfly
+medium|celery|Vegetable|Long, pale green, crunchy sticks, good with dips
+medium|cheek|Body part|The soft side of your face that goes pink when you blush
+medium|chemistry|Science|The science of mixing substances to see how they change
+medium|cider|Food or drink|Drink made from apples
+medium|citadel|Building|Strong fort on high ground that protects a city
+medium|cloak|Clothing|Long, loose cape worn by wizards
+medium|clothing|Thing|Shirts, skirts and socks are all this
+medium|clover|Plant|Small green plant, and one with four leaves is lucky
+medium|coating|Thing|Thin layer that covers something, like chocolate on a nut
+medium|cobalt|Material|Metal that gives its name to a deep blue
+medium|cockpit|Thing|Where the pilot sits in a plane
+medium|comedian|Job|Someone whose work is telling jokes on stage
+medium|compass|Tool or machine|Its needle always points north
+medium|computer|Tool or machine|You use a keyboard, mouse and screen with it
+medium|concrete|Material|Grey mix of cement, sand and stones that sets hard
+medium|conductor|Job|The person who leads an orchestra by waving a baton
+medium|coop|Building|Small house for chickens
+medium|cord|Thing|Thick string, like the one that opens a curtain
+medium|corridor|Thing|Long passage with doors along it, like the one outside a classroom
+medium|cosmos|In nature|Another word for the whole universe
+medium|coupe|Vehicle|Sporty car with only two doors
+medium|courthouse|Building|Building where judges work
+medium|courtyard|Thing|Open space with walls or buildings all around it
+medium|cove|In nature|Small, sheltered bay where pirates might hide
+medium|cowboy|Job|He rides a horse, looks after cattle and throws a lasso
+medium|coyote|Animal|Wild dog of North America that howls at night
+medium|cracker|Food or drink|Thin, crisp biscuit often eaten with cheese
+medium|crate|Thing|Strong wooden or plastic box for carrying bottles or fruit
+medium|crescent|Shape|The shape of a thin, curved moon, as on Singapore's flag
+medium|crib|Furniture|Bed with high bars that keep a baby from falling out
+medium|cube|Shape|Solid shape with six square faces, like a dice
+medium|cuff|Thing|The end of a long sleeve, where the button is
+medium|cuisine|Food or drink|A country's own style of cooking
+medium|cyclone|Weather|Huge, dangerous storm that spins in a circle
+medium|dale|In nature|Old English word for a wide valley
+medium|dessert|Food or drink|Sweet dish eaten at the end of a meal
+medium|dinosaur|Animal|Huge reptile that died out millions of years ago
+medium|diplomat|Job|Person who helps countries get along by talking
+medium|ditch|Thing|Long, narrow hole beside a road that carries water away
+medium|dock|Thing|Where ships are loaded, unloaded or repaired
+medium|dolphin|Fish or sea life|Clever, friendly sea animal that leaps and clicks
+medium|doorway|Thing|The space you walk through to enter a room
+medium|dove|Bird|White bird that stands for peace
+medium|drawer|Furniture|It slides out of a desk, and you keep pens or socks in it
+medium|dresser|Furniture|Bedroom furniture with a mirror and space for clothes
+medium|driveway|Thing|Short private road from the street to a house
+medium|dryer|Thing|Machine that blows hot air on wet clothes or hair
+medium|dungeon|Thing|Dark prison under a castle
+medium|ebony|Colour|Very dark black, like the black keys of a piano
+medium|elephant|Animal|Largest land animal, with a trunk and big ears
+medium|entrance|Thing|The way in
+medium|envelope|Thing|Paper cover you put a letter in
+medium|falcon|Bird|Fast hunting bird that dives to catch its food
+medium|feather|Bird|Light, soft thing that covers a bird and helps it fly
+medium|fender|Thing|Guard over a wheel that stops mud splashing up
+medium|fiddle|Musical instrument|Another name for a violin, played by a cat in a nursery rhyme
+medium|filmmaker|Job|Someone who makes movies
+medium|finch|Bird|Small songbird with a short, strong beak for cracking seeds
+medium|fist|Body part|What your hand makes for rock in scissors, paper, stone
+medium|flashlight|Tool or machine|American word for a torch
+medium|flea|Insect or bug|Tiny jumping insect that makes dogs scratch
+medium|flint|Material|Hard stone that makes sparks for lighting a fire
+medium|flute|Musical instrument|Long silver tube you hold sideways and blow across
+medium|foliage|Plant|All the leaves of a plant or tree
+medium|footwear|Clothing|Shoes, slippers and sandals are all this
+medium|fortress|Building|Huge, strong place built to keep enemies out
+medium|foundry|Thing|Factory where metal is melted and poured into moulds
+medium|fountain|Thing|It shoots water into the air in a park or mall
+medium|fragment|Thing|A small broken piece of something bigger
+medium|freezer|Kitchen item|Cold box that keeps ice cream from melting
+medium|funnel|Thing|Wide at the top and narrow below, for pouring into a bottle
+medium|furniture|Thing|Tables, chairs and beds are all this
+medium|gadget|Tool or machine|Small, clever machine or tool
+medium|gale|Weather|Very strong wind that can blow down branches
+medium|garlic|Vegetable|Strong-smelling white bulb said to scare vampires away
+medium|generator|Tool or machine|Machine that makes electricity when the power goes out
+medium|geography|Science|School subject about countries, maps, rivers and weather
+medium|geology|Science|The study of rocks and how the Earth was formed
+medium|geometry|Science|Maths about shapes, lines and angles
+medium|glacier|In nature|Giant river of ice that moves very slowly
+medium|glen|In nature|Narrow valley, a word used in Scotland
+medium|glove|Clothing|You wear one on each hand to keep warm or clean
+medium|goggles|Tool or machine|You wear them to see underwater when you swim
+medium|gorilla|Animal|The biggest ape, which beats its chest
+medium|graffiti|Thing|Words or pictures sprayed on walls without permission
+medium|granite|Material|Very hard, speckled rock used for kitchen tops
+medium|graphite|Material|The grey stuff inside a pencil that makes the mark
+medium|gravel|Material|Small, loose stones on a path that crunch when you walk
+medium|grease|Material|Thick oil that keeps a bicycle chain moving smoothly
+medium|greenhouse|Building|Glass building where plants grow in the warmth
+medium|greenwood|In nature|Forest full of leaves, where Robin Hood lived
+medium|groove|Thing|Long, thin cut, like the ones on a vinyl record
+medium|gutter|Thing|Channel along the edge of a roof or road that carries rain away
+medium|gymnastics|Toy or game|Sport with cartwheels, flips and balancing on a beam
+medium|hamster|Animal|Small pet that runs in a wheel and stuffs its cheeks with food
+medium|handbag|Thing|A woman carries her purse and phone in it
+medium|hardcover|Thing|A book with a stiff outside, not a paperback
+medium|hedge|Plant|A row of bushes that makes a green wall
+medium|heel|Body part|The back part of your foot
+medium|helicopter|Vehicle|It flies with spinning blades on top
+medium|helium|Material|Light gas that makes party balloons float
+medium|herb|Plant|Plant like mint or basil that adds flavour to food
+medium|hinge|Thing|Metal part that lets a door swing open
+medium|hoop|Toy or game|Big ring you spin around your waist
+medium|hospital|Building|Doctors and nurses look after sick people here
+medium|hostel|Building|Cheap place to stay, where travellers often share rooms
+medium|hurricane|Weather|Giant spinning storm in the Atlantic Ocean
+medium|iceberg|In nature|It sank the Titanic, and most of it is underwater
+medium|inlet|In nature|Narrow strip of water that reaches into the land
+medium|insect|Animal|Any tiny creature with six legs, like an ant or a bee
+medium|instructor|Job|Person who teaches a skill, like swimming or driving
+medium|inventor|Job|Someone who thinks up and makes brand new things
+medium|isle|In nature|Short word for a small piece of land in the sea
+medium|jade|Material|Green stone that is lucky in Chinese tradition
+medium|jaguar|Animal|Spotted big cat of the South American rainforest
+medium|jeep|Vehicle|Tough, open car for driving over rough ground
+medium|jewellery|Thing|Rings, necklaces and bracelets are all this
+medium|junction|Thing|Place where roads meet
+medium|ketchup|Food or drink|Red tomato sauce you squeeze on fries
+medium|knob|Thing|Round handle you turn to open a door
+medium|laboratory|Science|Room where scientists do experiments
+medium|lacrosse|Toy or game|Team game where you catch a ball in a net on a stick
+medium|lagoon|In nature|Calm, shallow sea water, shut in by sand or coral
+medium|landfill|Thing|Place where rubbish is buried, like Pulau Semakau
+medium|lantern|Tool or machine|You carry one at the Mid-Autumn Festival
+medium|latte|Food or drink|Coffee with lots of hot, frothy milk
+medium|lava|Material|Hot, melted rock that flows out of a volcano
+medium|leash|Tool or machine|You hold it to keep your dog close on a walk
+medium|ledge|In nature|Narrow shelf on a cliff or outside a window
+medium|lever|Tool or machine|A bar you push down to lift something heavy
+medium|limb|Body part|An arm or a leg
+medium|livestock|Animal|Farm animals, like cows, pigs and sheep
+medium|lizard|Animal|Small reptile with a long tail, and a gecko is one
+medium|loaf|Food or drink|A whole piece of bread before it is sliced
+medium|loch|In nature|Scottish lake, and a monster is said to live in the one called Ness
+medium|locker|Thing|Small cupboard with a key for your bag at the gym or pool
+medium|lodging|Thing|A place to stay for a short time
+medium|lotion|Thing|Smooth cream you rub on dry skin
+medium|lotus|Plant|Pink or white flower that grows in ponds, and its root goes in soup
+medium|lumber|Material|American word for wood that is cut and ready for building
+medium|magistrate|Job|A judge in a smaller court
+medium|mammal|Animal|Animal that feeds its babies milk, like a cat, a whale or you
+medium|marble|Material|Smooth, shiny stone used for statues and floors
+medium|marina|Thing|Harbour where yachts are parked, and a famous bay in Singapore
+medium|marrow|Body part|The soft stuff inside your bones
+medium|marsh|In nature|Soft, wet land where tall grass grows
+medium|mascara|Thing|Black make-up brushed on to make eyelashes look longer
+medium|mast|Tool or machine|Tall pole on a ship that holds up the sails
+medium|masterpiece|Thing|An artist's very best work, like the Mona Lisa
+medium|maze|Thing|Lots of paths and dead ends, where it is easy to get lost
+medium|mechanic|Job|Someone who fixes cars
+medium|melon|Fruit|Large, round, juicy fruit, and the water kind is red inside
+medium|mesa|In nature|Hill with a flat top and steep sides, and Spanish for table
+medium|meteor|In nature|Rock from space that burns up as a shooting star
+medium|microphone|Tool or machine|You sing or speak into it to be heard by a crowd
+medium|microscope|Tool or machine|It makes tiny things, like germs, look big enough to see
+medium|mist|In nature|Thin fog you see in the early morning
+medium|monsoon|Weather|The season of heavy rain and strong winds in Asia
+medium|monument|Thing|Something built to remember a person or event
+medium|moose|Animal|The biggest deer, with wide, flat antlers
+medium|mosaic|Thing|Picture made of many tiny coloured tiles
+medium|motel|Building|Roadside place to sleep, with parking beside your room
+medium|mountain|In nature|Everest is the highest one in the world
+medium|muffin|Food or drink|Small, round cake, often with blueberries or chocolate chips
+medium|mule|Animal|Its father is a donkey and its mother is a horse
+medium|neon|Material|Gas that glows brightly in colourful shop signs
+medium|nickel|Material|Silvery metal, and an American coin worth five cents
+medium|noodle|Food or drink|One long strand from a bowl of laksa or mee
+medium|nursery|School|Place where very young children go before kindergarten
+medium|nylon|Material|Strong material made into tights, ropes and fishing line
+medium|observatory|Building|Building with a big telescope for watching the stars
+medium|orchard|Thing|Land where fruit trees grow, and a famous shopping road
+medium|ornament|Thing|Pretty thing used as decoration, like one on a Christmas tree
+medium|oyster|Fish or sea life|Shellfish that can make a pearl, also fried in an omelette
+medium|ozone|Material|Gas high in the sky that protects us from the sun's rays
+medium|parachute|Thing|It opens like a big umbrella to slow a skydiver's fall
+medium|parkway|Thing|Wide road with trees, and one runs along Singapore's East Coast
+medium|paste|Material|Soft, sticky mixture, like the kind you put on a toothbrush
+medium|pastry|Food or drink|The crisp part of a pie or a curry puff
+medium|patio|Thing|Paved space outside a house for chairs and barbecues
+medium|pavement|Thing|Path beside the road for people to walk on
+medium|pear|Fruit|Sweet green fruit, narrow at the top and round below
+medium|pebble|In nature|Small, smooth, round stone from a beach or river
+medium|pedestal|Thing|The base that a statue stands on
+medium|peninsula|In nature|Land with water on three sides, like Malaysia's western part
+medium|penthouse|Thing|The grandest flat, right at the top of a building
+medium|periphery|Thing|The outer edge of an area
+medium|petroleum|Material|Thick black oil from under the ground, turned into fuel for cars
+medium|pickle|Food or drink|Vegetable kept in vinegar, sour and crunchy in a burger
+medium|pier|Thing|Long platform built out over the sea, where boats stop
+medium|pigeon|Bird|Grey city bird that people used to send with messages
+medium|pinnacle|Thing|The very top, and a famous tall HDB block at Duxton
+medium|pixel|Thing|One of the tiny dots that make up a picture on a screen
+medium|plaid|Thing|Pattern of crossed stripes, as on a Scottish kilt
+medium|plank|Material|Long, flat piece of wood that pirates made people walk
+medium|plaster|Material|Sticky strip you put over a small cut
+medium|plateau|In nature|High land that is flat on top
+medium|platform|Thing|You stand on it to wait for the train
+medium|platinum|Material|Silvery metal that costs more than silver, used in rings
+medium|plumber|Job|Someone who fixes leaking pipes and blocked toilets
+medium|podium|Thing|Winners stand on it to get their medals
+medium|pond|In nature|Small pool of water where ducks and frogs live
+medium|poppy|Plant|Red flower worn to remember soldiers who died in war
+medium|porcelain|Tool or machine|Fine, smooth china used for teacups and vases
+medium|porch|Thing|Covered space outside a front door
+medium|porter|Job|Someone who carries bags at a hotel or station
+medium|pottery|Tool or machine|Bowls and vases made from baked clay
+medium|pouch|Thing|A kangaroo carries its baby in this
+medium|professor|Job|Top teacher at a university
+medium|propeller|Tool or machine|Spinning blades that push a boat or plane along
+medium|psychology|Science|The study of how people think, feel and behave
+medium|pulp|Food or drink|The soft, wet part of a fruit, often found in orange juice
+medium|quartz|Material|Clear, hard crystal used inside many watches
+medium|rack|Thing|Frame for hanging coats or drying dishes
+medium|raft|Thing|Flat boat made of logs tied together
+medium|ramp|Tool or machine|A slope that wheelchairs use instead of steps
+medium|razor|Tool or machine|Sharp tool that a man shaves with
+medium|recycling|Material|Turning old paper, cans and bottles into new things
+medium|reef|In nature|Colourful coral under the sea, where many fish live
+medium|refinery|Thing|Place where oil or sugar is made pure
+medium|rigging|Thing|All the ropes that hold up a ship's sails
+medium|rink|Building|Place where people go ice skating
+medium|robe|Clothing|Long, loose gown, worn after a bath or by a judge
+medium|rooster|Bird|Male chicken that crows at sunrise
+medium|rosemary|Plant|Herb with thin leaves like needles, good on roast potatoes
+medium|rotor|Tool or machine|The spinning part on top of a helicopter
+medium|rubbish|Material|Things you throw in the bin
+medium|rubble|Material|Broken bricks and stones left when a building falls
+medium|sack|Thing|Large, strong bag for rice, or for a jumping race
+medium|saddle|Tool or machine|The seat you sit on when you ride a horse
+medium|sailor|Job|Someone who works on a ship
+medium|salsa|Food or drink|Spicy tomato dip for chips, and also a lively dance
+medium|satellite|Thing|It circles the Earth and sends back TV and weather pictures
+medium|satin|Thing|Smooth, shiny cloth used for ribbons and wedding gowns
+medium|sausage|Food or drink|Meat in a long, thin skin, and it goes in a hot dog
+medium|scalp|Body part|The skin on your head, under your hair
+medium|scarf|Clothing|Long cloth you wrap around your neck when it is cold
+medium|scarlet|Colour|Bright red
+medium|scenery|In nature|The mountains, trees and lakes you admire on a trip
+medium|sculpture|Thing|Art made by carving stone or shaping clay
+medium|seafood|Fish or sea life|Prawns, crabs and squid on your plate are all this
+medium|seam|Thing|The line of stitches where two pieces of cloth are joined
+medium|seaside|In nature|A holiday place with sand, waves and a beach
+medium|sediment|In nature|Mud and sand that sink to the bottom of a river
+medium|sewer|Thing|Pipe under the street that carries dirty water away
+medium|shack|Building|Small, simple hut, often built of old wood
+medium|shin|Body part|The front of your leg, below the knee, that hurts when kicked
+medium|shoulder|Body part|Your school bag strap hangs on this
+medium|shovel|Tool or machine|You use it to dig up sand or snow
+medium|snack|Food or drink|A small bite to eat between meals
+medium|snapshot|Thing|A photo taken quickly
+medium|sociology|Science|The study of how people live together in groups
+medium|sock|Clothing|You wear it inside your shoe
+medium|soprano|Job|A woman who sings the highest notes
+medium|spade|Thing|Digging tool, or a black shape on playing cards
+medium|sparrow|Bird|Small brown bird often seen hopping near hawker tables
+medium|spice|Food or drink|Pepper and cinnamon are each one, and it adds flavour
+medium|spinach|Vegetable|Dark green leaves, full of iron, that shrink when cooked
+medium|squirrel|Animal|Small animal with a bushy tail that collects nuts
+medium|staircase|Thing|You climb it when the lift is broken
+medium|steak|Food or drink|Thick piece of beef, grilled and cut with a sharp knife
+medium|stocking|Clothing|Santa leaves presents in this
+medium|stool|Furniture|Seat with no back
+medium|stove|Kitchen item|You put a pot on this to cook over a flame
+medium|strait|In nature|Narrow sea between two pieces of land, like Johor's
+medium|strap|Tool or machine|The part of a bag that goes over your shoulder
+medium|straw|Material|You suck a drink through it, or a farmer gives it to animals to sleep on
+medium|stronghold|Thing|Place that is very hard for enemies to capture
+medium|stump|Plant|What is left in the ground after a tree is cut down
+medium|sturgeon|Fish or sea life|Huge old kind of fish whose eggs are caviar
+medium|suitcase|Thing|You pack your clothes in it for a holiday
+medium|sunglasses|Tool or machine|You wear them to protect your eyes on a bright day
+medium|sunlight|In nature|What plants need from the sky to make food
+medium|supper|Food or drink|Late-night meal, like prata at eleven
+medium|sushi|Food or drink|Japanese rice rolls, often with raw fish and seaweed
+medium|swamp|In nature|Muddy, wet land with trees, where frogs and crocodiles live
+medium|swan|Bird|Big white bird with a long neck, once an ugly duckling
+medium|sweater|Clothing|Warm knitted top you pull over your head
+medium|syrup|Food or drink|Thick, sweet liquid you pour on pancakes
+medium|tanker|Vehicle|Large ship or lorry that carries oil
+medium|telegraph|Thing|Old way to send messages by wire, using dots and dashes
+medium|tendon|Body part|Strong cord that joins a muscle to a bone
+medium|terminal|Thing|Airport building where you board your plane, like Changi's four
+medium|thigh|Body part|The top part of your leg, above the knee
+medium|throttle|Tool or machine|A pilot pushes this lever to make the engine go faster
+medium|tile|Thing|Flat, square piece for covering a bathroom wall or floor
+medium|toad|Animal|Like a frog, but with dry, bumpy skin
+medium|tomato|Vegetable|Red and juicy, a fruit used as a vegetable
+medium|torch|Tool or machine|It gives you light in the dark and runs on batteries
+medium|towel|Thing|You dry yourself with it after a shower
+medium|trench|Thing|Long, deep ditch where soldiers hid in war
+medium|trough|In nature|Long, open box that pigs or horses eat from
+medium|trousers|Clothing|They have two legs, a zip and pockets
+medium|trout|Fish or sea life|Spotted fish that lives in cold rivers
+medium|turbulence|Weather|Rough air that makes a plane shake
+medium|turf|In nature|Short, thick grass on a football pitch
+medium|turquoise|Material|Blue-green stone used in jewellery
+medium|turret|Thing|Little round tower on the corner of a castle
+medium|tutor|Job|Someone who gives you extra lessons after school
+medium|typhoon|Weather|Giant storm that hits places like Japan and the Philippines
+medium|vale|In nature|Word in poems for a valley
+medium|vase|Thing|You put flowers and water in it
+medium|velvet|Thing|Thick, soft cloth, often used for theatre curtains
+medium|vocalist|Job|The singer in a band
+medium|volcano|In nature|Mountain that can blow up and pour out hot lava
+medium|vortex|Shape|Spinning shape that pulls things into its middle, like water down a drain
+medium|wagon|Vehicle|Four-wheeled cart, pulled by horses in cowboy films
+medium|waist|Body part|A belt goes around this
+medium|waiter|Job|Man who brings food to your table in a restaurant
+medium|waitress|Job|Woman who brings food to your table in a restaurant
+medium|warehouse|Building|Huge building where goods are stored
+medium|wedge|Shape|Thick at one end and thin at the other, good for holding a door open
+medium|willow|Plant|Tree with long, drooping branches, often beside water
+medium|windshield|Thing|The big front glass of a car, cleaned by wipers
+medium|wiring|Tool or machine|All the electric cables inside a house
+medium|workshop|Thing|Place with tools where things are made or fixed
+medium|yacht|Vehicle|Fancy boat for sailing, racing or parties
+medium|zinc|Material|Bluish-white metal that stops iron from rusting
+medium|zipper|Tool or machine|It closes your jacket or bag with tiny metal teeth
+
+hard|quicksand|In nature|Wet ground that swallows things that step on it
+hard|xylophone|Musical instrument|Wooden bars you strike with mallets
+hard|chameleon|Animal|Lizard that changes colour
+hard|rendezvous|Thing|A meeting at an agreed place and time, from French
+hard|hibiscus|Plant|Malaysia's national flower
+hard|kaleidoscope|Toy or game|Twist the tube to see changing patterns
+hard|aardvark|Animal|African animal that eats termites and comes first in the dictionary
+hard|accordion|Musical instrument|You squeeze it in and out while pressing its keys
+hard|acorn|Plant|Nut of the oak tree, loved by squirrels
+hard|acrobat|Job|Circus performer who does flips and balancing acts
+hard|acropolis|Building|High, walled part of an ancient Greek city, and Athens has the famous one
+hard|adornment|Thing|Something worn or added to make a person or place prettier
+hard|aeronautics|Science|The science of designing and flying aircraft
+hard|agate|Material|Stone with bands of different colours, polished for jewellery
+hard|agronomy|Science|The science of growing crops and caring for soil
+hard|airbrush|Tool or machine|It sprays paint finely, or tidies up a photo
+hard|airfield|Thing|Open land where small planes take off and land
+hard|airliner|Vehicle|Large plane that carries hundreds of passengers
+hard|airlock|Thing|Sealed room astronauts pass through before a spacewalk
+hard|airship|Vehicle|Huge, slow, gas-filled craft shaped like a cigar
+hard|airstream|Weather|A current of moving wind
+hard|airstrip|Thing|Simple runway in a remote place
+hard|airway|Body part|The passage that lets you breathe, kept open in first aid
+hard|alabaster|Material|Smooth white stone, soft enough to carve into lamps and statues
+hard|alcove|Thing|Small space set back into the wall of a room
+hard|altimeter|Tool or machine|It tells a pilot how high the plane is
+hard|amethyst|Material|Purple gemstone, the birthstone for February
+hard|anaconda|Animal|Giant South American snake that squeezes its prey
+hard|anchovy|Fish or sea life|Tiny salty fish, called ikan bilis when dried in Singapore
+hard|animator|Job|Someone who draws cartoons and makes them move
+hard|antelope|Animal|Graceful animal with horns that lions chase in Africa
+hard|antifreeze|Material|Liquid that stops a car engine icing up in winter
+hard|antler|Animal|Branching horn on a deer's head
+hard|anvil|Thing|Heavy iron block a blacksmith hammers on
+hard|aphid|Insect or bug|Tiny green bug that sucks sap from garden plants
+hard|aqueduct|Thing|Bridge the Romans built to carry water
+hard|aquifer|In nature|Layer of rock underground that holds water
+hard|arboretum|Thing|Garden where many kinds of trees are grown for study
+hard|archery|Toy or game|Sport of shooting arrows at a target
+hard|archway|Thing|Curved opening you walk through
+hard|armadillo|Animal|Animal with a bony shell that can roll into a ball
+hard|armpit|Body part|The hollow under your shoulder that gets sweaty
+hard|artichoke|Vegetable|Green vegetable with layers of leaves around a soft heart
+hard|artisan|Job|Worker skilled at making things by hand, like bread or furniture
+hard|arugula|Plant|American name for rocket, a peppery salad leaf
+hard|asparagus|Plant|Long green spears, often served beside steak
+hard|atelier|Thing|Workshop of an artist or fashion designer, from French
+hard|atoll|In nature|Ring-shaped coral island, like those in the Maldives
+hard|atomizer|Tool or machine|It turns perfume into a fine spray
+hard|auger|Tool or machine|Tool that twists like a corkscrew to bore holes in soil or wood
+hard|autobahn|Thing|German motorway, famous for having parts with no speed limit
+hard|aviary|Building|Large enclosure where birds can fly about
+hard|aviator|Job|Old word for a pilot, and a style of sunglasses
+hard|awning|Thing|Cloth roof over a shopfront that gives shade
+hard|azalea|Plant|Garden bush covered with bright pink or white flowers
+hard|baboon|Animal|Large monkey with a long, dog-like face
+hard|backgammon|Toy or game|Board game for two with dice, 24 points and round pieces
+hard|badlands|In nature|Dry, rocky country where almost nothing grows
+hard|bagel|Food or drink|Chewy bread ring, often filled with cream cheese and salmon
+hard|bagpipe|Musical instrument|Scottish instrument with a sack that you blow air into
+hard|baguette|Food or drink|Long, thin, crusty French bread
+hard|balaclava|Clothing|Knitted mask that covers all but your eyes, worn by skiers
+hard|ballerina|Job|Dancer in a tutu who stands on the tips of her toes
+hard|bandage|Thing|Strip of cloth wrapped around a wound
+hard|bandana|Thing|Square, colourful cloth tied around the head or neck
+hard|bandicoot|Animal|Small Australian animal with a long, pointed nose that digs for insects
+hard|banger|Food or drink|British slang for a sausage, served with mash
+hard|banister|Thing|The rail you hold beside a staircase
+hard|banjo|Musical instrument|Round-bodied instrument with strings, heard in country music
+hard|barbell|Tool or machine|Long bar with weights at both ends, lifted in the gym
+hard|barbican|Thing|Tower guarding the gate of a castle, and a London arts centre
+hard|barnacle|Fish or sea life|Small shellfish that sticks tightly to rocks and ships
+hard|barometer|Tool or machine|It measures air pressure to help forecast rain
+hard|bassoon|Musical instrument|Large, low-sounding woodwind made of long wooden tubes
+hard|bathhouse|Building|Public building where people go to wash
+hard|beagle|Animal|Small, floppy-eared hound with a white-tipped tail, bred to follow smells
+hard|beaker|Science|Glass container with a spout, used in science lessons
+hard|beanie|Clothing|Close-fitting knitted hat
+hard|beautician|Job|Person who does facials, nails and make-up
+hard|bedchamber|Thing|Old word for the room where a king sleeps
+hard|bedspread|Thing|Decorative top cover for where you sleep
+hard|beehive|Thing|Home of thousands of honey-making insects
+hard|beet|Vegetable|Dark red root vegetable that stains your fingers
+hard|belfry|Thing|Tower where bells hang, and bats are said to live
+hard|bellows|Tool or machine|Pump squeezed to blow air onto a fire
+hard|beluga|Fish or sea life|White whale of the Arctic with a rounded head
+hard|beret|Clothing|Soft, flat, round cap linked with French artists
+hard|biceps|Body part|Muscle at the front of your upper arm
+hard|binoculars|Tool or machine|You look through them with both eyes to see far away
+hard|biplane|Vehicle|Early aircraft with two pairs of wings, one above the other
+hard|biryani|Food or drink|Fragrant spiced rice with meat, popular in Indian and Muslim cooking
+hard|bison|Animal|Huge, shaggy animal that roams the American plains
+hard|blackboard|Thing|Teachers wrote on it with chalk
+hard|blinker|Tool or machine|Flashing light that shows a car is turning
+hard|blowtorch|Tool or machine|It shoots a hot flame to melt metal or brown a dessert
+hard|boathouse|Building|Shed beside a river where rowing craft are kept
+hard|bobcat|Animal|Wild North American feline with a short tail
+hard|bonobo|Animal|Peaceful ape, a close cousin of the chimpanzee
+hard|bonsai|Plant|Japanese art of growing tiny trees in pots
+hard|botanist|Job|Scientist who studies plants
+hard|bottlenose|Fish or sea life|The best-known kind of dolphin, named after the shape of its snout
+hard|boudoir|Thing|Lady's private dressing room, from French
+hard|bowtie|Clothing|Neat knot worn at the neck with a tuxedo
+hard|boxcar|Vehicle|Closed railway wagon for carrying goods
+hard|brainchild|Thing|An original idea or invention someone is proud of
+hard|breakwater|Thing|Wall built out at sea to protect a harbour from waves
+hard|bridle|Thing|Straps on a horse's head that hold the bit and reins
+hard|brim|Clothing|The part of a hat that sticks out and shades your face
+hard|brioche|Food or drink|Soft, buttery, slightly sweet French bread
+hard|broach|Thing|To bring up a difficult subject
+hard|buckwheat|Plant|Its flour is used for Japanese soba and French galettes
+hard|bulkhead|Thing|Wall that divides the inside of a ship or plane
+hard|bulldozer|Vehicle|Heavy vehicle with a blade that pushes earth and rubble
+hard|bumblebee|Insect or bug|Big, fuzzy, yellow and black insect that buzzes loudly
+hard|bungee|Toy or game|Jump off a bridge with elastic tied to your ankles
+hard|bunting|Thing|Strings of small, colourful flags hung up for a party
+hard|burlap|Thing|Rough brown cloth used for sacks
+hard|burrito|Food or drink|Mexican wrap filled with rice, beans and meat
+hard|burrow|In nature|Hole a rabbit digs to live in
+hard|butte|In nature|Steep, lonely hill with a flat top, seen in desert films
+hard|butternut|Vegetable|Pale, pear-shaped squash with orange flesh, good in soup
+hard|caboose|Vehicle|The last wagon on an American goods train
+hard|calamari|Food or drink|Squid rings, fried in batter
+hard|camcorder|Tool or machine|Handheld device for making home videos
+hard|candelabra|Tool or machine|Fancy holder with branches, lit up on a dinner table in old films
+hard|cantaloupe|Fruit|Melon with rough skin and sweet orange flesh
+hard|cardamom|Food or drink|Green pods that flavour curry and masala chai
+hard|cardigan|Clothing|Knitted top that buttons down the front
+hard|caregiver|Job|Person who looks after someone old, young or ill
+hard|carnivore|Animal|Any animal that eats meat, like a tiger
+hard|carousel|Thing|Merry-go-round, or the moving belt for bags at the airport
+hard|cartilage|Body part|The bendy stuff in your ears and nose
+hard|catamaran|Vehicle|Boat with two hulls side by side
+hard|catwalk|Thing|Long stage where fashion models show clothes
+hard|cauldron|Kitchen item|A witch stirs her potion in this big pot
+hard|cavern|In nature|Huge, deep hollow inside a hill, often full of bats
+hard|caviar|Food or drink|Expensive fish eggs served in tiny spoonfuls
+hard|cello|Musical instrument|Like a big violin, played sitting down and held between the knees
+hard|cerebellum|Body part|The part at the back of your brain that controls balance
+hard|chainsaw|Tool or machine|Noisy power tool that cuts down trees
+hard|chalet|Building|Wooden holiday house, as in the Alps or at Pasir Ris
+hard|chalice|Kitchen item|Large cup used for wine in church
+hard|chariot|Vehicle|Ancient Romans raced this two-wheeled horse cart
+hard|chasm|In nature|Very deep crack in the ground
+hard|cheetah|Animal|The fastest animal on land
+hard|chiffon|Thing|Thin, floaty fabric, and a light, spongy pandan cake
+hard|chilli|Vegetable|Red and fiery, it goes into sambal
+hard|chime|Musical instrument|Sound a clock makes on the hour, or tubes that ring in the wind
+hard|chimpanzee|Animal|Clever ape that uses sticks as tools
+hard|chipmunk|Animal|Small striped animal that carries nuts in its cheeks
+hard|chipotle|Vegetable|Smoked, dried pepper used in Mexican cooking
+hard|chisel|Tool or machine|Sharp tool tapped with a hammer to carve wood or stone
+hard|chives|Plant|Thin green stalks that taste like mild onion
+hard|chorizo|Food or drink|Red Spanish sausage flavoured with paprika
+hard|chowder|Food or drink|Thick, creamy soup made with clams or corn
+hard|chronograph|Tool or machine|Watch that can also time events like a race
+hard|chrysalis|Insect or bug|Hard case where a caterpillar changes into a butterfly
+hard|chub|Fish or sea life|Freshwater fish whose name sounds like a word for plump
+hard|cicada|Insect or bug|Insect that makes a loud, buzzing song in the trees
+hard|cilantro|Plant|American name for fresh coriander leaves
+hard|clam|Fish or sea life|Shellfish that shuts tight, so a silent person is compared to it
+hard|clarinet|Musical instrument|Black woodwind with a single reed, played in bands and orchestras
+hard|clavicle|Body part|Scientific name for the collarbone
+hard|cleats|Clothing|Football boots with studs that grip the grass
+hard|cleaver|Kitchen item|Heavy, square knife a butcher uses to chop bones
+hard|cleft|Thing|A split, like the one some people have in their chin
+hard|climatology|Science|The study of weather patterns over many years
+hard|cloakroom|Thing|Where you leave your coat at a theatre
+hard|clockwork|Tool or machine|Wind it up with a key and its gears make a toy move
+hard|cobbler|Job|Person who mends shoes
+hard|cockatoo|Bird|White parrot with a crest that it can raise
+hard|cofounder|Job|One of the people who start a company together
+hard|colander|Kitchen item|Bowl with holes for draining pasta or washing vegetables
+hard|coleslaw|Food or drink|Salad of shredded cabbage and carrot in mayonnaise
+hard|compost|Material|Rotted food scraps and leaves that feed the soil
+hard|condiment|Food or drink|Something like mustard or soy sauce, added at the table
+hard|condor|Bird|Huge vulture that soars over the Andes
+hard|confetti|Thing|Tiny bits of coloured paper thrown at weddings
+hard|cookware|Kitchen item|Pots and pans
+hard|corduroy|Material|Cloth with soft ridges, often made into trousers
+hard|cornea|Body part|Clear layer at the front of your eye
+hard|cornet|Musical instrument|Brass instrument like a small trumpet, or a cone for ice cream
+hard|coronet|Clothing|Small crown worn by a prince or a duke
+hard|corral|Thing|Fenced area where cowboys keep horses
+hard|couscous|Food or drink|Tiny grains of steamed wheat from North Africa
+hard|cowgirl|Job|Woman on a ranch who rides and herds cattle
+hard|crag|In nature|Steep, rough cliff that rock climbers love
+hard|cranium|Body part|The part of the skull that protects the brain
+hard|cranny|Thing|Tiny gap, often paired with nook
+hard|creamery|Thing|Place where butter and cheese are made
+hard|creel|Thing|Basket for carrying the fish you catch
+hard|crevasse|In nature|Deep crack in a glacier, a danger to mountain climbers
+hard|crockery|Kitchen item|Plates, bowls and cups
+hard|croissant|Food or drink|Flaky, curved French pastry eaten at breakfast
+hard|crosswalk|Thing|American name for the black and white stripes where people go over a road
+hard|crowbar|Tool or machine|Iron bar used to force open a crate or door
+hard|crucible|Thing|Pot that can stand great heat, used for melting metal
+hard|crustacean|Fish or sea life|Crabs, prawns and lobsters belong to this group
+hard|culvert|Thing|Tunnel that carries a stream or drain under a road
+hard|cumulus|Weather|Fluffy white cloud that looks like cotton wool
+hard|cupola|Building|Small dome on top of a roof
+hard|curio|Thing|Small, unusual object that collectors like
+hard|currant|Fruit|Small dried grape used in buns and scones
+hard|custard|Food or drink|Yellow sauce of milk and eggs, and the filling in egg tarts
+hard|cutaway|Thing|Drawing that shows the inside of a machine or building
+hard|cutlery|Kitchen item|Knives, forks and spoons
+hard|cyan|Colour|Blue-green ink in a colour printer
+hard|cymbal|Musical instrument|Round brass plate in a drum set that goes crash
+hard|dahl|Food or drink|Indian lentil stew eaten with rice or roti
+hard|deodorant|Thing|You put it under your arms to smell fresh
+hard|detergent|Material|Powder or liquid for washing clothes
+hard|diffuser|Thing|It spreads the scent of oils around a room
+hard|dill|Plant|Feathery green herb that goes well with salmon and pickles
+hard|dingo|Animal|Wild dog of Australia
+hard|dishwasher|Kitchen item|Kitchen machine that saves you scrubbing plates
+hard|dispenser|Thing|Machine that gives out drinks, soap or tickets
+hard|docker|Job|Worker who loads and unloads ships
+hard|doghouse|Building|A pet's little home in the garden
+hard|dogwood|Plant|Tree with white or pink spring flowers, named after a pet
+hard|dominoes|Toy or game|Rectangular tiles with dots, which you can also topple in a line
+hard|dormitory|Building|Room or building where many students sleep
+hard|downpour|Weather|Sudden, very heavy rain
+hard|dragonfly|Insect or bug|Four-winged insect that hovers over ponds
+hard|draughtsman|Job|Person who draws detailed technical plans
+hard|drawstring|Thing|Cord you pull to tighten a hood or a bag
+hard|dressmaker|Job|Person who sews gowns to order
+hard|drizzle|Weather|Very light rain
+hard|drugstore|Thing|American shop that sells medicine and snacks
+hard|drywall|Thing|Flat boards used to build the inside walls of a house
+hard|dumbbell|Tool or machine|Short weight you lift with one hand
+hard|dumpling|Food or drink|Small parcel of dough with filling, like xiao long bao
+hard|dune|In nature|Hill of sand shaped by the wind
+hard|dustbin|Thing|You throw your rubbish in it
+hard|duvet|Thing|Thick, warm bed cover filled with feathers
+hard|eardrum|Body part|Thin skin inside the ear that shakes when sound hits it
+hard|earphone|Tool or machine|Tiny speaker for listening to music privately
+hard|easel|Tool or machine|Stand that holds a painter's canvas
+hard|eatery|Building|Casual word for a restaurant or cafe
+hard|eaves|Thing|The edges of a roof that stick out past the walls
+hard|ecologist|Job|Scientist who studies how living things and nature affect each other
+hard|edifice|Building|Formal word for a large, impressive building
+hard|eggshell|In nature|Thin, brittle cover that a chick cracks open
+hard|ember|In nature|Glowing piece of wood in a dying fire
+hard|emporium|Thing|Grand word for a very large shop
+hard|enchilada|Food or drink|Rolled Mexican tortilla baked in chilli sauce
+hard|entomology|Science|The study of insects
+hard|epoxy|Material|Very strong glue made by mixing two liquids
+hard|equilateral|Shape|Describes a triangle whose sides are all the same length
+hard|esophagus|Body part|The tube that carries food from your mouth to your stomach
+hard|esplanade|Thing|Walkway by the water, and Singapore's durian-shaped theatres
+hard|estuary|In nature|Where a river meets the sea and fresh water turns salty
+hard|ethernet|Tool or machine|Network that joins computers by cable instead of wirelessly
+hard|expressway|Thing|Fast road like the PIE or ECP
+hard|eyelid|Body part|It closes when you blink
+hard|falafel|Food or drink|Fried ball of mashed chickpeas from the Middle East
+hard|faucet|Tool or machine|American word for a tap
+hard|fawn|Animal|Baby deer
+hard|fedora|Clothing|Hat with a dented top, worn by detectives in old films
+hard|femur|Body part|The thigh bone, the longest one in your body
+hard|fertiliser|Material|Farmers spread it on soil to help crops grow
+hard|fibula|Body part|The thinner of the two bones below your knee
+hard|filigree|Thing|Delicate decoration made from fine gold or silver wire
+hard|filly|Animal|Young female horse
+hard|firefly|Insect or bug|Insect that glows in the dark
+hard|fjord|In nature|Narrow sea inlet between tall cliffs, as in Norway
+hard|flan|Food or drink|Open tart, or a caramel custard dessert
+hard|flange|Thing|Raised rim that keeps a train wheel on its track
+hard|flask|Thing|It keeps your drink hot or cold
+hard|flatbread|Food or drink|Naan, pita and roti are all this
+hard|flathead|Fish or sea life|Fish with a wide, squashed-looking face, or a kind of screwdriver
+hard|floppy|Tool or machine|Old square computer disk, now seen as the save icon
+hard|flotilla|Thing|Group of small ships sailing together
+hard|flycatcher|Bird|Small bird that snaps up insects in mid-air
+hard|flyover|Thing|Bridge that carries one road above another
+hard|foal|Animal|Baby horse
+hard|fondant|Food or drink|Smooth sugar paste used to cover cakes
+hard|fondue|Food or drink|Melted cheese or chocolate that you dip food into
+hard|footman|Job|Uniformed servant who opened carriage doors
+hard|forearm|Body part|The part of the arm from the elbow to the wrist
+hard|foreshore|In nature|Part of the beach between high and low tide
+hard|foyer|Thing|Entrance hall of a hotel or theatre
+hard|freighter|Vehicle|Ship that carries cargo
+hard|frosting|Food or drink|Sweet, creamy topping on a cupcake
+hard|fulcrum|Tool or machine|The point that a seesaw balances on
+hard|gallbladder|Body part|Small organ under the liver that stores bile
+hard|gander|Bird|A male goose, or slang for a quick look
+hard|gargoyle|Building|Stone monster on an old church that spouts rainwater
+hard|gasket|Tool or machine|Rubber ring that seals a joint so nothing leaks
+hard|gastronomy|Food or drink|The art of cooking and enjoying fine food
+hard|gauze|Thing|Thin, see-through cloth used to dress wounds
+hard|gavel|Tool or machine|Small hammer a judge bangs for silence
+hard|gazebo|Building|Garden shelter with a roof and open sides
+hard|gazelle|Animal|Small, swift antelope that cheetahs chase
+hard|geophysics|Science|Science of the forces inside our planet, like earthquakes
+hard|ghee|Food or drink|Clarified butter used in Indian cooking
+hard|ginkgo|Plant|Ancient tree with fan-shaped leaves and nuts used in Chinese desserts
+hard|girder|Tool or machine|Large steel beam that holds up a bridge
+hard|gizmo|Thing|Clever little device whose name you can't remember
+hard|gizzard|Body part|Part of a chicken's stomach, sold at some hawker stalls
+hard|glider|Vehicle|Aircraft that flies without an engine
+hard|gnat|Insect or bug|Tiny biting fly
+hard|goblet|Kitchen item|Drinking cup with a stem, for a king at a feast
+hard|goldmine|Thing|A business that makes lots of money, as well as a rich pit
+hard|goober|Food or drink|Peanut in the southern United States, or a silly person
+hard|governess|Job|Woman who lived with a family to teach their children
+hard|granary|Building|Building where grain is stored
+hard|grasshopper|Insect or bug|Green insect with long back legs for leaping
+hard|grater|Kitchen item|You rub cheese or carrots against its sharp holes
+hard|greyhound|Animal|Slim dog bred for racing
+hard|griddle|Kitchen item|Flat hot plate for cooking pancakes
+hard|grizzly|Animal|Large, fierce brown bear of North America
+hard|grotto|In nature|Small, pretty cave, and Santa sits in one at the mall
+hard|groundhog|Animal|American animal whose shadow is said to predict spring
+hard|grouper|Fish or sea life|Large fish often steamed whole at Chinese dinners
+hard|guacamole|Food or drink|Green dip made from mashed avocado
+hard|guardrail|Thing|Barrier that stops cars running off the road
+hard|gulch|In nature|Narrow, rocky valley in cowboy country
+hard|gully|In nature|Small channel cut by rainwater
+hard|guppy|Fish or sea life|Small, colourful fish that is easy to keep at home
+hard|gurney|Thing|Bed on wheels used to move hospital patients
+hard|gust|Weather|Sudden, strong rush of wind
+hard|hacksaw|Tool or machine|Hand tool with fine teeth for cutting metal
+hard|haddock|Fish or sea life|White fish used in fish and chips
+hard|hake|Fish or sea life|White sea fish related to cod
+hard|halibut|Fish or sea life|Very large flat fish of cold oceans
+hard|handlebar|Tool or machine|You hold this to steer a bicycle
+hard|handyman|Job|He does small repairs around the house
+hard|hangar|Building|Huge shed where aircraft are kept
+hard|hanky|Thing|Short word for the cloth you blow your nose on
+hard|harlequin|Job|Clown in a costume of coloured diamonds
+hard|harpsichord|Musical instrument|Old keyboard instrument that came before the piano
+hard|hawthorn|Plant|Prickly bush whose red berries become haw flakes
+hard|headrest|Thing|Padded top of a car seat
+hard|hearth|Thing|The floor of a fireplace
+hard|hedgehog|Animal|Small animal covered in spines that rolls into a ball
+hard|helmsman|Job|The person who steers a ship
+hard|herbivore|Animal|Any animal that eats only plants, like a cow
+hard|hexagon|Shape|Shape with six sides, like the cells in a honeycomb
+hard|hippodrome|Thing|Ancient Greek stadium for horse and chariot races
+hard|honeydew|Fruit|Melon with pale green flesh, served with sago
+hard|honeysuckle|Plant|Climbing plant with sweet-smelling, nectar-filled flowers
+hard|hoof|Animal|The hard foot of a horse or a goat
+hard|hornet|Insect or bug|Large wasp with a painful sting
+hard|hothouse|Building|Heated glass building for tropical plants
+hard|hourglass|Tool or machine|Sand runs through it to measure time
+hard|houseboat|Vehicle|Floating home on a river or canal
+hard|housekeeper|Job|Person paid to clean and run a home
+hard|housemaid|Job|Woman servant who cleaned rooms in a big home
+hard|humerus|Body part|The upper arm bone, near what we call the funny bone
+hard|humidifier|Tool or machine|It adds moisture to dry air in a room
+hard|hummus|Food or drink|Creamy chickpea dip from the Middle East
+hard|humorist|Job|Writer or speaker known for being funny
+hard|hyacinth|Plant|Spring flower with a strong scent, grown from a bulb
+hard|hydrant|Tool or machine|Firefighters connect their hoses to it on the street
+hard|hyena|Animal|African animal whose call sounds like laughing
+hard|ibex|Animal|Wild mountain goat with long, curved horns
+hard|ibis|Bird|Wading bird with a long, curved beak, sacred in ancient Egypt
+hard|icebreaker|Vehicle|Ship that crushes through frozen seas, or a game for meeting people
+hard|icicle|Material|Frozen spike that hangs from a roof
+hard|igloo|Building|Dome-shaped shelter made from blocks of snow
+hard|impala|Animal|African antelope that makes huge leaps
+hard|indentation|Thing|The gap left at the start of a new paragraph
+hard|intranet|Tool or machine|Private network used inside a company or school
+hard|isthmus|In nature|Narrow strip that joins two bigger lands, like Panama
+hard|jackal|Animal|Wild African or Asian dog that often feeds on leftovers
+hard|jawbone|Body part|It holds your lower teeth
+hard|jellyfish|In nature|Soft, see-through sea creature with stinging tentacles
+hard|jester|Job|He wore bells and told jokes to the king
+hard|jigsaw|Toy or game|Picture cut into many pieces that you fit together
+hard|joystick|Tool or machine|You move it to control a video game character
+hard|judo|Toy or game|Japanese martial art with throws and a white suit
+hard|jukebox|Tool or machine|Put in a coin and it plays the song you choose
+hard|jumpsuit|Clothing|Top and trousers in one piece
+hard|juniper|Plant|Evergreen bush whose berries flavour gin
+hard|kayak|Vehicle|Narrow boat paddled with a double-ended blade
+hard|kebab|Food or drink|Grilled meat on a stick or wrapped in bread
+hard|keepsake|Thing|Small thing you hold on to because it reminds you of someone
+hard|kerb|Thing|Raised edge between the pavement and the road
+hard|kerosene|Material|Fuel burned in old lamps and camping stoves
+hard|kestrel|Bird|Small falcon that hovers in the wind before it dives
+hard|keypad|Tool or machine|Set of number buttons, as on a phone or door lock
+hard|kiln|Thing|Very hot oven for baking clay pots
+hard|kimono|Clothing|Traditional Japanese robe tied with a wide sash
+hard|kingfisher|Bird|Bright blue bird that dives into rivers for its food
+hard|kiosk|Thing|Small stall selling drinks and newspapers
+hard|knapsack|Thing|Old word for a backpack
+hard|knitwear|Clothing|Sweaters, scarves and other things made from wool and two needles
+hard|knuckle|Body part|Joint where your finger bends, which some people crack
+hard|krypton|Material|Gas used in some lamps, named after the Greek word for hidden
+hard|landfall|In nature|The moment a storm or ship reaches the shore
+hard|larynx|Body part|Your voice box
+hard|lavatory|Thing|Formal word for a toilet
+hard|lemur|Animal|Madagascar animal with big eyes and a striped tail
+hard|lifeguard|Job|Person who watches swimmers and saves them from drowning
+hard|limousine|Vehicle|Very long, luxurious car with a driver
+hard|linoleum|Material|Smooth, shiny floor covering, once common in kitchens
+hard|lithosphere|In nature|Earth's hard outer layer, made of the crust and upper mantle
+hard|locket|Thing|Little case on a necklace that holds a tiny photo
+hard|locust|Insect or bug|Insect that flies in huge swarms and eats whole crops
+hard|lollipop|Food or drink|Hard sweet on a stick
+hard|longitude|Shape|Distance east or west of Greenwich, shown by lines from pole to pole
+hard|ludo|Toy or game|Board game where four colours race home with a dice
+hard|luge|Toy or game|Winter Olympic sport of racing down ice, lying on your back
+hard|lumberjack|Job|Man in a checked shirt who cuts down trees
+hard|lyceum|School|School in ancient Athens where Aristotle taught
+hard|lyre|Musical instrument|Small harp played in ancient Greece
+hard|mackerel|Fish or sea life|Oily striped fish, called saba in Japanese food
+hard|mackintosh|Clothing|British word for a raincoat
+hard|maestro|Job|Great conductor or master musician
+hard|magma|Material|Melted rock while it is still underground
+hard|magnetism|Science|The force that makes a compass needle point north
+hard|magpie|Bird|Black and white bird said to steal shiny things
+hard|mahjong|Toy or game|Chinese game for four with tiles, winds and dragons
+hard|mako|Fish or sea life|The fastest shark in the sea
+hard|malachite|Material|Bright green stone with swirling bands
+hard|mallard|Bird|The common duck whose male has a shiny green head
+hard|mamba|Animal|Deadly, very fast African snake, and the black one is the most famous
+hard|manatee|Fish or sea life|Slow, gentle sea mammal, also called a sea cow
+hard|mandolin|Musical instrument|Small, pear-shaped instrument with pairs of strings
+hard|mannequin|Thing|Dummy that models clothes in a shop window
+hard|mantel|Tool or machine|Shelf above a fireplace
+hard|mantis|Insect or bug|Insect that seems to be praying
+hard|margarine|Food or drink|Spread made from vegetable oil, used instead of butter
+hard|margate|Fish or sea life|Seaside town in England, and also a fish of warm Atlantic seas
+hard|marinara|Food or drink|Italian tomato sauce for pasta
+hard|mariner|Job|Old word for a sailor
+hard|marlin|Fish or sea life|Big ocean fish with a spear-like nose, prized by anglers
+hard|marmalade|Food or drink|Bitter orange jam, spread on toast in Britain
+hard|marquee|Thing|Huge tent put up for weddings and fairs
+hard|marzipan|Food or drink|Sweet almond paste shaped into little fruits
+hard|maxilla|Body part|The upper jaw
+hard|mayonnaise|Food or drink|Thick, creamy white sauce made of egg and oil
+hard|meerkat|Animal|Small African animal that stands up on guard
+hard|megaphone|Tool or machine|Cone you shout through to sound louder
+hard|meringue|Food or drink|Crisp, sweet, white treat of whipped egg white and sugar
+hard|merino|Animal|Sheep famous for very soft wool
+hard|metronome|Tool or machine|It ticks steadily to help musicians keep time
+hard|mezzanine|Thing|Low extra floor between two main ones
+hard|midwife|Job|Nurse who helps mothers give birth
+hard|milliner|Job|Person who makes hats for ladies
+hard|minibar|Furniture|Tiny fridge of drinks and snacks in a hotel room
+hard|minivan|Vehicle|Family car with sliding doors and seven seats
+hard|minnow|Fish or sea life|Tiny freshwater fish, or a very weak team
+hard|miso|Food or drink|Japanese soybean paste used to make soup
+hard|mitten|Clothing|It keeps four fingers together and the thumb apart
+hard|moat|Thing|Deep ring of water around a castle
+hard|molasses|Food or drink|Thick, dark syrup left over when sugar is made
+hard|mongoose|Animal|Small, quick animal famous for fighting cobras
+hard|monocle|Tool or machine|Single round glass worn over one eye
+hard|monorail|Vehicle|Train that runs on one track, like Sentosa's
+hard|moonstone|Material|Pearly gem that seems to glow like the night sky
+hard|moraine|In nature|Rocks and earth left behind by a glacier
+hard|motorbike|Vehicle|Two wheels, an engine and a helmet for the rider
+hard|mower|Tool or machine|Machine that cuts the lawn
+hard|mozzarella|Food or drink|White, stretchy cheese on a pizza
+hard|nacho|Food or drink|Crunchy corn chip covered in melted cheese
+hard|nectar|Material|Sweet liquid in flowers that bees collect
+hard|netball|Toy or game|Seven players a side, and nobody can run while holding it
+hard|neurologist|Job|Doctor who treats problems of the brain and nerves
+hard|neurology|Science|The study of the brain and nerves
+hard|newsstand|Thing|Stall that sells papers and magazines
+hard|nightingale|Bird|Bird famous for singing after dark, and the surname of a famous nurse
+hard|nimbus|Weather|Dark cloud that brings rain
+hard|nostril|Body part|You breathe through one on each side
+hard|nougat|Food or drink|Chewy white sweet with nuts inside
+hard|nozzle|Thing|The end of a hose where the water shoots out
+hard|nugget|In nature|Small lump of gold, or a bite of fried chicken
+hard|nutmeg|Food or drink|Brown spice from Penang, grated over puddings and drinks
+hard|oboe|Musical instrument|Thin woodwind instrument that the orchestra tunes to
+hard|obsidian|Material|Shiny black glass made by volcanoes, once used for blades
+hard|ocarina|Musical instrument|Small, egg-shaped wind instrument with finger holes
+hard|octagon|Shape|Shape with eight sides, like a stop sign
+hard|omelette|Food or drink|Beaten eggs fried flat and folded over
+hard|onyx|Material|Black gemstone, sometimes with white bands
+hard|opal|Material|Milky gem that flashes many colours, found in Australia
+hard|opossum|Animal|American animal that plays dead when it is scared
+hard|optician|Job|Person who tests your eyes and sells glasses
+hard|orangutan|Animal|Red-haired ape whose Malay name means person of the forest
+hard|oregano|Plant|Herb sprinkled on pizza
+hard|oriole|Bird|Yellow and black songbird seen in Singapore's gardens
+hard|ornithology|Science|The study of birds
+hard|oryx|Animal|Desert antelope with long, straight horns
+hard|overcast|Weather|Grey and cloudy, with no sun showing
+hard|ovoid|Shape|Shaped like an egg
+hard|paddock|Thing|Small field where horses are kept
+hard|paella|Food or drink|Spanish rice dish with seafood, cooked in a wide pan
+hard|palisade|Thing|Fence of pointed wooden stakes
+hard|pancreas|Body part|Organ behind the stomach that makes insulin
+hard|pane|Thing|A single sheet of glass in a window
+hard|pantry|Thing|Small room or cupboard for storing food
+hard|paprika|Food or drink|Red powder made from dried sweet peppers
+hard|parakeet|Bird|Small, long-tailed parrot, often bright green
+hard|paralegal|Job|Person who helps lawyers with their work
+hard|paramedic|Job|Emergency worker who arrives in an ambulance
+hard|parapet|Thing|Low wall along the edge of a roof, or where you stand laundry poles
+hard|parasol|Thing|Light umbrella that shades you from the sun
+hard|parchment|Material|Animal skin that people wrote on before paper
+hard|parka|Clothing|Warm jacket with a furry hood
+hard|parlour|Thing|Old word for a living room, or a shop for ice cream or beauty care
+hard|parsley|Plant|Green herb often used to decorate a plate
+hard|patella|Body part|The kneecap
+hard|pathologist|Job|Doctor who studies samples to find the cause of a disease
+hard|patina|Thing|Green or brown film that forms on old bronze
+hard|pave|Thing|To cover a path with stones or concrete
+hard|peekaboo|Toy or game|Hide your face and surprise a baby
+hard|pellet|Thing|Tiny hard ball of fish food or rabbit food
+hard|penne|Food or drink|Tube-shaped pasta cut at a slant
+hard|pepperoni|Food or drink|Spicy sausage slices on a pizza
+hard|peregrine|Bird|The world's fastest bird, a kind of falcon
+hard|periscope|Tool or machine|Tube with mirrors for looking out of a submarine
+hard|permafrost|In nature|Arctic soil that stays frozen all year
+hard|persimmon|Fruit|Sweet orange fruit that looks like a tomato, eaten at Chinese New Year
+hard|pesto|Food or drink|Green pasta sauce of basil, nuts and cheese
+hard|petal|Plant|One of the coloured parts of a flower
+hard|petunia|Plant|Trumpet-shaped garden flower in pink, purple or white
+hard|pheasant|Bird|Long-tailed bird hunted in the English countryside
+hard|piccolo|Musical instrument|Tiny flute that plays very high notes
+hard|pickaxe|Tool or machine|Tool with a pointed iron head for breaking rock
+hard|pinball|Toy or game|Arcade game with flippers, bumpers and a shiny steel marble
+hard|pinhole|Thing|A tiny opening, and the simplest camera uses one
+hard|pistachio|Food or drink|Green nut in a half-open shell
+hard|pita|Food or drink|Flat round bread that opens like a pocket
+hard|pitchfork|Tool or machine|Farmer's long tool with sharp points for lifting hay
+hard|pith|Plant|The bitter white layer under an orange's peel
+hard|pizzeria|Thing|Italian restaurant with a wood-fired oven
+hard|platter|Kitchen item|Large serving dish for sharing food
+hard|pliers|Tool or machine|Tool that grips, bends and cuts wire
+hard|polygon|Shape|Any flat shape with straight sides
+hard|polytechnic|School|Where many Singapore students go after O-levels for a diploma
+hard|pomegranate|Fruit|Red fruit packed with juicy, jewel-like seeds
+hard|poncho|Clothing|Blanket-like garment with a hole for the head, also used in rain
+hard|pontoon|Vehicle|Floating platform used as a dock or bridge
+hard|poodle|Animal|Curly-haired dog, often clipped into fancy shapes
+hard|pore|Body part|Tiny opening in your skin that lets out sweat
+hard|porpoise|Fish or sea life|Sea mammal like a small dolphin with a blunt nose
+hard|porridge|Food or drink|Rice or oats cooked until soft, good when you are ill
+hard|portico|Thing|Entrance to a grand building, with columns and a roof
+hard|postman|Job|He brings letters to your door
+hard|pram|Vehicle|A baby is pushed along in it
+hard|precipice|In nature|Very steep cliff edge
+hard|pretzel|Food or drink|Salty baked snack twisted into a knot
+hard|promontory|In nature|High piece of land that sticks out into the sea
+hard|prosciutto|Food or drink|Very thin slices of Italian dried ham
+hard|pulsar|In nature|Spinning star that sends out regular beats of radio waves
+hard|puma|Animal|Large wild cat of the Americas, also called a mountain lion
+hard|pumice|Material|Stone full of holes, so light that it floats
+hard|puree|Food or drink|Food blended until smooth, often for babies
+hard|purifier|Thing|Machine that cleans the air or water at home
+hard|putty|Material|Soft paste used to fix glass into a window
+hard|pylon|Thing|Tall steel tower that carries power lines
+hard|quadrangle|Shape|Square space in the middle of a school or college
+hard|quadriceps|Body part|The big muscle at the front of your thigh
+hard|quagmire|In nature|Muddy bog, or a messy situation that is hard to escape
+hard|quasar|In nature|Extremely bright object in a very distant galaxy
+hard|quay|Thing|Place beside the water for boats, and Clarke is a famous one
+hard|quilt|Thing|Bed cover made of stitched patches with soft filling
+hard|quilting|Thing|Sewing layers of cloth together in patterns
+hard|quince|Fruit|Hard yellow fruit like a pear, made into jam
+hard|radish|Vegetable|Small, crunchy red root with a peppery taste
+hard|rafter|Tool or machine|Sloping beam that holds up a roof
+hard|rampart|Thing|Thick wall built to defend a fort
+hard|rangefinder|Tool or machine|Device that tells a golfer or photographer how far away something is
+hard|ratatouille|Food or drink|French stew of aubergine, tomato and peppers
+hard|ration|Food or drink|Fixed amount of food each person gets in wartime
+hard|ravine|In nature|Deep, narrow valley with steep sides
+hard|ravioli|Food or drink|Little square pasta parcels with filling
+hard|rayon|Thing|Silky cloth made from wood pulp
+hard|receptacle|Thing|Formal word for a container
+hard|rectangle|Shape|Shape with four right angles, usually longer than it is wide
+hard|rhinestone|Material|Fake diamond that sparkles on costumes
+hard|rhubarb|Vegetable|Pink, sour stalks cooked with sugar in a crumble
+hard|rickshaw|Vehicle|Two-wheeled cart pulled by a man on foot
+hard|ricotta|Food or drink|Soft white Italian cheese in lasagne
+hard|ringside|Thing|The seats closest to a boxing match
+hard|risotto|Food or drink|Creamy Italian rice, stirred slowly with stock
+hard|roadrunner|Bird|Fast desert bird that would rather dash than fly
+hard|roadster|Vehicle|Open-top sports car with two seats
+hard|rotisserie|Kitchen item|Turning spit that roasts whole chickens
+hard|rotunda|Building|Round building or hall with a dome
+hard|roundhouse|Thing|A wide, spinning kick, or a circular building where trains are repaired
+hard|russet|Colour|Reddish brown, like autumn leaves
+hard|sagebrush|Plant|Grey-green bush of the American desert
+hard|sailboat|Vehicle|It moves with the wind and has no engine
+hard|salami|Food or drink|Italian sausage sliced thinly for sandwiches
+hard|sandal|Clothing|Open shoe with straps for hot weather
+hard|sandpiper|Bird|Small bird that runs along the beach looking for food
+hard|sardine|Fish or sea life|Small fish packed tightly in tins
+hard|sashimi|Food or drink|Thin slices of raw fish, without rice
+hard|satchel|Thing|Leather school bag with a shoulder strap
+hard|saucepan|Kitchen item|Deep pot with one long handle
+hard|sauerkraut|Food or drink|German pickled cabbage, eaten with sausages
+hard|sauna|Thing|Hot wooden room where Finnish people sweat and relax
+hard|sawdust|Material|Powder left on the floor after cutting wood
+hard|sawmill|Building|Place where logs are cut into planks
+hard|sawtooth|Thing|Zigzag pattern like the edge of a cutting tool
+hard|saxophone|Musical instrument|Curved brass jazz instrument with a reed
+hard|scapula|Body part|The shoulder blade
+hard|scarecrow|Thing|Straw figure in a field that frightens birds away
+hard|schoolhouse|Building|Small old building with one classroom
+hard|scone|Food or drink|Small cake eaten with jam and cream at teatime
+hard|scrapbook|Thing|You stick photos and tickets in it to remember things
+hard|seabed|In nature|The floor of the ocean
+hard|seagrass|Plant|Underwater meadow plant that dugongs eat
+hard|seagull|Bird|White bird that steals chips at the beach
+hard|seaplane|Vehicle|Aircraft that can land on water
+hard|seasoning|Food or drink|Salt, pepper and herbs that add flavour
+hard|seaweed|Plant|Green ocean plant wrapped around sushi
+hard|sepia|Colour|The brown tint of very old photos
+hard|sequin|Thing|Tiny shiny disc sewn onto party clothes
+hard|sequoia|Plant|Giant tree of California, among the tallest and oldest alive
+hard|serendipity|Thing|Finding something good by lucky accident
+hard|settee|Furniture|British word for a sofa
+hard|shamrock|Plant|Three-leafed plant that stands for Ireland
+hard|shawl|Clothing|Large cloth worn around the shoulders
+hard|shortbread|Food or drink|Buttery Scottish biscuit
+hard|showroom|Thing|Place where new cars are displayed for buyers
+hard|shrike|Bird|Bird that sticks its prey on thorns
+hard|sickle|Kitchen item|Curved blade for cutting rice or wheat by hand
+hard|sienna|Colour|Reddish brown paint named after an Italian city
+hard|sieve|Kitchen item|You shake flour through it to remove lumps
+hard|silo|Thing|Tall round tower that stores grain on a farm
+hard|sitar|Musical instrument|Long-necked Indian string instrument
+hard|skewer|Tool or machine|Thin stick that holds pieces of satay
+hard|skiff|Vehicle|Small, light boat for one or two people
+hard|skillet|Kitchen item|American word for a frying pan
+hard|skylight|Thing|Window in the roof
+hard|skyscraper|Building|Extremely tall city building
+hard|sled|Vehicle|It slides over snow, pulled by huskies
+hard|sleet|Weather|Rain mixed with snow
+hard|slingshot|Toy or game|Y-shaped stick with elastic for shooting stones
+hard|slipstream|In nature|Low-pressure air behind a fast car that helps the next one overtake
+hard|sneaker|Clothing|Rubber-soled shoe for sports
+hard|snout|Body part|A pig's nose
+hard|snowfall|Weather|How much white stuff comes down in winter
+hard|sociologist|Job|Person who studies how people live together in groups
+hard|sorbet|Food or drink|Frozen fruit dessert made without milk
+hard|souk|Thing|Arab street market selling carpets, lamps and spices
+hard|spandex|Material|Stretchy material in cycling shorts and superhero suits
+hard|spatula|Kitchen item|Flat kitchen tool for flipping pancakes
+hard|speedboat|Vehicle|Fast craft that can pull a water-skier
+hard|spigot|Thing|Small tap on a barrel
+hard|spillway|Thing|Channel that lets extra water flow past a dam
+hard|sprinter|Job|Athlete who runs 100 metres as fast as possible
+hard|squire|Job|Young man who carried a knight's shield
+hard|stallion|Animal|Adult male horse
+hard|starboard|Thing|The right side of a ship when you face the front
+hard|starfish|In nature|Sea creature with five arms that can grow back
+hard|starling|Bird|Dark, shiny bird that flies in huge, swirling flocks
+hard|starship|Vehicle|Vessel that travels between planets in science fiction
+hard|statuette|Thing|Small figure, often given as a film award
+hard|stencil|Thing|Card with shapes cut out that you paint through
+hard|steppe|In nature|Wide, treeless grassland where Mongolian herders ride
+hard|sternum|Body part|The breastbone, in the middle of your chest
+hard|stethoscope|Tool or machine|A doctor listens to your heart with it
+hard|stirrup|Tool or machine|A rider puts one foot in each
+hard|stockade|Thing|Strong wall of wooden posts around a camp or fort
+hard|stopwatch|Tool or machine|Coaches use it to time a race
+hard|storehouse|Building|Building where goods or food are kept
+hard|stork|Bird|Tall bird that brings babies in old tales
+hard|strainer|Kitchen item|It catches tea leaves as you pour
+hard|streetcar|Vehicle|American word for a tram
+hard|streetlight|Tool or machine|It comes on at night beside the road
+hard|stylus|Tool or machine|Pen for writing on a tablet screen
+hard|suede|Material|Soft, fuzzy leather used for shoes
+hard|sumo|Toy or game|Two huge Japanese wrestlers try to push each other out of a ring
+hard|sunbeam|In nature|Ray of light shining through a window
+hard|sunblock|Thing|Cream that stops you burning at the beach
+hard|sundae|Food or drink|Ice cream in a tall glass with sauce, nuts and a cherry
+hard|swatch|Thing|Small sample of cloth or colour
+hard|sweatpants|Clothing|Loose, comfy trousers for the gym
+hard|sweatshirt|Clothing|Thick cotton top, often with a hood
+hard|swimsuit|Clothing|What you wear in the pool
+hard|switchboard|Thing|Desk where an operator once connected phone calls by hand
+hard|tadpole|Animal|Baby frog with a tail and no legs yet
+hard|taffy|Food or drink|Soft, chewy American sweet that is stretched and pulled
+hard|talon|Body part|Sharp claw of an eagle or owl
+hard|tambourine|Musical instrument|Small round instrument you shake and tap, with jingling discs
+hard|tankard|Thing|Large metal beer mug with a handle
+hard|tapioca|Food or drink|Starch from cassava, used for the pearls in bubble tea
+hard|tarn|In nature|Small lake high in the mountains
+hard|tarp|Thing|Big waterproof sheet that covers things outdoors
+hard|tarpon|Fish or sea life|Big silver game fish of the warm Atlantic
+hard|tarragon|Plant|French herb with a taste like liquorice, good with chicken
+hard|tassel|Thing|Bunch of threads hanging from a graduation cap
+hard|teapot|Kitchen item|Short and stout, with a handle and a spout
+hard|tempest|Weather|Violent storm, and a Shakespeare play about one
+hard|tempura|Food or drink|Prawns and vegetables fried in light Japanese batter
+hard|teriyaki|Food or drink|Sweet soy glaze on Japanese grilled chicken
+hard|termite|Insect or bug|Small, pale insect that eats wooden houses
+hard|tern|Bird|Slim white seabird with a forked tail
+hard|terrarium|Thing|Glass jar or tank with a tiny garden inside
+hard|tesseract|Shape|A cube in four dimensions
+hard|tetra|Fish or sea life|Tiny, bright aquarium fish, and the neon kind is popular
+hard|thermometer|Tool or machine|It tells you if you have a fever
+hard|tibia|Body part|The shin bone
+hard|tidewater|In nature|Low coastal land where the sea flows in and out
+hard|tillage|Thing|Ploughing and preparing soil for crops
+hard|toffee|Food or drink|Hard, sticky brown sweet made from sugar and butter
+hard|tofu|Food or drink|Soft white blocks made from soybeans
+hard|toga|Clothing|White cloth that ancient Romans draped around themselves
+hard|tongs|Tool or machine|Two-armed tool for picking up ice or hot food
+hard|tonsil|Body part|One of two lumps at the back of your throat, sometimes removed
+hard|tortilla|Food or drink|Thin Mexican wrap used for tacos
+hard|tortoise|Animal|Slow land animal with a shell that beat the hare
+hard|trapeze|Toy or game|High circus swing
+hard|treacle|Food or drink|Thick, dark, sticky British syrup used in tarts
+hard|trestle|Thing|Frame with sloping legs that holds up a table or bridge
+hard|triceps|Body part|Muscle at the back of your upper arm
+hard|tricycle|Vehicle|Little children ride it before they can balance on two wheels
+hard|tripod|Tool or machine|Three-legged stand for a camera
+hard|triptych|Thing|Artwork made of three panels side by side
+hard|troubadour|Job|Travelling singer of love songs in the Middle Ages
+hard|trowel|Tool or machine|Small hand tool for digging in a flower pot
+hard|tuba|Musical instrument|The biggest and lowest brass instrument
+hard|tuber|Plant|Swollen underground stem, like a potato
+hard|tundra|In nature|Cold, treeless land near the Arctic
+hard|tungsten|Material|Metal used in old light bulbs, with the highest melting point of all
+hard|turnip|Vegetable|Round white and purple root vegetable
+hard|turnstile|Thing|Gate that lets one person through at a time
+hard|turntable|Thing|It spins a vinyl record, or your food at a Chinese dinner
+hard|turpentine|Material|Strong-smelling liquid for cleaning oil paint off brushes
+hard|turtleneck|Clothing|Sweater with a high folded collar
+hard|tuxedo|Clothing|Black suit for very formal parties, or a penguin's look
+hard|tweed|Thing|Rough woollen cloth from Scotland
+hard|twig|Plant|Small, thin branch
+hard|typewriter|Tool or machine|Writers pressed its keys to print letters before computers
+hard|typist|Job|Someone who works at a keyboard all day
+hard|ukulele|Musical instrument|Small four-stringed instrument from Hawaii
+hard|ulna|Body part|Forearm bone on the side of your little finger
+hard|unicycle|Vehicle|A clown rides it on just one wheel
+hard|upholstery|Thing|Soft padding and cloth on a sofa or car seat
+hard|utensil|Tool or machine|Formal word for a kitchen tool or a fork
+hard|valance|Thing|Short strip of cloth that hides a curtain rail
+hard|valet|Job|Person who parks cars for guests at a hotel
+hard|velodrome|Thing|Indoor track with steep sides for bicycle races
+hard|ventilator|Tool or machine|Hospital machine that helps a patient breathe
+hard|vertebra|Body part|One of the small bones that make up your spine
+hard|viewfinder|Tool or machine|You look through it to frame a photo
+hard|vinaigrette|Food or drink|Oil and vinegar dressing for salad
+hard|wallaby|Animal|Like a kangaroo, but smaller
+hard|wasabi|Food or drink|Green paste served with sushi that burns your nose
+hard|watchmaker|Job|Person who builds and repairs tiny clocks for the wrist
+hard|waterfowl|Bird|Ducks, geese and swans
+hard|wayside|Thing|The edge of a road, where forgotten plans are said to fall
+hard|whist|Toy or game|Old English card game for two pairs, an ancestor of bridge
+hard|whorl|Shape|Spiral pattern, as in a fingerprint or a seashell
+hard|wicker|Material|Woven twigs used for picnic baskets and garden chairs
+hard|wildebeest|Animal|African animal that crosses rivers in huge herds each year
+hard|wishbone|Body part|Two people pull this part of a chicken for good luck
+hard|wombat|Animal|Chubby Australian animal that digs, and its droppings are cubes
+hard|workbench|Furniture|Strong table where a carpenter saws and hammers
+hard|wraparound|Clothing|Kind of sunglasses that curve past the sides of your face
+hard|wrapper|Thing|You peel it off a sweet and throw it in the bin
+hard|wrinkle|Thing|Line on an old person's face or an unironed shirt
+hard|yolk|Food or drink|The yellow part of an egg
+hard|yurt|Thing|Round tent that Mongolian nomads live in
+hard|zirconium|Material|Strong grey metal, and its crystals can look like diamonds
+hard|zoologist|Job|Scientist who studies animals
+hard|zucchini|Vegetable|Long green vegetable, also called a courgette

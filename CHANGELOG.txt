@@ -1,5 +1,13 @@
 zanyWord change history
 
+v1.6.0 (27 Dec 2026)
+- 1,371 of the 1,532 meanings rewritten in simple words, for ages 6-8 (Easy), 9-12 (Medium) and 13-18 (Hard).
+  A palace is now "The big, grand home of a king, queen, prince or princess"
+- 151 words moved to a category that fits better
+- No film, game or brand names in the meanings, and oreo is no longer a word
+- Emma recorded all the new meanings. tools/pronounce.txt now covers local names such as Changi and Pulau Semakau
+- The whole word list is now one file to edit, tools/words.txt (it replaces add.txt and remove.txt)
+
 v1.5.0 (27 Dec 2026)
 - Listen and spell on the home screen: Easy, Medium or Hard, 10 words, no PIN and no time limit. It doesn't
   change the player's level or coins

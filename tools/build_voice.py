@@ -18,6 +18,8 @@ VOICE, RATE = 'bf_emma', '40k'
 LEAD = 'hˈiə ɪz ðə nˈɛkst wˈɜːd fɔː jˈuː. '      # "Here is the next word for you."
 TAIL = ' ðˈat wɒz ðə wˈɜːd.'                               # "That was the word."
 SPEED = [.84, .9, .78, .84, .9]                          # takes 3 and 4 add TAIL. tools/takes.json says which take was clearest
+# clues the voice tool would misread, as (what's written, what it's given). The game still shows what's written.
+SAY = [('The PIE', 'The P I E'), ('the ECP', 'the E C P'), ('Coaches use', 'Coaches yooz'), ('butcher uses', 'butcher yoozes'), ('camera uses', 'camera yoozes'), ('Wind it up', 'Wined it up')]
 VOWELS = 'aɑæɐeɛəɜiɪoɔuʊʌɒᵻ'
 
 def clip_name(text):
@@ -38,7 +40,9 @@ def jobs():
     for d in ('easy', 'medium', 'hard'):
         for word, c, clue in w[d]:
             yield word, word.capitalize() + '.'
-            yield f"{w['cats'][c]}. {clue}", re.sub(r'\s+--\s+', ', ', f"{w['cats'][c]}. {clue}").rstrip('.') + '.'
+            said = clue
+            for a, b in SAY: said = said.replace(a, b)
+            yield f"{w['cats'][c]}. {clue}", re.sub(r'\s+--\s+', ', ', f"{w['cats'][c]}. {said}").rstrip('.') + '.'
 class Say:
     def __init__(self, folder):
         from kokoro_onnx import Kokoro

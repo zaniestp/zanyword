@@ -391,6 +391,7 @@ function adultPage() {
     btn('Done', leave, 'go'))], leave);
 }
 const NEWS = [
+  ['1.6.0', '27 December 2026', ['The meanings have been rewritten in simple words, so they’re easier to understand and picture.', 'Emma has recorded all the new ones.']],
   ['1.5.0', '27 December 2026', ['Play Listen and spell on your own, straight from the home screen. Take as long as you like.', 'Not sure what a word means? Tap the light bulb to hear its meaning.']],
   ['1.4.0', '27 December 2026', ['Meet Emma! She reads every clue and word in the game, in one clear voice on every device.', 'Clips you’ve heard also work offline.']],
   ['1.3.0', '27 December 2026', ['Tap the speaker to hear a clue read aloud. When a word is over, tap it to hear how the word is said.', 'Class games: teachers can pick an age group or use their own words, choose when the game ends, and share it with a QR code or a link.', 'Listen and spell: hear a word, then spell it.', 'Want more of a challenge? Switch on Harder levels in Settings.']],
