@@ -1,5 +1,11 @@
 zanyWord change history
 
+v1.5.0 (27 Dec 2026)
+- Listen and spell on the home screen: Easy, Medium or Hard, 10 words, no PIN and no time limit. It doesn't
+  change the player's level or coins
+- A light bulb in Listen and spell reads the meaning of the word and shows it, in class games too. Tap only
+- Clearer wording in the feather and armadillo clues, and five categories no longer give the answer away
+
 v1.4.0 (27 Dec 2026)
 - Emma reads every word and clue in the game from recordings, so it sounds the same on every device and works
   in browsers that can't speak, such as DuckDuckGo. A clip downloads when it's tapped, then also works offline

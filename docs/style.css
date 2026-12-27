@@ -226,3 +226,4 @@ textarea{width:100%;padding:10px 14px;font-size:18px;font-weight:600;line-height
 .qr{width:min(100%,400px);align-self:center;border-radius:12px;overflow:hidden}.qr svg{display:block;width:100%}
 .coins.low{color:var(--red)}
 @media (max-height:600px){.clue span{font-size:16px}.clue{gap:6px;padding-inline:12px}.scene{min-height:88px}}
+@media (max-height:540px){.homescene{min-height:190px}}

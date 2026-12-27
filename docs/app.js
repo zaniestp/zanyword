@@ -8,7 +8,7 @@ import { knowWords } from './speak.js';
 import { VERSION, SERVER } from './config.js';
 import { demo } from './demo.js';
 import { raceMenu, worldTab, deleteOnline, setPublic } from './race.js';
-import { classGame, classIntro, teachers, openLink } from './class.js';
+import { classGame, classIntro, teachers, openLink, spellMenu } from './class.js';
 
 export let words;
 let active = null;                                   // the running local game, so it can pause
@@ -26,6 +26,7 @@ export function home() {
       h('h1.logo', {}, 'zany', h('span', {}, 'Word')), scene),
     h('nav.home', {},
       classGame() ? h('div.two', {}, btn('Class game', () => classIntro(classGame()), 'go'), btn(`Level ${me.level}`, solo)) : btn(`Play level ${me.level}`, solo, 'go'),
+      btn('Listen and spell', spellMenu),
       h('div.two', {}, btn('2 players', twoMenu), btn('Race friends', () => raceMenu())),
       h('div.two', {}, btn('Scores', () => scores()), btn('How to play', howTo)))));
   const rest = () => idle(HOME_IDLE, () => root.querySelector('.sheet') ? rest() : demo(home));
@@ -390,6 +391,7 @@ function adultPage() {
     btn('Done', leave, 'go'))], leave);
 }
 const NEWS = [
+  ['1.5.0', '27 December 2026', ['Play Listen and spell on your own, straight from the home screen. Take as long as you like.', 'Not sure what a word means? Tap the light bulb to hear its meaning.']],
   ['1.4.0', '27 December 2026', ['Meet Emma! She reads every clue and word in the game, in one clear voice on every device.', 'Clips you’ve heard also work offline.']],
   ['1.3.0', '27 December 2026', ['Tap the speaker to hear a clue read aloud. When a word is over, tap it to hear how the word is said.', 'Class games: teachers can pick an age group or use their own words, choose when the game ends, and share it with a QR code or a link.', 'Listen and spell: hear a word, then spell it.', 'Want more of a challenge? Switch on Harder levels in Settings.']],
   ['1.2.1', '26 December 2026', ['Changed your mind? Every card now has a way out: Cancel, or Leave game while you’re playing.']],
@@ -410,6 +412,7 @@ function howTo() {
     h('h2', {}, 'Solo'), h('p', {}, 'Each level is one word. Earn coins for balloons left, quick guesses and perfect words, then spend them on hints. Every 10th level is a boss: a harder word with 5 balloons.'),
     h('p', {}, 'Too easy? Switch on Harder levels in Settings.'),
     h('h2', {}, 'Read aloud'), h('p', {}, 'Tap the speaker next to a clue to hear it. The fuse waits for the first reading, except in races.'),
+    h('h2', {}, 'Listen and spell'), h('p', {}, 'Tap the speaker to hear a word, then spell it. Tap the light bulb if you’re not sure what it means. There’s no time limit.'),
     h('h2', {}, '2 players'), h('p', {}, 'Share one phone. Duel over the same word, or type a word yourself in Stump me.'),
     h('h2', {}, 'Race friends'), h('p', {}, '2 to 4 players, each on their own phone. Everyone gets the same word at once and the first to solve it takes the round. First to 3 rounds wins.'),
     btn('Got it', home, 'go'))], home);

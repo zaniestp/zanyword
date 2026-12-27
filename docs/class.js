@@ -26,12 +26,21 @@ function rules(g) {
   return [g.own ? `${many(g.own.length, 'word')} from your teacher` : `Words for ages ${ages(g)}`,
     n && g.m ? `Solve ${many(n, 'word')}, or play until ${many(g.m, 'minute')} are up` : n ? `Solve ${many(n, 'word')} to finish` : `Solve as many as you can in ${many(g.m, 'minute')}`,
     g.s ? `${g.s} seconds for each guess` : 'No time limit for each guess',
-    g.spell ? 'Tap the speaker to hear a word, then spell it' : 'Tap the speaker if you want the clue read to you',
+    g.spell ? 'Tap the speaker to hear a word, then spell it. Tap the light bulb to hear what it means' : 'Tap the speaker if you want the clue read to you',
     'Missed words come back later for another try'];
 }
 export function classIntro(g) {
   screen([topbar('Class game', home), h('div.page', {}, h('h2', {}, g.name || (g.spell ? 'Listen and spell' : 'Ready to play?')),
     h('ul.news', {}, rules(g).map(t => h('li', {}, t))), btn('Start', () => playClass(g, home), 'go'), btn('Home', home))], home);
+}
+
+/** Listen and spell for anyone, straight from the home screen: no PIN and no time limit. */
+export function spellMenu() {
+  const kept = load('spell', 'easy'); let d = AGES.some(a => a[0] === kept) ? kept : 'easy';
+  screen([topbar('Listen and spell', home), h('div.page', {}, h('h2', {}, 'Hear it, then spell it'),
+    segment([['easy', 'Easy'], ['medium', 'Medium'], ['hard', 'Hard']], d, v => { d = v; save('spell', v); }),
+    h('ul.news', {}, ['Tap the speaker to hear the word', 'Tap the light bulb to hear what it means', 'Spell 10 words to finish. Take as long as you like', 'Missed words come back later for another try'].map(t => h('li', {}, t))),
+    btn('Start', () => playClass({ ...cleanGame({ d, n: 10, s: 0, spell: true }), name: 'Listen and spell' }, home), 'go'), btn('Home', home))], home);
 }
 
 /* ---------- playing ---------- */
@@ -87,9 +96,13 @@ export function playClass(g, back) {
       });
     }
     if (g.spell) {
-      const set = () => { if (canRead(word.toLowerCase())) v.setClue('Listen and spell', 'Tap the speaker to hear the word.', word.toLowerCase());
+      const meaning = [item.cat, item.clue].filter(Boolean).join('. '); let shown = false, heard = false;
+      const bulb = sayBtn(() => meaning, 'Hear what it means', { icon: 'bulb', quiet: true, before: () => { shown = true; set(); if (!heard && clock.hold()) heard = true; }, after: () => clock.letGo() });
+      const set = () => { const can = canRead(word.toLowerCase()); bulb.hidden = !can || !item.clue;
+        if (can && shown) v.setClue(item.cat || 'What it means', item.clue, word.toLowerCase());
+        else if (can) v.setClue('Listen and spell', item.clue ? 'Tap the speaker for the word, or the bulb for its meaning.' : 'Tap the speaker to hear the word.', word.toLowerCase());
         else v.setClue(item.cat || 'This browser can’t say this word', item.clue || 'Guess the letters!', null); };
-      set(); onVoices(() => { if (!root.contains(v.sceneEl) || done) return false; set(); });
+      v.sayEl.after(bulb); set(); onVoices(() => { if (!root.contains(v.sceneEl) || done) return false; set(); });
       v.sayEl.classList.add('call'); v.sayEl.setAttribute('aria-label', 'Hear the word'); v.sayEl.addEventListener('click', () => v.sayEl.classList.remove('call'));
       v.onSaid = ok => { if (ok && !begun && !done && !over && !root.querySelector('.sheet')) start(); };
     } else { v.clock = g.s ? clock : null; v.setClue(item.cat, item.clue || 'No clue for this one. Guess the letters!'); }
@@ -127,7 +140,7 @@ export function teachers(note = '') {
   const ageBox = h('div.stack', {}, segment(AGES, t.d, v => { t.d = v; keep(); }), h('p', {}, 'Ages 6–8 get everyday words, 9–12 less common ones and 13–18 the hardest. They aren’t matched to a syllabus, so use your own words for that.'));
   function check() {
     const { list, problems } = parseWords(text.value), typed = list.filter(([w, c]) => !hasClip(w.toLowerCase()) || (c && !t.spell)).length, bare = t.spell ? [] : list.filter(([w, c]) => !c && !known(w)).map(x => x[0]);
-    count.textContent = list.length ? `${many(list.length, 'word')} ready. ${!typed ? 'Emma can read them all.' : `${typed === list.length ? 'The device’s own voice reads these' : `Emma reads ${list.length - typed}, and the device’s own voice reads the rest`}, so children need a browser such as Chrome or Safari to hear them.`}` : `Up to ${MAX_WORDS} words, one on each line.`;
+    count.textContent = list.length ? `${many(list.length, 'word')} ready. ${!typed ? `Emma can read them all.${t.spell && list.some(x => x[1]) ? ' The device’s own voice reads your clues.' : ''}` : `${typed === list.length ? 'The device’s own voice reads these' : `Emma reads ${list.length - typed}, and the device’s own voice reads the rest`}, so children need a browser such as Chrome or Safari to hear them.`}` : `Up to ${MAX_WORDS} words, one on each line.`;
     bad.replaceChildren(...[...problems, ...(bare.length ? [`No clue yet: ${bare.slice(0, 8).join(', ')}${bare.length > 8 ? '…' : ''}. Children can still guess ${bare.length === 1 ? 'it' : 'them'}.`] : [])].slice(0, 12).map(x => h('li', {}, x)));
     return list;
   }
@@ -151,7 +164,7 @@ export function teachers(note = '') {
   const ownBox = h('div.stack', {}, h('label', {}, 'Name of the list', name), h('label', {}, 'Your words, one on each line', text), h('p', {}, 'Put a dash between a word and its clue. You can also paste two columns from Excel. Letters A to Z only, up to 16 in each word.'), count, bad, keepList, saved);
   const wordsBox = h('div.stack'), modes = [['age', 'Age group'], ['mine', 'My own words']];
   function side() { ageBox.hidden = t.mine; ownBox.hidden = !t.mine; wordsBox.replaceChildren(segment([[5, '5'], [10, '10'], [15, '15'], [20, '20'], [0, t.mine ? 'All' : 'Any']], t.n, v => { t.n = v; keep(); })); }
-  const spellNote = h('p', {}); const tell = () => { spellNote.textContent = !t.spell ? 'Children see a clue and guess the word.' : 'Children tap the speaker to hear the word, then spell it. The clue isn’t shown.'; };
+  const spellNote = h('p', {}); const tell = () => { spellNote.textContent = !t.spell ? 'Children see a clue and guess the word.' : 'Children tap the speaker to hear the word, then spell it. The clue stays hidden until they tap the light bulb, which reads it as the meaning.'; };
   tell();
 
   /** The game as set on this page, or null with a message. */

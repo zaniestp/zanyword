@@ -11,6 +11,7 @@ Guess the word before the balloons pop. A web game for phones, also packaged for
 - **15 characters** take turns on the balloons, and a demo screen plays when nobody's touching the game.
 - **Read aloud:** tap the speaker to hear a clue, or the word once it's over. The game's own words and clues are recordings (`docs/voice/`). Typed words use the device's voice.
 - **Class games:** teachers pick an age group or their own words, choose when the game ends, and share it with a QR code or link (Settings > Class games). Includes Listen and spell.
+- **Listen and spell:** also on the home screen for anyone. Tap the speaker for the word, or the light bulb for its meaning.
 - **Harder levels:** a switch in Settings, solo only.
 - **Look out for:** a seagull on 20% of words, and music that changes as balloons run out.
 - Made for ages 6 to 18.
